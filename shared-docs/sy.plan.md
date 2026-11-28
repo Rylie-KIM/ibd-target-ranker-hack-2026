@@ -507,6 +507,104 @@ Yes. Plain distance rewards **sideways movement** that happens to bring a cell c
 
 **Recommendation:** compute ①, ② and ③ from the same embeddings (no extra credits) and put genes where all three agree first.
 
+### 6.5 Choosing the reference point (we decide it)
+
+The model does not give us a "healthy" point; **we define it**, and the ranking depends on that choice. State it in the rationale. There are four decisions.
+
+**1. Which cells count as "healthy"**
+
+Rule: use **`Healthy` cells of the same cell type**. Mixing cell types would make "the cell turned into a different cell type" look like "the cell got healthier".
+
+| Disease cells (control) | Reference | Why |
+|---|---|---|
+| Inflamed fibroblasts | Healthy fibroblasts (3,698 cells, 59 donors with ≥ 20 cells) | Direct match |
+| Inflamed macrophages CD163-lo / CD163-hi / ITGA4+ | Healthy cells of the same label | Direct match |
+| **Monocytes S100A8/9+, Macrophages CCL3/4+ CXCL9/10+** | ⚠️ **Healthy resident macrophages (CD163-hi/lo)** | These states barely exist in healthy tissue (3–5 healthy donors), so the target direction is "disease state → normal tissue macrophage" |
+
+**2. How to summarise the healthy cells as one point**
+
+```
+healthy cell embeddings          how to summarise
+   ○ ○  ○
+ ○   ○   ○ ○        ①  plain mean (centroid)                 : simplest, the default
+   ○  ○ ○           ②  mean of per-donor means               : one donor with many cells cannot dominate  ← recommended
+       ○○○○○○       ③  the whole distribution (kNN, classifier): a "healthy region", not one point
+   (one donor's cells bunched together)
+```
+
+Donor balance matters: one healthy donor may give 300 fibroblasts and another 5. A plain mean then mostly describes the first donor. Average within each donor first, then average the donor means.
+
+**3. Define a disease point too**
+
+Build the disease centroid D the same way from `CD_inflamed` cells. The **D → H axis** lets us measure movement along the disease direction only (method ② in 6.4), not sideways movement.
+
+**4. Rules that keep it fair**
+
+- **One reference per model.** Geneformer and scGPT spaces are different; never mix them.
+- **Same run.** Put the reference cells in the same perturbation file so they are embedded in the same pass.
+- **Match batches.** Sample reference and disease cells with a similar `chip_version` mix, so reagent differences are not mistaken for disease.
+- **Check across cohorts.** Build the reference from Discovery donors and confirm the ranking holds with a reference built from Replication donors.
+- **Check that the space separates disease from health first.** Before any knockout, train a disease-vs-healthy classifier with donor-level cross-validation. If accuracy is near 50%, the model does not see the disease, and distance scores mean nothing.
+
+**Recipe (per cell type)**
+
+```
+reference = 300 Healthy cells, sampled evenly across donors
+H = mean of per-donor means (Healthy);  D = same for CD_inflamed
+check: logistic regression Healthy vs CD_inflamed, donor-level CV → continue only if accuracy ≥ 70%
+score = ① distance drop, ② movement along D→H, ③ drop in P(disease) → margin over the null genes
+```
+
+### 6.6 What is the "target" of the perturbation step?
+
+In machine learning, the **target column** is the column holding the answer a model is trained to predict (also called y or label); the other columns are inputs (features, X).
+
+```
+        inputs (features, X)                    answer (target column, y)
+cell    COL1A1  MMP3  OSMR  IL1B  ...      │    condition
+c1        12     3     4     0             │    CD_inflamed
+c2         9     0     1     0             │    Healthy
+```
+
+The perturbation step **trains nothing**, so it has no target column. Here is what plays that role at each stage:
+
+| Stage | What the model predicts / what we compare against | Who does it |
+|---|---|---|
+| ① Pre-training (Geneformer, scGPT) | The **masked gene** (fill in the blank) | Already done by the model authors |
+| ② Running the perturbation | **No target.** Input: cells with a gene switched off; output: embeddings | Us (inference only) |
+| ③ Scoring by distance | Not a target but a **reference point**: the healthy centroid (6.5) | Us |
+| ③b Scoring with a classifier | Classifier target column = **`condition`** | Us (a small logistic regression) |
+| P6 fine-tuning | Target column = **`condition`** (the `labels` argument of `triggerFinetuning`) | Us |
+| P7 PerturbGen | Its training target was **future expression** (6 h and 10 h after LPS), so it outputs predicted expression, not coordinates | Model authors |
+
+⚠️ **Target column ≠ drug target.** "Target column" is an ML term (e.g. `condition`). A "drug target" is the gene a drug acts on (e.g. OSMR), which is what we submit.
+
+### 6.7 How DE and perturbation relate
+
+- **DE in one line:** within one cell type, find the genes whose expression differs significantly between disease and healthy (e.g. MMP3 is 3× higher in inflamed fibroblasts, beyond chance).
+- **Perturbation in one line:** switch a gene off in disease cells, run them through the foundation model again, and measure how far they move toward healthy cells (e.g. inflamed fibroblasts with OSMR = 0 move toward the healthy fibroblast cluster).
+- **Relationship:** DE is **observation** ("what changed?"); perturbation is a **simulated intervention** ("what, if blocked, brings the cell back?").
+
+**1. In order: DE feeds candidates to perturbation**
+
+```
+20,000 genes ──▶ DE: a few hundred genes changed in disease ──▶ Perturbation: which of them move cells toward healthy ──▶ ranking
+                 (fast, free)                                    (slow, costs credits, so it needs a short list)
+```
+
+**2. In meaning: separating causes from consequences**
+
+DE genes mix **causes** and **consequences** of disease. In a burning house, smoke is an observed change (DE), but removing smoke does not put out the fire. Perturbation asks what, if removed, puts out the fire.
+
+**3. Four outcomes**
+
+| | **Perturbation effect large** | **Perturbation effect small** |
+|---|---|---|
+| **DE high** | ✅ Strongest candidate (changed, and blocking it reverses the state) | ⚠️ Probably a consequence (e.g. stress-response genes) |
+| **DE low** | 💡 Candidate DE missed (receptors and signalling hubs whose level barely changes) | ❌ Drop |
+
+Perturbation is still a prediction from correlations the model learned, so it gives hypotheses, not proof of cause.
+
 ---
 
 ## 7. Cell–cell communication (ligand–receptor)
@@ -914,6 +1012,52 @@ all 57 cell types (senders)  ──ligand──▶  fibroblasts / macrophages (r
 | Credits / time | 0 credits; 2–3 hours |
 | Value | Druggable, extracellular targets; fills the blind spot; matches Helical's "CCI-adapted" emphasis. **Must have** |
 
+**Why P8, in one line:** find which signals (ligands) sent by any cell type land on receptors of fibroblasts and macrophages and drive the disease state, then rank the genes that would **cut those signal lines**.
+
+Three reasons:
+
+1. **It catches what DE and perturbation miss.** Both look inside one cell type; only P8 links two cells ("monocyte OSM binds fibroblast OSMR").
+2. **It covers the blind spot in the hidden list.** TNF comes mainly from T cells and TL1A (TNFSF15) from epithelium in our data; opening the senders to all 57 types brings such targets in.
+3. **It yields druggable genes.** Ligands and receptors are outside the cell, so antibodies can block them, as with anti-TNF, anti-IL23 and vedolizumab.
+
+**What each step does**
+
+```
+① Score each pair            ② Disease-specific?             ③ Does it have an effect?
+"does the sender make the    "is it stronger in inflamed     "does the ligand explain the
+ ligand and the receiver      than in healthy tissue?"         disease gene changes in the
+ have the receptor?"                                           receiving cell?"
+```
+
+- **① LIANA rank aggregate.** Each pair gets a score, basically "ligand expression in the sender × receptor expression in the receiver". Several scoring methods (CellPhoneDB, CellChat …) are combined into a consensus rank, so we do not depend on one.
+
+  | condition | OSM (detected in monocytes) | OSMR (detected in fibroblasts) | pair score (concept) |
+  |---|---|---|---|
+  | Healthy | 4% | 31% | low |
+  | CD_inflamed | 15% | 51% | high |
+
+- **② Differential communication.** Inflamed score − healthy score. Signals that are always present in normal tissue drop out; signals that **grow in disease** remain.
+- **③ NicheNet-style ligand activity.** A pair being present does not prove the signal does anything. Check whether the genes known to switch on downstream of the ligand (its target genes) are actually on in the receiving fibroblasts, e.g. whether OSM explains the P3 fibroblast programme (MMP3, CHI3L1, IL11 …).
+- **Final gene score:** for each ligand and each receptor, the best score among the pairs it is in (e.g. OSMR's score = its strongest "OSM → OSMR" pair across all senders).
+
+**Why it needs external resources**
+
+The data **does not say which genes are ligands or receptors, or which pairs bind**; OSM and OSMR are just columns of `X`. That biochemical knowledge must come from outside.
+
+| Step | External resource | How to get it |
+|---|---|---|
+| ①② | **Ligand–receptor pair list** (consensus of CellPhoneDB, CellChatDB, OmniPath; thousands of pairs) | **Ships with** `pip install liana`; nothing extra to download |
+| ③ | **Ligand → downstream gene prior** (NicheNet prior model) | Download from Zenodo, or use the alternative resources in liana / decoupler |
+
+**How this relates to the rules**
+
+| Kind | Example | Nature | Verdict |
+|---|---|---|---|
+| L–R pair lists (P8) | CellPhoneDB, OmniPath | **General biochemistry**: which protein binds which | Unrelated to the disease answer key; standard for this analysis. Low risk; name the resource in the rationale |
+| Disease association scores (P11) | Open Targets | **Close to the answer key**: "this gene is linked to IBD" | May overlap the hidden list. **Ask the organisers first** |
+
+When asking on site, keep the two kinds separate.
+
 #### D. Regulation and network pipelines
 
 **P9. Transcription-factor and pathway activity**
@@ -1019,6 +1163,10 @@ all 57 cell types (senders)  ──ligand──▶  fibroblasts / macrophages (r
 | Druggability | How readily a drug (antibody, small molecule) can act on a protein |
 | Hit / hit recovery | A gene on the hidden answer list / how many of those we found |
 | Atlas | A reference dataset cataloguing a tissue's cells from many people, with labels |
+| Target column | ML term: the column with the answer a model learns to predict (y, label), e.g. `condition`. Not the same as a drug target |
+| Drug target | The gene (and its protein) a drug acts on; what we submit |
+| Reference point | The healthy centroid (or region) we measure perturbation shifts against; chosen by us (6.5) |
+| Ligand–receptor (L–R) resource | A curated list of which ligand binds which receptor (CellPhoneDB, OmniPath); needed because the data does not mark ligands or receptors |
 
 ---
 
@@ -1026,7 +1174,7 @@ all 57 cell types (senders)  ──ligand──▶  fibroblasts / macrophages (r
 
 - [ ] Exact CSV header names (is it `rank,gene`?)
 - [ ] The exact rule behind "avoiding certain genes"
-- [ ] Whether external data such as Open Targets may be used in the ranking
+- [ ] Whether external data may be used, asked separately for (a) general L–R pair lists (CellPhoneDB/OmniPath) and (b) disease-association scores (Open Targets)
 - [ ] How hackathon credits are given, and the coupon amount
 - [ ] When leaderboard scores appear (matters with only two submissions)
 - [ ] What `perturbgen` is for exactly, and its cost
