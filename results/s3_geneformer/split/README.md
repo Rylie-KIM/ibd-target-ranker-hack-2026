@@ -1,6 +1,6 @@
 # Geneformer gene split
 
-All 33,538 genes in the IBDverse atlas, in the atlas's own gene order, cut into three consecutive blocks. Every gene is in exactly one file (checked: no overlap, none missing).
+All 33,538 genes in the IBDverse atlas, in the atlas's own gene order, cut into three consecutive blocks. Every gene is in exactly one file (checked: no overlap, none missing). The split is only to share out the Helical runs; `src/s3_geneformer/split_genes.py` rebuilds these lists byte for byte, and `--merge` joins the three result files into `s3_geneformer.csv`.
 
 Columns: `atlas_position`, `ensembl_id`, `symbol`.
 
