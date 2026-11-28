@@ -1,0 +1,58 @@
+label,focus,H>=5,I>=5,H>=10,I>=10,H>=20,I>=20,median_cells_H,ok5,ok10,ok20
+B cells,False,158,49,130,41,0,35,13,True,True,False
+B cells activated,False,77,28,45,17,18,6,4,True,True,False
+B cells germinal centre/plasmablasts,False,131,22,109,18,0,13,16,True,True,False
+B cells memory FCRL2+,False,190,61,174,60,0,51,10,True,True,False
+B cells naive,False,177,54,161,50,0,43,11,True,True,False
+Endothelial cells,False,63,28,16,13,4,9,3,True,True,False
+Enterochromaffin cells,False,70,28,23,12,2,3,3,True,True,False
+Enterocytes BEST4+,False,143,28,72,15,17,3,6,True,True,False
+Enterocytes bottom villus IFI27-hi,False,32,39,22,32,12,26,3,True,True,True
+Enterocytes bottom villus IFI27-lo,False,218,32,0,27,0,22,9,True,False,False
+Enterocytes mid villus ALDOB+,False,232,61,0,57,0,52,8,True,False,False
+Enterocytes mid villus IFI27-hi,False,28,47,13,39,9,31,3,True,True,False
+Enterocytes mid villus IFI27-lo,False,118,25,84,18,49,11,6,True,True,True
+Enterocytes precursor crypt KRT20+,False,60,56,37,54,23,51,4,True,True,True
+Enterocytes precursor crypt KRT20++,False,228,35,0,32,0,23,8,True,False,False
+Enterocytes progenitor crypt GPX2+,False,142,59,77,47,34,33,7,True,True,True
+Enterocytes progenitor crypt OLFM4-hi,False,230,62,0,57,0,56,8,True,False,False
+Enterocytes progenitor crypt OLFM4-lo,False,227,41,0,32,0,28,8,True,False,False
+Enterocytes top villus,False,159,29,106,23,0,16,9,True,True,False
+Enteroendocrine cells,False,176,51,110,35,0,14,9,True,True,False
+Fibroblasts,True,159,56,104,48,59,33,9,True,True,True
+Goblet cells BCAS1+,False,225,58,0,52,0,48,8,True,False,False
+Goblet cells bottom villus,False,228,64,0,64,0,63,8,True,False,False
+Goblet cells crypt MKI67+,False,151,49,83,34,10,18,7,True,True,True
+Goblet cells mid villus,False,201,56,87,48,0,36,9,True,True,False
+Goblet cells top villus,False,202,58,80,52,0,40,9,True,True,False
+ILCs,False,84,51,34,34,4,13,3,True,True,False
+Macrophages CCL3/4+ CXCL9/10+,True,8,33,6,26,3,12,1,False,False,False
+Macrophages CD163-hi,True,184,63,148,57,88,46,14,True,True,True
+Macrophages CD163-lo,True,206,64,177,60,129,55,25,True,True,True
+Macrophages ITGA4+,True,168,64,93,60,38,55,8,True,True,True
+Mast cells,False,143,59,77,54,14,40,6,True,True,True
+Monocytes S100A8/9+,True,26,44,9,43,5,38,2,True,False,False
+Monocytes SOD2+,True,4,25,4,19,3,11,2,False,False,False
+Pericyte cells,False,59,31,23,12,4,3,3,True,True,False
+Plasma B cell XBP1/CD38+,False,192,64,136,62,0,60,10,True,True,False
+Plasma B cell XBP1/CD38++,False,232,64,0,64,0,64,8,True,False,False
+Plasma B cell XBP1/CD38+++,False,0,2,0,1,0,1,1,False,False,False
+Plasma B cell XBP1/CD38++++,False,16,27,2,10,2,4,1,True,False,False
+Stem cells MKI67+,False,231,64,0,63,0,57,8,True,False,False
+Stem cells OLFM4+,False,10,13,0,4,0,3,1,True,False,False
+Stem cells OLFM4+ LGR5+,False,231,62,0,59,0,56,8,True,False,False
+T cells CD4+ LEF1+,False,96,39,66,25,37,14,7,True,True,True
+T cells CD4+ PASK+,False,189,63,170,61,0,56,10,True,True,False
+T cells CD4+ Treg,False,164,63,104,62,0,57,9,True,True,False
+T cells CD4+ memory,False,229,63,0,63,0,62,8,True,False,False
+T cells CD4+ memory CXCR6+,False,209,63,24,62,0,61,9,True,True,False
+T cells CD4+ naive,False,157,59,134,50,0,43,12,True,True,False
+T cells CD4- CD8-,False,203,63,114,61,0,55,10,True,True,False
+T cells CD4- CD8-lo,False,217,62,0,58,0,55,9,True,False,False
+T cells CD8+ GZMK+,False,134,55,99,43,0,27,9,True,True,False
+T cells CD8+ TRGC2+,False,232,63,0,63,0,62,8,True,False,False
+T cells CD8+ tissue-resident,False,104,53,58,41,29,28,5,True,True,True
+T cells gd,False,228,63,0,61,0,54,8,True,False,False
+Tuft cells,False,213,50,18,37,0,19,9,True,True,False
+cDC1,False,201,63,84,62,0,61,9,True,True,False
+pDCs/cDC2,False,1,6,0,1,0,0,1,False,False,False
