@@ -77,7 +77,7 @@
 <body>
 <div class="page">
   <h1>Primary analysis pipeline: evidence-count prioritisation of Crohn’s disease drug targets</h1>
-  <p class="sub">Matches PLAN.md (28 November 2026). Four evidence sources are each spread over STRING and corrected for hub bias; genes are ranked by how many sources agree. The pipeline then splits on whether known drug-target labels may be used (Route A or B). Geneformer runs last, on every gene in the top 300, and may only make small, bounded moves. No stage has been run yet, so outputs state what each stage produces. Red labels mark the latest change.</p>
+  <p class="sub">Matches PLAN.md (28 November 2026). Four evidence sources are each spread over STRING and corrected for hub bias, and Geneformer adds a knockout score for every gene as a fifth source; genes are ranked by how many of the five agree. The pipeline then splits on whether known drug-target labels may be used (Route A or B). No stage has been run yet, so outputs state what each stage produces. Red labels mark the latest change.</p>
 
   <!-- ROW 1: inputs -->
   <div class="grid">
@@ -107,7 +107,7 @@
       <div class="hd"><div class="tag">Input · foundation model</div><div class="ttl">Geneformer</div></div>
       <div class="bd"><div>
         <p>gf-12L-38M-i4096 on Helical. Only foundation model in the plan.</p>
-        <p class="note">Used after ranking (stage S3), not as evidence.</p>
+        <p class="note">Scores every atlas gene (stage S3): a fifth evidence source.</p>
       </div></div>
     </div>
   </div>
@@ -223,7 +223,45 @@
     </div>
   </div>
 
-  <div class="arrows"><div style="grid-column: span 4; --lc: var(--purple)">↓ per source: direct percentile and network z; exclusions</div></div>
+  <!-- S3 GENEFORMER (all genes) -->
+  <div class="arrows"><div style="grid-column: span 4; --lc: var(--teal)">↓ atlas, Geneformer, gene universe U</div></div>
+  <div class="grid">
+    <div class="box teal s4">
+      <div class="hd"><div class="tag">Stage S3 · Geneformer <span class="own">Pat (set-up, merge); Dae, Pat, Batuhan (screen)</span> <span class="fix">Revised: scores every gene, fifth source</span></div><div class="ttl">Knockout screen of every atlas gene</div></div>
+      <div class="bd">
+        <div>
+          <ol>
+            <li>Pilot: 20 genes in fibroblasts (incl. OSMR, IL1R1 and two marker-only controls); gives the gate result and the cost per gene.</li>
+            <li>Full screen: <b>every</b> atlas gene (33,538), cut into three consecutive blocks (<i>split_genes.py</i>) only to share the runs; same cells, reference, nulls and settings for all three; results joined back into one table.</li>
+            <li>Delete the gene in copies of inflamed fibroblasts, re-embed, project the change onto the inflamed-to-healthy axis:</li>
+          </ol>
+          <div class="eq" data-tex="\Delta(g)=\big(z_{\setminus g}-z\big)\cdot\frac{h-d}{\lVert h-d\rVert}"></div>
+          <p class="note">z: cell embedding; h, d: healthy and inflamed centroids (mean of per-donor means). A Geneformer-predicted shift, not a simulated treatment.</p>
+        </div>
+        <div>
+          <div class="set"><b class="h">Settings</b>
+            Model: gf-12L-38M-i4096 on Helical<br>
+            Cells: ~300 healthy + ~150 inflamed fibroblasts, ≤ 10 per donor, one file<br>
+            Nulls: shared pool of 150 genes, binned by expression and DE size<br>
+            Score: mean Δ as z against same-bin nulls<br>
+            Detected in &lt; 10% of inflamed fibroblasts: untested, no score</div>
+          <div class="set fixed"><b class="h">Use as input</b>
+            Ranking: s₃ = percentile of z (direct only, no network walk)<br>
+            Learned model: feature <i>s3_z</i> (0 if untested); flags never features</div>
+        </div>
+        <div>
+          <div class="set"><b class="h">Gates (all or nothing)</b>
+            Donor-grouped AUROC inflamed vs healthy ≥ 0.65<br>
+            ≥ 95% of edited cells keep their cell type<br>
+            Every gene in U screened by Sunday 08:30</div>
+          <p class="note">If any gate fails, S3 is dropped as a source and reported as annotation only: a partial screen would favour whichever genes were tested.</p>
+        </div>
+      </div>
+      <div class="out">Output<span>s3_geneformer.csv: tested, Δ, z, passed for every atlas gene (joined)</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 4; --lc: var(--purple)">↓ per source: direct percentile and network z (S3: direct only); exclusions</div></div>
 
   <!-- ROW 5: evidence ranking -->
   <div class="grid">
@@ -231,8 +269,8 @@
       <div class="hd"><div class="tag">Stage 08 · ranking <span class="own">Batuhan</span></div><div class="ttl">Evidence ranking: count agreeing sources, no weights</div></div>
       <div class="bd">
         <div>
-          <div class="eq" data-tex="s_k(g)=\max\big(\operatorname{pct}(\text{direct}_k),\ \operatorname{pct}(z_k)\big),\qquad n(g)=\textstyle\sum_{k\in\{1,2,4,5\}}\mathbf{1}\big[s_k(g)\ge 0.95\big]"></div>
-          <p>Primary key n(g), 0–4 supporting sources. Tie-break by reciprocal rank fusion, then Ensembl ID:</p>
+          <div class="eq" data-tex="s_k(g)=\max\big(\operatorname{pct}(\text{direct}_k),\ \operatorname{pct}(z_k)\big),\qquad n(g)=\textstyle\sum_{k\in\{1,2,3,4,5\}}\mathbf{1}\big[s_k(g)\ge 0.95\big]"></div>
+          <p>Primary key n(g), 0–5 supporting sources (0–4 if S3 is dropped). Tie-break by reciprocal rank fusion, then Ensembl ID:</p>
           <div class="eq" data-tex="\text{RRF}(g)=\textstyle\sum_k \frac{1}{60+\text{rank}_k(g)}"></div>
         </div>
         <div>
@@ -240,7 +278,8 @@
             Support threshold: top 5% of U, direct or network<br>
             Before the network is ready: s<sub>k</sub> = direct percentile<br>
             Demoted genes lose one supporting source<br>
-            S3 and S6 are never sources here</div>
+            S3: direct percentile only, no network walk<br>
+            S6 is never a source</div>
         </div>
       </div>
       <div class="out">Output<span>Evidence ranking over U (gene_table.csv)</span></div>
@@ -270,7 +309,7 @@
         <div class="hd"><div class="tag">Stage A1</div><div class="ttl">List L = evidence ranking</div></div>
         <div class="bd"><div>
           <ol><li>No clinical block; L is the evidence ranking from stage 08.</li>
-          <li>If all disease databases are forbidden: ranking C (S1, S2, S4 only, no S5).</li></ol>
+          <li>If all disease databases are forbidden: ranking C (S1, S2, S3, S4; no S5).</li></ol>
         </div></div>
         <div class="out">Output<span>List L</span></div>
       </div>
@@ -304,7 +343,7 @@
             Metric: S6 positives in the top 100; median rank (out-of-fold for 4, 5)<br>
             Use 4 or 5 only if ≥ 3 more positives than 3 and it beats 1 and 2<br>
             If 3 does not beat 2: drop network z<br>
-            Learned model: L2 logistic regression, 5 folds by mechanism; never S3, clin_score or degree as features</div>
+            Learned model: L2 logistic regression on the 11 §6.3 features incl. s3_z; 5 folds by mechanism; never clin_score, druggability or S3 flags</div>
         </div></div>
         <div class="out">Output<span>Chosen evidence ranking</span></div>
       </div>
@@ -321,49 +360,7 @@
     </div>
   </div>
 
-  <div class="arrows"><div style="grid-column: span 2; --lc: var(--green)">↓ list L</div><div style="grid-column: span 2; --lc: var(--purple)">↓ list L</div></div>
-
-  <!-- GENEFORMER -->
-  <div class="grid">
-    <div class="box teal s4">
-      <div class="hd"><div class="tag">Stage S3 · Geneformer, both routes <span class="own">Pat</span> <span class="fix">Revised: runs after ranking on the whole top 300</span></div><div class="ttl">Knockout screen of every gene in L’s top N, then bounded refinement</div></div>
-      <div class="bd">
-        <div>
-          <ol>
-            <li>Pilot: 20 genes in fibroblasts (incl. OSMR, IL1R1 and two marker-only controls); gives the gate result and the cost per gene.</li>
-            <li>Screen <b>every</b> gene in ranks 1–N of L, N = 300 (or 200 / 150 / 100, set from the credit quote before any result).</li>
-            <li>Delete the gene in copies of inflamed fibroblasts, re-embed, project the change onto the inflamed-to-healthy axis:</li>
-          </ol>
-          <div class="eq" data-tex="\Delta(g)=\big(z_{\setminus g}-z\big)\cdot\frac{h-d}{\lVert h-d\rVert}"></div>
-          <p class="note">z: cell embedding; h, d: healthy and inflamed centroids (mean of per-donor means). A Geneformer-predicted shift, not a simulated treatment.</p>
-        </div>
-        <div>
-          <div class="set"><b class="h">Settings</b>
-            Model: gf-12L-38M-i4096 on Helical<br>
-            Cells: ~300 healthy + ~150 inflamed, ≤ 10 per donor, one file<br>
-            Nulls: shared pool of 150 genes, binned by expression and DE size<br>
-            Pass: z ≥ 2 and donor-bootstrap lower bound of mean Δ &gt; 0<br>
-            Detected in &lt; 10% of inflamed fibroblasts: untested, never moves</div>
-          <div class="set"><b class="h">Gates (fail → no change)</b>
-            Donor-grouped AUROC inflamed vs healthy ≥ 0.65<br>
-            ≥ 95% of edited cells keep their cell type</div>
-        </div>
-        <div>
-          <div class="set fixed"><b class="h">Refinement rule, fixed now</b>
-            Ranks 1–50 never move. Within ranks 51–N:</div>
-          <div class="eq" data-tex="\text{key}(g)=\text{rank}_L(g)-50\cdot\text{passed}(g)"></div>
-          <div class="set fixed"><b class="h">So</b>
-            A passing gene moves up at most 50 places<br>
-            Failing and untested genes are only overtaken<br>
-            No gene from outside the top N can enter<br>
-            Report the top 100 before and after, with genes that entered and left</div>
-        </div>
-      </div>
-      <div class="out">Output<span>s3_geneformer.csv (tested, Δ, z, passed) · refined list</span></div>
-    </div>
-  </div>
-
-  <div class="arrows"><div style="grid-column: span 4; --lc: var(--teal)">↓ refined list (or L unchanged if a gate failed)</div></div>
+  <div class="arrows"><div style="grid-column: span 2; --lc: var(--green)">↓ list L = final order</div><div style="grid-column: span 2; --lc: var(--purple)">↓ list L = final order</div></div>
 
   <!-- DELIVERY -->
   <div class="grid">
@@ -372,7 +369,7 @@
       <div class="bd">
         <div>
           <ol><li>Diversity cap (Seoyeon): tag the top ~300 with one of 12 mechanisms; at most 25 genes per mechanism in the top 100. A cap, not a quota.</li>
-          <li>Checks (§9): 100 unique genes; clinical block contains TNF, IL23A, ITGA4, JAK1…; ρ with degree; cohort agreement; leave one source out; S3 entries and exits listed.</li>
+          <li>Checks (§9): 100 unique genes; clinical block contains TNF, IL23A, ITGA4, JAK1…; ρ with degree; cohort agreement; leave one source out (incl. S3); every gene in U has an S3 row.</li>
           <li>Export and rationale.</li></ol>
         </div>
         <div>
@@ -382,7 +379,7 @@
             eval.md (§7 test, §9 checks)</div>
           <div class="set"><b class="h">Timeline</b>
             Submission 1: Saturday 20:00 (direct scores, no S3)<br>
-            Submission 2: Sunday 11:00 (+ network, S2, §7, S3 if gates pass)</div>
+            Submission 2: Sunday 11:00 (+ network, S2, §7, S3 if gates pass and all of U screened)</div>
         </div>
       </div>
       <div class="out">Output<span>Ranked top 100 IBD target genes</span></div>
