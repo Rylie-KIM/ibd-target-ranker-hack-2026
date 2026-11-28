@@ -25,6 +25,7 @@ from src import common
 
 S3 = common.results_dir("s3_geneformer")
 PEOPLE = ["pat", "dae", "batuhan"]
+PIPELINE_COLS = {"z_naive", "null_n", "identity", "is_null", "untested_reason", "owner"}
 EXTRA = ["z_naive", "owner", "atlas_position", "n_cells", "n_donors", "delta_sd", "identity", "self_cos_median",
          "det_infl_fibro", "de_score_fibro", "det_bin", "de_bin", "is_null", "null_n", "untested_reason"]
 
@@ -34,8 +35,13 @@ def main() -> None:
     frames, have = [], []
     for p in PEOPLE:
         f = S3 / "split" / f"results_{p}.csv"
-        if f.exists():
-            r = pd.read_csv(f, dtype={"ensembl_id": str})
+        r = pd.read_csv(f, dtype={"ensembl_id": str}) if f.exists() else None
+        if r is not None and not PIPELINE_COLS <= set(r.columns):
+            print(f"skipping {f.name}: not written by src.s3_geneformer.score (missing "
+                  f"{sorted(PIPELINE_COLS - set(r.columns))}); a different method cannot be merged. "
+                  f"Rerun that block with knockout.py + score.py")
+            r = None
+        if r is not None:
             assert set(r["ensembl_id"]) == set(tg.loc[tg["owner"] == p, "ensembl_id"]), f"{f} != {p}'s gene list"
             frames.append(r)
             have.append(p)

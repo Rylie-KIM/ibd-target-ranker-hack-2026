@@ -1,5 +1,7 @@
 # S3 Geneformer knockout screen
 
+**Summary for the team: [`FINDINGS.md`](FINDINGS.md)** (description, findings, Pat's result, what Dae and Batuhan run).
+
 Owner Pat · PLAN §4 S3 · model `gf-12L-38M-i4096` (Geneformer V2, 512-dim) on Helical. Pilot (28 Nov 18:22–18:47) in `pilot/`, see the end of this file. Full screen from 19:17 UTC.
 
 ## Commands (from the repo root)
@@ -41,6 +43,7 @@ Owner Pat · PLAN §4 S3 · model `gf-12L-38M-i4096` (Geneformer V2, 512-dim) on
 | `screen/gates.json`, `screen/shared_base.npz` | Gate results; shared base embeddings (control, reference, macrophages, axis) |
 | `screen/s3_<file>_genes.csv`, `screen/manifest_*.json`, `screen/anchors_<person>.json` | What is in each Helical file; anchor check per file |
 | `pca_control.csv` | PCA control Δ and z for all 8,949 testable genes |
+| `cosine_check.csv` | Helical-skill cosine shift on the same embeddings, against our Δ and z |
 | `run_log.md` | Helical dataset ids, run ids, quotes, times |
 | `embeddings/` | h5ad and `.npy` (git-ignored) |
 
