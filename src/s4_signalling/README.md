@@ -10,7 +10,7 @@ Owner: Seoyeon. PLAN §4 S4 is the specification; this note explains it and reco
 
 1. **The pair list** `external/s4_signalling/lr_pairs.csv`.
    - It is a dictionary of ligand ("key") → receptor ("lock"), e.g. OSM → `IL6ST_OSMR`.
-   - It has 3,779 pairs: LIANA `consensus` confirmed by ≥ 2 curated resources, plus all of CellPhoneDB v5.
+   - It has 3,058 pairs: LIANA `consensus` confirmed by ≥ 2 curated resources, plus CellPhoneDB v5, minus 721 definitely neuronal pairs (see below).
    - It holds no patient data and no cell types.
    - Rows with `ligand_type = small_molecule_via_enzyme` (e.g. PTGES → PTGER4 for prostaglandin E2) are scored the same way. The "ligand" value is the expression of the synthesising enzyme(s), and a multi-gene ligand such as `NT5E_SLC29A1` takes its lowest gene, like a complex.
 2. **The atlas** `data/IBDverse_TI_atlas_300k_cells.h5ad`, opened directly as `common.ATLAS`. An `.h5ad` is one file that holds several tables, so there is nothing inside it to extract separately. S4 uses:
@@ -78,9 +78,110 @@ CXCL9/10+ macrophages and SOD2+ monocytes barely exist in healthy tissue at any 
 
 **To agree with Dae** (S1 uses ≥ 10 cells for pseudobulk DE; S4's means are a different calculation, so the thresholds need not match).
 
-## Open proposal: expression filter
+## Expression filter: recommended at 5% (to agree with Dae)
 
-Before testing, keep a pair × cell-type combination only if the ligand is detected (≥ 1 UMI) in ≥ 10% of the sender cells and the receptor in ≥ 10% of the receiver cells, in either group. This drops signals that are not there (e.g. neurotransmitter pairs in immune cells), reduces the number of tests and so the BH burden. Not in PLAN; to agree with Dae.
+**Rule.** Before testing, keep a pair × sender × receiver combination only if:
+- the ligand is detected (≥ 1 UMI) in ≥ **5%** of the sender cells, and
+- the receptor in ≥ **5%** of the receiver cells,
+- in either Healthy or CD_inflamed.
+
+For a complex, every subunit must pass. Not in PLAN.
+
+**Why a filter at all:**
+1. **Fewer tests.** `lr_pairs.csv` is a whole-body dictionary (3,058 pairs after removing 721 neuronal ones), and there are about 57 × 7 × 2 cell-type combinations. Testing everything adds a large number of tests on signals that are not present in the gut, which makes the BH correction harsher on the real ones.
+2. **No hits from near-empty genes.** For a gene seen in < 5% of cells, most donor means are exactly 0. A Wilcoxon test on mostly zeros can turn significant because of a handful of cells in a few donors.
+3. **Standard practice.** CellPhoneDB and LIANA both default to a 10% expression proportion.
+
+**Why 5% and not the usual 10%.** Measured on the atlas, 28 Nov. Values are the highest detection fraction over the 57 labels, taking the better of the two conditions. Full table: `results/s4_signalling/key_gene_detection.csv`.
+
+| Gene | Highest detection (cell type) | Labels ≥ 10% | Labels ≥ 5% |
+|---|---|---|---|
+| TNF | 42% (T cells CD4+ memory CXCR6+) | 17 | 20 |
+| TNFSF15 | 43% (Enterocytes mid villus) | 16 | 21 |
+| MADCAM1 | 38% (Endothelial cells) | 1 | 3 |
+| OSM | 24% (Monocytes SOD2+) | 3 | 3 |
+| OSMR | 57% (Endothelial cells) | 3 | 3 |
+| PTGES | 28% (Fibroblasts) | 4 | 6 |
+| IL11RA | 13% | 5 | 21 |
+| IL23A | 6.4% (T cells CD4+ naive) | **0** | 2 |
+| IL12B | 1.2% | 0 | 0 |
+| IL11 | 2.3% (Fibroblasts) | 0 | 0 |
+
+- **TNF is safe.** It is low in the focus cells (`docs/data-pack.md`: ≤ 3%) but well detected in T cells, which are senders in direction 1. The main S4 axes (TNF, TL1A, MAdCAM-1, OSM–OSMR, PGE2–EP4) pass at either threshold.
+- **5% matches the gene universe U** (PLAN §4: detected in ≥ 5% of cells of at least one label). The same rule then applies across the pipeline, and 5% keeps more borderline signals than 10% (e.g. IL11RA: 21 labels instead of 5).
+- **What no threshold rescues.** IL-23 (`IL12B_IL23A`: IL12B reaches only 1.2%) and IL11 (2.3%) are barely captured by 10x in this atlas. Without a filter their tests would rest on a few cells. They should not come from S4: IL23A/IL12B are in the clinical block, and IL-23 genetics (IL23R) is in S5. The rationale should state this honestly.
+
+**Alternative considered: no filter.** It keeps IL11 and IL-23 in the tests but cannot make them reliable, and it pays the full multiple-testing cost of thousands of absent signals. Rejected.
+
+## First runs (28 Nov) and the neuronal-signal decision
+
+`run.py` works end to end in about 30 s, using a cached per-donor table in `data/cache/`.
+
+**Expression is pseudobulk.** Counts are summed per donor × cell type and normalised once, not averaged per cell. Reason: inflamed cells capture more RNA (median 1.12×, fibroblasts 1.45×), which raises per-cell averages of almost every gene. Results barely changed after the switch, so depth was not the main driver.
+
+**Run 1, with the full 3,779-pair list:**
+- 81,350 tests, 851 scored genes, 100 seeds.
+- About 49% of tests had BH < 0.1, and about 89% of those were "up". With 64 inflamed and 232 healthy donors the test has a lot of power, and inflamed tissue shifts many genes. Each gene has a median of 83 chances (pairs × cell types) to find a "best" test.
+- **14 seeds were neuronal synapse genes:** GLS/SLC1A3 → GRIN1/GRIN2B/GRIN2D, NRXN/NLGN/CLSTN, GRIK. For example, GRIN2B in bottom-villus goblet cells rises from 1.1% to 5.5% detection and only just passes the 5% filter.
+- **Requiring both cohorts did not fix it.** Neuronal tests replicated in Discovery and Replication (254 of 665), while OSM→OSMR (0 of 3) and MAdCAM-1 (0 of 16) did not.
+- **A 10% filter was a poor trade.** It left 5 neuronal seeds but dropped IL1B from rank 20 to 514.
+
+### Decision: remove definitely neuronal signals (applied in `lr_pairs.py`, rule C)
+
+**Does the gut have neurons? Yes.** The gut has its own nervous system, the enteric nervous system, with hundreds of millions of neurons in the submucosal and myenteric plexuses. **This dataset has none.** None of the 57 atlas labels is a neuron or a glial cell. The samples are mucosal biopsies, and the neuron cell bodies sit deeper, in the submucosa and muscle layer. Their nerve fibres reach the mucosa, but dissociated single-cell sequencing captures cell bodies, not fibres.
+
+**Why removing them is still right.**
+- S4 can only test signals between cell types that are in the atlas. A glutamate "synapse" from a macrophage to a goblet cell is not neuronal transmission: GLS is a metabolic enzyme present almost everywhere, used here as a proxy for glutamate.
+- Real neuron–immune signalling in IBD (e.g. acetylcholine, VIP and CGRP from nerves) cannot be tested here, because the neurons that send it are missing. **The rationale should say this is out of reach of the dataset**, not that it does not matter.
+
+**What was removed: 721 pairs**
+
+| Removed by | Pairs |
+|---|---|
+| CellPhoneDB v5 class "Signaling by Glutamate" | 400 |
+| "Signaling by GABA" | 238 |
+| "Signaling by Neuroligin" | 15 |
+| "Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein" (LRRTM) | 14 |
+| "Signaling by SLIT and NTRK-like protein" (SLITRK) | 12 |
+| "Signaling by Teneurin" | 12 |
+| "Signaling by Neurexin" | 10 |
+| "Signaling by Calsyntenin" | 9 |
+| "Signaling by Glycine" | 8 |
+| Gene family match on remaining rows (GRIN, GRIK, GRIA, GRID, GRM, GABR, GLRA/B, NRXN, NLGN, LRRTM, SLITRK, CLSTN) | 3 |
+| **Total** | **721** |
+
+**Kept on purpose**, because atlas cells make them or they have known non-neuronal roles:
+- serotonin and melatonin (enterochromaffin cells);
+- acetylcholine and choline acetyltransferase (tuft cells);
+- histamine (mast cells);
+- somatostatin, neurotensin and other gut peptides (enteroendocrine cells);
+- catecholamines, ephrins, semaphorins, neurotrophins.
+
+SLURP1→CHRNA7 is also kept: an epithelial ligand acting on a macrophage nicotinic receptor, not neuronal. TENM2/3 remain as seeds through teneurin–latrophilin (ADGRL) pairs that are not classed as teneurin signalling. Latrophilins are also expressed outside neurons, so these were left in.
+
+### Run 2, with the cleaned 3,058-pair list (current results)
+
+| | Run 1 (3,779 pairs) | **Run 2 (3,058 pairs)** |
+|---|---|---|
+| Genes in the pair list | 1,426 | 1,337 |
+| Tests | 81,350 | 79,389 |
+| Scored genes | 851 | 808 |
+| Neuronal seeds | 14 | **0** |
+
+**Rank of key genes:**
+
+| Run | CXCL9 | IL1B | ITGA4 | ITGB7 | PTGER4 | TNF | TNFSF15 | MADCAM1 | OSM | OSMR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 20 | 66 | 155 | 200 | 309 | 385 | 501 | 660 | 685 |
+| 2 | 1 | 14 | 52 | 135 | 179 | 282 | 357 | 472 | 628 | 652 |
+
+**Run 2 seeds** include CXCL9/10/2/3 and CXCR2/3, IL1B–IL1R1/IL1RAP/IL1RN, ICAM1/2, ITGA4, ITGAM, ITGB2, CD274 (PD-L1), PDCD1 (PD-1), CTLA4, CD80, IL7–IL7R, SAA1–FPR2, LCN2, ALOX5/ALOX5AP, LTC4S, THBS1 and WNT5A–ROR1/2. Full list: `seed == 1` in `results/s4_signalling/s4_signalling.csv`.
+
+**Still open:**
+- IL23R is not scored: its ligand IL12B_IL23A fails the 5% filter.
+- OSM/OSMR rank low: their best tests (S100A8/9+ monocytes → fibroblasts) have few healthy donors.
+
+**Note for the ranking (Batuhan).** S4 scores only about 800 genes. In the evidence ranking a source "supports" a gene in the top 5% of U (PLAN §6.1), and 5% of U may be about as many genes as S4 scores at all. If so, almost every S4-scored gene counts as support, so which genes pass the filter matters more than their order. Check this once U exists.
 
 ## No train/test split, and why
 

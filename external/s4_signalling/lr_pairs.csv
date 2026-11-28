@@ -14,9 +14,6 @@ ADGRG6,COL4A3,cellphonedb_v5,1,cellphonedb_v5,protein,Adhesion-Adhesion,Adhesion
 ADGRG6,COL4A4,cellphonedb_v5,1,cellphonedb_v5,protein,Adhesion-Adhesion,Adhesion by Collagen/Integrin
 ADGRG6,COL4A5,cellphonedb_v5,1,cellphonedb_v5,protein,Adhesion-Adhesion,Adhesion by Collagen/Integrin
 ADGRG6,COL4A6,cellphonedb_v5,1,cellphonedb_v5,protein,Adhesion-Adhesion,Adhesion by Collagen/Integrin
-ADGRL1,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-ADGRL1,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-ADGRL1,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
 ADGRL3,UNC5A,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,
 ADIPOQ,ADIPOR1,consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,,
 ADIPOQ,ADIPOR1_ADIPOR2,cellphonedb_v5,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,
@@ -236,7 +233,6 @@ CALCB,CALCR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v
 CALCB,CALCRL,consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,,
 CALCB,CALCRL_RAMP1,cellphonedb_v5,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calcitonin
 CALCB,RAMP1,consensus,2,connectomedb2020;cellphonedb_v5,protein,,
-CBLN1_NRXN1,GRID2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 CBR1,PTGFR,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Prostaglandin
 CCK,CCKAR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Cholecystokinin
 CCK,CCKBR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Cholecystokinin
@@ -475,15 +471,6 @@ CLEC2A,KLRF2,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,
 CLEC2B,KLRF1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leptin
 CLEC2D,KLRB1,consensus,2,cellchatdb;connectomedb2020,protein,,
 CLEC4G,LAG3,consensus,2,icellnet;connectomedb2020,protein,,
-CLSTN1,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN1,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN1,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN2,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN2,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN2,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN3,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN3,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
-CLSTN3,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Calsyntenin
 CLU,TREM2_TYROBP,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 CNTF,CNTFR_IL6ST,consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,,
 CNTF,CNTFR_IL6ST_LIFR,cellphonedb_v5,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,
@@ -779,9 +766,6 @@ CYP21A2,NR3C2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-R
 CYP27B1,VDR,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Steroids
 CYP3A4,NR1H4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Steroids
 DAG1,CELSR3,cellphonedb_v5,1,cellphonedb_v5,protein,Adhesion-Adhesion,
-DAG1,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-DAG1,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-DAG1,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 DAGLA,CNR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Arachidonoylglycerol
 DAGLA,CNR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Arachidonoylglycerol
 DAGLA,GPR55,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Arachidonoylglycerol
@@ -1146,244 +1130,6 @@ FRZB,WNT9B,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Ligand,Signaling by WN
 FSHB,FSHR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,
 FTH1,SCARA5,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 FTL,SCARA5,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
-GAD1_SLC32A1,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC32A1,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A1,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A11,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A12,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A13,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A6,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD1_SLC6A8,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC32A1,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A1,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A11,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A12,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A13,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A6,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABBR1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABBR2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA1_GABRB2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA1_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA1_GABRB2_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA1_GABRB3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA1_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA2_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA3_GABRB3_GABRE,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA3_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA3_GABRB3_GABRQ,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA4_GABRB2_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA4_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA4_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA5_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA6_GABRB3_GABRD,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
-GAD2_SLC6A8,GABRA6_GABRB3_GABRG2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by GABA
 GAL,GALR1,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Galanin
 GAL,GALR1_GPR151,cellphonedb_v5,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Galanin
 GAL,GALR2,cellphonedb_v5;consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Galanin
@@ -1481,406 +1227,6 @@ GJC1,GJA1,cellphonedb_v5,1,cellphonedb_v5,protein,Gap-Gap,Adhesion by GAP juncti
 GJC1,GJA3,cellphonedb_v5,1,cellphonedb_v5,protein,Gap-Gap,Adhesion by GAP junction
 GJC1,GJA5,cellphonedb_v5,1,cellphonedb_v5,protein,Gap-Gap,Adhesion by GAP junction
 GJC1,GJC1,cellphonedb_v5,1,cellphonedb_v5,protein,Gap-Gap,Adhesion by GAP junction
-GLS2_SLC17A6,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A6,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A7,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC17A8,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A1,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A2,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A3,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A6,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS2_SLC1A7,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A6,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A7,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC17A8,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A1,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A2,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A3,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A6,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIA3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIA4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK1_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK1_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK2_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK2_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK3_GRIK4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIK3_GRIK5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIN1_GRIN2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIN1_GRIN2B,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIN1_GRIN2C,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRIN1_GRIN2D,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM3,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM5,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
-GLS_SLC1A7,GRM8,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glutamate
 GNRH1,GNRHR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Progonadoliberin
 GNRH1,GNRHR2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Progonadoliberin
 GNRH2,GNRHR,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Progonadoliberin
@@ -2426,19 +1772,6 @@ LRRC4B,PTPRD,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,
 LRRC4B,PTPRF,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine Rich Repeat And Fibronectin
 LRRC4B,PTPRS,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine Rich Repeat And Fibronectin
 LRRC4C,PTPRF,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine Rich Repeat And Fibronectin
-LRRTM1,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM1,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM1,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM2,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM2,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM2,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM3,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM3,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM3,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM4,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM4,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM4,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
-LRRTM4,PTPRS,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
 LTA,TNFRSF14,cellphonedb_v5;consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Tumor necrosis factor
 LTA,TNFRSF1A,cellphonedb_v5;consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Tumor necrosis factor
 LTA,TNFRSF1B,cellphonedb_v5;consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Tumor necrosis factor
@@ -2475,7 +1808,6 @@ MSTN,ACVR2B_TGFBR1,cellphonedb_v5;consensus,4,cellchatdb;icellnet;connectomedb20
 MT-RNR2,FPR2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Humanin
 MT-RNR2,FPR3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Humanin
 NAMPT,INSR,consensus,2,cellchatdb;connectomedb2020,protein,,
-NCAM1,AGRN,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein
 NCAM1,FGFR1,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Fibroblast growth factor
 NCR3LG1,NCR3,cellphonedb_v5;consensus,3,icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,
 NDP,FZD4,consensus,2,connectomedb2020;cellphonedb_v5,protein,,
@@ -2499,22 +1831,6 @@ NELL2,ROBO3,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,L
 NGF,NGFR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Beta-nerve growth factor
 NGF,NTRK1,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Beta-nerve growth factor
 NGF,SORT1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Beta-nerve growth factor
-NLGN1,NRXN1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN1,NRXN2,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN1,NRXN3,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN2,NRXN1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN2,NRXN2,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN2,NRXN3,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN3,NRXN1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN3,NRXN2,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN3,NRXN3,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN3,PTPRD,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN4X,NRXN1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN4X,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN4X,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN4Y,NRXN1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN4Y,NRXN2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuroligin
-NLGN4Y,NRXN3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 NMB,GRPR,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuromedin
 NMB,NMBR,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuromedin
 NMS,NMUR1,cellphonedb_v5;consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuromedin
@@ -2565,11 +1881,6 @@ NRG4,ERBB2_ERBB4,consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,
 NRG4,ERBB4,cellphonedb_v5,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neuregulin
 NRTN,GFRA1_RET,consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,,
 NRTN,GFRA2_RET,cellphonedb_v5;consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Neurotrophin
-NRXN1,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-NRXN1,DAG1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-NRXN2,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-NRXN2,DAG1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
-NRXN3,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,Signaling by Neurexin
 NSMF,GNRHR,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 NT5E_SLC29A1,ADORA1,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Adenosine
 NT5E_SLC29A1,ADORA2A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Adenosine
@@ -2953,14 +2264,6 @@ SHH,GAS1_PTCH2,cellphonedb_v5,3,cellchatdb;connectomedb2020;cellphonedb_v5,prote
 SHH,HHIP,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Ligand,Signaling by Sonic hedgehog
 SHH,PTCH1_SMO,consensus,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,,
 SHH,PTCH2_SMO,consensus,3,cellchatdb;connectomedb2020;cellphonedb_v5,protein,,
-SHMT1_SLC6A5,GLRA1_GLRB,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT1_SLC6A5,GLRA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT1_SLC6A9,GLRA1_GLRB,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT1_SLC6A9,GLRA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT2_SLC6A5,GLRA1_GLRB,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT2_SLC6A5,GLRA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT2_SLC6A9,GLRA1_GLRB,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
-SHMT2_SLC6A9,GLRA2,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Glycine
 SIGLEC15,CD44,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,
 SIRPB1_TYROBP,CD47,cellphonedb_v5,1,cellphonedb_v5,protein,Receptor-Receptor,
 SLC18A1_TPH1,HTR1A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Serotonin
@@ -3041,19 +2344,7 @@ SLC6A4_TPH2,HTR4,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligan
 SLC6A4_TPH2,HTR5A,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Serotonin
 SLC6A4_TPH2,HTR6,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Serotonin
 SLC6A4_TPH2,HTR7,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Serotonin
-SLIT1,ROBO1,cellphonedb_v5;consensus,3,icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
 SLIT1,ROBO2,consensus,2,icellnet;connectomedb2020,protein,,
-SLIT2,ROBO1,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLIT2,ROBO2,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK1,PTPRD,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK1,PTPRS,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK2,PTPRD,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK2,PTPRS,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK3,PTPRD,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK4,OLR1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK4,PTPRS,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK5,PTPRS,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
-SLITRK6,PTPRS,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by SLIT and NTRK-like protein
 SLURP1,CHRNA7,consensus,2,cellchatdb;connectomedb2020,protein,,
 SOSTDC1,LRP5,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Sclerostin domain-containing protein
 SOSTDC1,LRP6,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Sclerostin domain-containing protein
@@ -3103,18 +2394,6 @@ TAFA5,S1PR2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by
 TAX1BP3,ADGRB1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Thromboxane
 TAX1BP3,ADGRB2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Thromboxane
 TBXAS1,TBXA2R,cellphonedb_v5,1,cellphonedb_v5,small_molecule_via_enzyme,Ligand-Receptor,Signaling by Thromboxane
-TENM1,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM1,ADGRL2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM1,ADGRL3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM2,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM2,ADGRL2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM2,ADGRL3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM3,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM3,ADGRL2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM3,ADGRL3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM4,ADGRL1,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM4,ADGRL2,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
-TENM4,ADGRL3,cellphonedb_v5,1,cellphonedb_v5,protein,Ligand-Receptor,Signaling by Teneurin
 TF,TFR2,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Transferrin
 TF,TFRC,cellphonedb_v5;consensus,2,connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Transferrin
 TGFA,EGFR,cellphonedb_v5,4,cellchatdb;icellnet;connectomedb2020;cellphonedb_v5,protein,Ligand-Receptor,Signaling by Transforming growth factor

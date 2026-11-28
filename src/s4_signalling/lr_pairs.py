@@ -15,6 +15,14 @@ lr_pairs.csv = (A) LIANA `consensus` pairs confirmed by >= 2 curated resources
     ProstaglandinE2_byPTGES) are represented by the genes of their synthesising enzymes /
     transporters: ligand_type = "small_molecule_via_enzyme".
 
+(C) Definitely neuronal signals are removed: the atlas is ileal biopsies with no neurons, and the first
+    S4 run made 14 seeds from them (GLS/SLC1A3 -> GRIN, NRXN/NLGN). Removed: CellPhoneDB v5 rows in
+    NEURONAL_CLASSES (synaptic neurotransmitters glutamate/GABA/glycine and synapse organisers), plus any
+    remaining row whose ligand or receptor is in a NEURONAL_FAMILIES gene family (same signals listed
+    by consensus under other names). Kept: serotonin, melatonin (enterochromaffin cells), acetylcholine
+    (tuft cells), histamine (mast cells), gut peptides (enteroendocrine cells), catecholamines, ephrins,
+    semaphorins and other signals with known non-neuronal roles.
+
 Complex subunits are joined by '_' in alphabetical order (IL6ST_OSMR), so the same pair from both
 sources is merged into one row. Rationale and audit: external/s4_signalling/SOURCE.md.
 
@@ -38,6 +46,14 @@ from src import common
 MIN_CURATED = 2
 LIANA_CURATED = ("cellchatdb", "icellnet", "connectomedb2020")
 V5 = "cellphonedb_v5"
+NEURONAL_CLASSES = {
+    "Signaling by Glutamate", "Signaling by GABA", "Signaling by Glycine",
+    "Signaling by Neuroligin", "Signaling by Neurexin", "Signaling by Calsyntenin",
+    "Signaling by Leucine-Rich Repeat Transmembrane Neuronal Protein",
+    "Signaling by SLIT and NTRK-like protein", "Signaling by Teneurin",
+}
+# Neurotransmitter receptors and synapse organisers (gene-symbol prefixes, whole subunit match).
+NEURONAL_FAMILIES = r"^(GRIN|GRIK|GRIA|GRID|GRM\d|GABR|GLR[AB]|NRXN|NLGN|LRRTM|SLITRK|CLSTN)"
 # Pairs the final list must contain (ligand gene, receptor gene); the script stops if one is lost.
 MUST_KEEP = [
     ("TNF", "TNFRSF1A"), ("TNF", "TNFRSF1B"), ("TNFSF15", "TNFRSF25"), ("MADCAM1", "ITGB7"),
@@ -115,6 +131,13 @@ def main() -> None:
                                if (s == "small_molecule_via_enzyme").any() else "protein"),
                   v5_directionality=("v5_directionality", "first"),
                   v5_classification=("v5_classification", "first")))
+    is_neuro_class = union.v5_classification.isin(NEURONAL_CLASSES)
+    fam = lambda s: s.str.split("_").map(lambda gs: any(pd.Series(gs).str.match(NEURONAL_FAMILIES)))
+    is_neuro_gene = fam(union.ligand) | fam(union.receptor)
+    removed = union[is_neuro_class | is_neuro_gene]
+    print(f"removed {len(removed):,} definitely neuronal rows ({int(is_neuro_class.sum()):,} by v5 class, "
+          f"{int((is_neuro_gene & ~is_neuro_class).sum()):,} more by gene family)")
+    union = union[~(is_neuro_class | is_neuro_gene)].copy()
     union["curated_in"] = [support(l, r) for l, r in zip(union.ligand, union.receptor)]
     union["n_curated"] = union.curated_in.str.split(";").map(lambda x: len([y for y in x if y]))
     union = union[["ligand", "receptor", "source", "n_curated", "curated_in", "ligand_type",

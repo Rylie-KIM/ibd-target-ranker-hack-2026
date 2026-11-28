@@ -8,7 +8,7 @@ How S4 uses these pairs (signal per donor, units, thresholds) is in `src/s4_sign
 
 | File | Source | Version | Downloaded | SHA-256 | In git |
 |---|---|---|---|---|---|
-| `lr_pairs.csv` | **S4 input.** Built by `src/s4_signalling/lr_pairs.py`: (A) LIANA `consensus` pairs confirmed by ≥ 2 curated resources ∪ (B) all CellPhoneDB v5 original interactions | liana 1.10.0 + CellPhoneDB v5.0.0 | 2026-11-28 | `4d509870703b8161a85749ac550a4dd680e38b96d3e8d147182272c06b3a6553` | yes |
+| `lr_pairs.csv` | **S4 input.** Built by `src/s4_signalling/lr_pairs.py`: (A) LIANA `consensus` pairs confirmed by ≥ 2 curated resources ∪ (B) CellPhoneDB v5 original interactions, minus (C) 721 definitely neuronal pairs | liana 1.10.0 + CellPhoneDB v5.0.0 | 2026-11-28 | `b55f4a4d612e663b0c3d882246da9dadba346ede453ceee6e0d247de629ede8e` | yes |
 | `lr_pairs_all.csv` | Every LIANA `consensus` pair with `n_curated`, `curated_in` (audit trail for filter A) | liana 1.10.0 | 2026-11-28 | `ed540fc875905d7d51a9e0969d76b7d4abbdc004366324396ae1f5c30ca23a61` | yes |
 | `cellphonedb_v5/interaction_input.csv` | github.com/ventolab/cellphonedb-data, release `v5.0.0` (2023-10-31), `data/` | v5.0.0 | 2026-11-28 | `3cf0ceace45dcb42478f0e6a7be9a50104794eac68d731f7c82d4c13325175ab` | yes |
 | `cellphonedb_v5/complex_input.csv` | same | v5.0.0 | 2026-11-28 | `c761b75f5438d5b23f9fefa5ddaac84acb127fe5dd72fe931d5c07d8a557b362` | yes |
@@ -23,7 +23,7 @@ They contain **no patient data**. Each is a dictionary of which ligand ("key") b
 
 | File | Rows | Use |
 |---|---|---|
-| `lr_pairs.csv` | **3,779 pairs, 1,426 genes** | **The list S4 reads** |
+| `lr_pairs.csv` | **3,058 pairs, 1,337 genes** | **The list S4 reads** |
 | `lr_pairs_all.csv` | 4,620: the whole LIANA `consensus` list | Audit only: which curated resources confirm each consensus pair, i.e. why it was kept or dropped |
 | `cellphonedb_v5/` | CellPhoneDB's own release tables | Raw input for part B |
 
@@ -37,11 +37,16 @@ They contain **no patient data**. Each is a dictionary of which ligand ("key") b
 | `ligand_type` | `protein`, or `small_molecule_via_enzyme` (see below) |
 | `v5_directionality`, `v5_classification` | CellPhoneDB v5 annotation, e.g. `Ligand-Receptor` / `Signaling by Prostaglandin` (blank for consensus-only rows) |
 
-**Composition:**
-- By source: 1,333 rows in both sources, 1,963 in CellPhoneDB v5 only, 483 in consensus only.
-- By ligand type: 2,751 protein ligands and 1,028 small-molecule ligands.
-- 858 rows are neurotransmitter or neuronal signals (glutamate, GABA, serotonin and others), kept on purpose (rationale below).
+**Composition** (after removing neuronal pairs):
+- By source: 1,314 rows in both sources, 1,261 in CellPhoneDB v5 only, 483 in consensus only.
+- By ligand type: 2,676 protein ligands and 382 small-molecule ligands.
 - 11 genes are absent from the atlas, so S4 cannot measure them: CMKLR2, GNRHR2, KIR2DL2, KIR2DL5A, KIR2DS4, KIR3DS1, MT-RNR2, PRXL2B, TAFA1, TAFA4, TAFA5.
+
+**Neuronal pairs removed (rule C, 28 Nov): 721 of 3,779.**
+- Of these, 718 are CellPhoneDB v5 rows classed as glutamate, GABA or glycine signalling, or as synapse organisers (neuroligin, neurexin, calsyntenin, LRRTM, SLITRK, teneurin). The other 3 matched neuronal gene families.
+- Reason: the atlas contains no neurons (mucosal biopsies). The first S4 run nevertheless made 14 seeds out of these pairs, such as GLS/SLC1A3 → GRIN.
+- The gut does have neurons (the enteric nervous system), but they sit below the mucosa and are not in this dataset.
+- This reverses the earlier "keep neurotransmitter rows" choice. Details and the list of signals deliberately kept are in `src/s4_signalling/README.md`.
 
 **Small-molecule ligands.** CellPhoneDB v5 represents a non-protein signal by the genes of the enzymes or transporters that make it. For example, prostaglandin E2 is shown as PTGES, PTGES2 or PTGES3, and adenosine as NT5E + SLC29A1. **The enzyme's expression stands in for the amount of the molecule; the molecule itself is not measured.** The rationale must say so.
 
@@ -119,7 +124,7 @@ LIANA's CellPhoneDB copy looked wrong: it lacks TNF→TNFR1/2 and pairs TNF with
 1. **The vote uses the v5 original.** In filter A, LIANA's CellPhoneDB copy is replaced by the v5 original. With the faulty copy, 1,536 consensus pairs passed; with the original, 1,816 pass.
 2. **All v5 interactions are added without a second source.** v5 is manually curated per interaction (curator, PMID). The "≥ 2" rule exists only to clean LIANA's automatically merged `consensus`.
 3. **Orientation.** For v5 `Ligand-Receptor` rows, `partner_a` is the ligand and `partner_b` the receptor; the protein annotation agrees in 2,002 rows against 79. Adhesion, ligand–ligand, receptor–receptor and gap-junction rows are symmetric and are kept in both directions (e.g. MAdCAM-1 ↔ α4β7).
-4. **Neurotransmitter rows are kept.** Removing them by hand would be arbitrary. They should drop out in S4 because the genes are barely expressed in gut immune and stromal cells, especially with the expression filter proposed in `src/s4_signalling/README.md`.
+4. **Neurotransmitter rows were first kept, then the definitely neuronal ones were removed** (rule C). The first S4 run showed they do not drop out on their own: 14 of 100 seeds came from glutamate and synapse pairs. See "Neuronal pairs removed" above.
 5. **Duplicates are merged.** Subunits are sorted alphabetically, so the same pair from both sources becomes one row (`source` = both). No duplicate (ligand, receptor) rows remain.
 
 The script stops with an error if any of 17 required pairs is missing: the 16 checklist pairs plus PTGES→PTGER4.
