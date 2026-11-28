@@ -7,7 +7,8 @@ Reads   atlas gene list (common.atlas_genes(): 33,538 genes)
         external/filters/hgnc_genes.tsv                      HGNC: locus group/type, gene groups
         external/filters/van_den_brink_2017_dissociation_genes.txt
         external/filters/regev_lab_cell_cycle_genes.txt     (Tirosh et al. 2016, 97 genes)
-        external/filters/hart_CEGv2.txt                      core essential genes (DepMap stand-in)
+        external/filters/CRISPRInferredCommonEssentials.csv  DepMap 26Q3 common essentials (2,263 genes)
+        external/filters/hart_CEGv2.txt                      Hart CEGv2, fallback if the DepMap file is missing
         results/labels/ibd_target_labels.csv                 S6 positives (essential-gene exemption)
         results/s5_genetics/s5_genetics.csv if present, else results/opentargets/ibd_gene_evidence.csv
 Writes  results/filters/exclusions.csv   ensembl_id, symbol, action (remove/demote), reason, rule
@@ -54,11 +55,26 @@ def read_list(name: str) -> set[str]:
             if l.strip() and not l.startswith("GENE")}
 
 
+DEPMAP = "CRISPRInferredCommonEssentials.csv"
+
+
 def core_essentials() -> set[str]:
-    """Hart CEGv2 core essential genes as Ensembl IDs, mapped through their HGNC IDs (the file uses
-    2017 symbols, e.g. AARS for today's AARS1)."""
-    ceg = pd.read_csv(EXT / "hart_CEGv2.txt", sep="\t", dtype=str)
+    """Common essential genes as Ensembl IDs.
+
+    DepMap 26Q3 `CRISPRInferredCommonEssentials.csv` (PLAN §8), rows like "AARS1 (16)", mapped by
+    current HGNC symbol, then previous symbol. If that file is missing, Hart CEGv2 is used instead,
+    mapped through its HGNC IDs (it uses 2017 symbols, e.g. AARS for today's AARS1).
+    """
     h = pd.read_csv(EXT / "hgnc_genes.tsv", sep="\t", dtype=str).fillna("")
+    if (EXT / DEPMAP).exists():
+        dm = pd.read_csv(EXT / DEPMAP).iloc[:, 0].str.replace(r"\s*\(\d+\)$", "", regex=True)
+        prev = h.assign(p=h.prev_symbol.str.split("|")).explode("p")
+        ens = dm.map(dict(zip(h.symbol, h.ensembl_gene_id))).fillna(dm.map(dict(zip(prev.p, prev.ensembl_gene_id))))
+        missing = dm[ens.isna() | (ens == "")].tolist()
+        print(f"essentials: DepMap {DEPMAP}, {len(dm):,} genes" + (f", unmapped {missing}" if missing else ""))
+        return set(ens.dropna()) - {""}
+    print("essentials: DepMap file missing, using Hart CEGv2")
+    ceg = pd.read_csv(EXT / "hart_CEGv2.txt", sep="\t", dtype=str)
     ens = ceg.HGNC_ID.map(h.set_index("hgnc_id").ensembl_gene_id)
     missing = ceg.GENE[ens.isna() | (ens == "")].tolist()
     if missing:
@@ -142,7 +158,7 @@ def main() -> None:
         ("cell_cycle", "cell-cycle gene (Tirosh 2016)", sym.isin(read_list("regev_lab_cell_cycle_genes.txt") | {"MKI67"})),
         ("histone", "histone", groups.map(lambda s: bool(s & HISTONE_GROUPS))),
         ("housekeeping", "housekeeping (PLAN §8 list)", sym.isin(HOUSEKEEPING)),
-        ("essential", "core essential gene (Hart CEGv2; DepMap stand-in)", essential & ~exempt),
+        ("essential", "common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials)", essential & ~exempt),
     ]
     for rule, reason, mask in demote_rules:
         mask = mask & ~removed

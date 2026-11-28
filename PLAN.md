@@ -233,7 +233,7 @@ Run once the evidence ranking exists, before Submission 2. It answers "is our ev
 Applied before ranking, each with a reason in `results/filters/exclusions.csv`. Resolve `-1` duplicates by Ensembl ID.
 
 - **Remove:** non-protein-coding; mitochondrial-encoded; ribosomal proteins (curated list, keep RPS6KA1); immunoglobulin/TCR segments (keep IGF1R); haemoglobin; technical sex markers (XIST, RPS4Y1, DDX3Y); IL17A, IL17RA (blockade worsened Crohn's). **Not** the 66 ambient-flagged genes in `results/de/de_summary.csv` (changed 28 Nov, Seoyeon): that flag marks likely contamination in the *focus-cell DE*, which S1 already drops; removing the genes from the ranking would also drop real targets of other cell types (CD3D, CD6, CDH1, BACH2), and targets are scored regardless of cell type.
-- **Demote (lose one supporting source):** van den Brink dissociation-stress genes, cell cycle, histones, housekeeping (HSPA1A, FOS, JUN, MKI67, ACTB, GAPDH, B2M); DepMap common essentials unless they have S5 support or are S6 positives (DepMap's download page blocks scripts, so Hart et al. CEGv2 core essentials stand in; `external/filters/SOURCE.md`). A gene is demoted at most once.
+- **Demote (lose one supporting source):** van den Brink dissociation-stress genes, cell cycle, histones, housekeeping (HSPA1A, FOS, JUN, MKI67, ACTB, GAPDH, B2M); DepMap common essentials (26Q3 `CRISPRInferredCommonEssentials.csv`, 2,263 genes) unless they have S5 support or are S6 positives. A gene is demoted at most once.
 - Druggability, essentiality and inhibition-vs-activation are noted in the rationale for the top genes, never used to rank.
 
 ---
