@@ -20,14 +20,14 @@ Use one row per gene and separate columns for each cell type. Preserve raw measu
 | Cell signalling | Use a ligand–receptor resource to compare potential signalling between donors, including other cell types. Record the disease change and ligand or receptor role. |
 | IBD genetics | Use Open Targets genetic-association evidence and GWAS gene mapping. Record support and provenance, without using the combined Open Targets score. |
 | Geneformer | Record deletion-induced shift towards healthy, donor consistency, matched-control score and tested status. |
-| STRING network | Record degree, distance to disease gene sets, fraction of disease-linked neighbours and separate RWR scores. |
+| STRING network | Record degree, distance to disease gene sets, fraction of disease-linked neighbours and separate raw and degree-corrected RWR scores. |
 | Review fields | Keep druggability, essentiality, intervention direction and known drug status as separately identified annotations. |
 
 ## 3 Generate Geneformer evidence
 
 Use `gf-12L-38M-i4096`. Pilot 20–30 genes before screening a broad shortlist from expression, state markers, signalling and genetics. Sample cells evenly across donors. Virtually delete each gene from inflamed-cell inputs and compare the resulting embedding with the unedited cell along the disease-to-healthy direction.
 
-Use healthy references of the same cell type, random expression-matched deletions and a PCA comparison. Require effects to repeat across donors without losing cell identity. Disease-only states need a justified alternative reference and remain exploratory. These are model responses, not proven therapeutic effects. Untested genes are not assigned zero effects.
+Use healthy references of the same cell type, random expression-matched deletions and a PCA comparison. Require effects to repeat across donors without losing cell identity. Disease-only states need a justified alternative reference and remain exploratory. These are model responses, not proven therapeutic effects. Untested genes are not assigned zero effects. Genes whose deletion beats the matched controls and repeats across donors form the Geneformer seed set used in step 5.
 
 ## 4 Construct the STRING network
 
@@ -35,9 +35,11 @@ Download the human STRING association network, map proteins to gene IDs and reta
 
 ## 5 Rank without enough known targets
 
-Run RWR separately from four seed sets: replicated DE genes, expanding-state markers, altered signalling genes and genetically supported genes. Seeds are the starting genes from which evidence spreads through STRING. Define selection rules before viewing validation targets, give seeds equal starting weight within each set, and use restart probability 0.5, checking 0.3 and 0.7.
+Run RWR separately from five seed sets: replicated DE genes, expanding-state markers, altered signalling genes, genetically supported genes and Geneformer-supported genes. Seeds are the starting genes from which evidence spreads through STRING. Define selection rules before viewing validation targets, give seeds equal starting weight within each set, and use restart probability 0.5, checking 0.3 and 0.7.
 
-Convert each RWR output to a percentile over the same mapped genes and average the four percentiles to obtain the initial ranking. This is an explicit equal-source assumption, not a learned biological truth. Check whether the top 100 survives removing each source and changing settings. Sparse Geneformer results support interpretation rather than automatically boosting only tested genes.
+Raw RWR scores favour highly connected hub genes, which receive probability from almost any seed set. For each seed set, rerun RWR from 1,000 random seed sets of the same size, matched to the real seeds by STRING degree bin, and score each gene as a z-score against its own null distribution. Rank on these degree-corrected scores, not on raw stationary probabilities. Report the rank correlation between final score and degree; a strong positive correlation means hub bias remains.
+
+Convert each degree-corrected RWR output to a percentile over the same mapped genes and average the five percentiles to obtain the initial ranking. This is an explicit equal-source assumption, not a learned biological truth. Check whether the top 100 survives removing each source and changing settings. Because the Geneformer shortlist is drawn from the other four sources, this check also shows whether Geneformer changes the top 100 or only echoes them. Genes outside the Geneformer screen are reached through the network rather than scored as zero, so untested genes are not penalised.
 
 ## 6 Use a learned ranker only if supported
 

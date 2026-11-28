@@ -12,4 +12,6 @@ Ranked top-100 target list (CSV) is scored on hit recovery, coverage of IBD biol
 | `data/` (git-ignored) | `IBDverse_TI_atlas_300k_cells.h5ad` (300k cells, Crohn's terminal ileum, raw counts) and `README_datapack.md`; download from `https://helicalpackage.s3.eu-west-2.amazonaws.com/cookbooks/hackathon/` |
 | `scripts/explore_data.py` | Summarise the atlas (structure, focus cells, donors, marker detection). Run with `.venv/bin/python` (uv env, git-ignored) |
 | `shared-docs/sy.plan.md` | Team concept guide and plan (English, diagrams): task and scoring, how counts arise, h5ad structure, all 57 cell types, foundation models, in-silico perturbation, ligand–receptor, gene filters, rank fusion, MCP, external databases, pipeline options P1–P12 with methods and a two-submission plan |
+| `shared-docs/dae.methodology.md` | Dae's seven-step ranking methodology (markdown copy of `IBD_Target_Ranking_Methodology.docx`): five RWR seed sets including Geneformer, degree-matched null against hub bias, conditional PATH-style learned ranker |
+| `shared-docs/dae.pipeline.html` / `.pdf` | Stage-by-stage flowchart of that pipeline with settings, equations and revisions marked |
 | `scripts/show_data.py` | Quick look: list `data/`, print the AnnData summary, `obs`/`var`/`uns` samples and a raw-count table for a few cells (`--label Fibroblasts --n 8`) |

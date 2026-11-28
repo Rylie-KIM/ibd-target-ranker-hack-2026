@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBD Target Pipeline</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+  :root {
+    --ink: #2b2f36; --muted: #5f6670; --faint: #8a9099; --set: #f1f2f4;
+    --grey: #6b717a;   --grey-bg: #eef0f2;
+    --blue: #3d74c4;   --blue-bg: #e6eef9;
+    --orange: #d6802a; --orange-bg: #fbecdc;
+    --teal: #1f8a83;   --teal-bg: #def1ef;
+    --purple: #7a52b3; --purple-bg: #efe9f7;
+    --green: #3f8f4a;  --green-bg: #e5f2e6;
+    --fix: #b23a48;
+  }
+  @page { size: 330mm 560mm; margin: 9mm; }
+  .key .k { white-space: nowrap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink);
+         font: 10.5px/1.38 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .page { width: 1180px; margin: 0 auto; padding: 22px 0 30px; }
+  h1 { font-weight: 400; font-size: 27px; line-height: 1.2; margin: 0 0 6px 240px; max-width: 640px; }
+  .sub { color: var(--muted); margin: 0 0 14px 240px; max-width: 700px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 14px; }
+  .box { border: 1px solid var(--c); display: flex; flex-direction: column; background: #fff; }
+  .box.dashed { border-style: dashed; }
+  .hd { background: var(--bg); padding: 6px 9px 5px; }
+  .tag { font-size: 7.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+  .tag .fix { color: var(--fix); margin-left: 6px; }
+  .ttl { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .bd { padding: 7px 9px; flex: 1; display: flex; gap: 12px; }
+  .bd > div { flex: 1; min-width: 0; }
+  ol { margin: 0 0 6px; padding-left: 16px; }
+  li { margin-bottom: 1px; }
+  p { margin: 0 0 6px; }
+  .set { background: var(--set); padding: 5px 7px; margin-bottom: 6px; color: #444a52; }
+  .set b.h { display: block; font-size: 7.5px; letter-spacing: .04em; text-transform: uppercase; color: #555; margin-bottom: 1px; }
+  .set.fixed { border-left: 3px solid var(--fix); }
+  .set.fixed b.h { color: var(--fix); }
+  .note { font-style: italic; color: var(--muted); }
+  .out { background: var(--bg); padding: 5px 9px; font-weight: 700; color: var(--c); font-size: 10px; }
+  .out span { color: var(--ink); font-weight: 700; margin-left: 6px; }
+  .eq { text-align: center; margin: 6px 0 8px; font-size: 13px; }
+  .arrows { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 14px; margin: 5px 0; }
+  .arrows div { text-align: center; font-style: italic; color: var(--muted); font-size: 9.5px; border-top: 1px solid var(--lc, transparent); padding-top: 3px; }
+  .s1 { grid-column: span 1; } .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
+  .grey   { --c: var(--grey);   --bg: var(--grey-bg); }
+  .blue   { --c: var(--blue);   --bg: var(--blue-bg); }
+  .orange { --c: var(--orange); --bg: var(--orange-bg); }
+  .teal   { --c: var(--teal);   --bg: var(--teal-bg); }
+  .purple { --c: var(--purple); --bg: var(--purple-bg); }
+  .green  { --c: var(--green);  --bg: var(--green-bg); }
+  .key { margin: 18px 0 0 240px; max-width: 720px; color: var(--muted); }
+  .key p { margin-bottom: 4px; }
+  .sw { display: inline-block; width: 9px; height: 9px; border: 1.5px solid var(--c); background: var(--bg); vertical-align: -1px; margin: 0 2px 0 6px; }
+  .side { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Primary analysis pipeline: network-based prioritisation of Crohn’s disease drug targets</h1>
+  <p class="sub">Planned primary analysis; sensitivity settings are listed inside each stage, not drawn. No stage has been run yet, so outputs state what each stage produces rather than counts. Source: shared-docs/dae.methodology.md (revised 28 November 2026). Red labels mark the two revisions: degree-corrected RWR and Geneformer as a fifth seed set.</p>
+
+  <!-- ROW 1: inputs -->
+  <div class="grid">
+    <div class="box grey s2">
+      <div class="hd"><div class="tag">Input · single-cell atlas</div><div class="ttl">IBDverse terminal ileum (hackathon sample)</div></div>
+      <div class="bd">
+        <div><p>300,000 cells × 33,538 genes, raw counts. 343 donors, one biopsy each: 232 healthy, 111 Crohn’s disease (64 inflamed, 47 uninflamed). Discovery and Replication cohorts; 57 cell-type labels.</p>
+        <p class="note">Every fibroblast, macrophage and monocyte from the full 1.18M-cell atlas is kept. No ulcerative colitis.</p></div>
+      </div>
+    </div>
+    <div class="box orange s1">
+      <div class="hd"><div class="tag">Input · prior knowledge</div><div class="ttl">Networks, genetics, signalling</div></div>
+      <div class="bd"><div>
+        <p>STRING (human association network, confidence-weighted).</p>
+        <p>Open Targets genetic-association evidence; IBD GWAS gene mapping.</p>
+        <p>A ligand–receptor resource for cell signalling.</p>
+      </div></div>
+    </div>
+    <div class="box teal s1">
+      <div class="hd"><div class="tag">Input · foundation model</div><div class="ttl">Geneformer</div></div>
+      <div class="bd"><div>
+        <p>gf-12L-38M-i4096 on the Helical platform. Only foundation model in the plan.</p>
+        <p class="note">Rank-value encoding of each cell; in-silico gene deletion.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div class="s2" style="grid-column: span 2">↓ raw counts, donor and condition labels</div><div>↓ to stages 05, 07</div><div>↓ to stage 06</div></div>
+
+  <!-- ROW 2: stage 01 -->
+  <div class="grid">
+    <div class="box blue s4">
+      <div class="hd"><div class="tag">Stage 01</div><div class="ttl">Atlas preparation and gene identifiers</div></div>
+      <div class="bd">
+        <div><ol>
+          <li>Map every source to unique Ensembl gene IDs; keep gene symbols alongside.</li>
+          <li>Check donor, condition, cohort and cell-type labels.</li>
+          <li>Primary contrast: inflamed Crohn’s versus healthy. Secondary: uninflamed versus healthy.</li>
+          <li>Analyse Discovery and Replication cohorts separately. Donors, not cells, are the independent samples.</li>
+        </ol></div>
+        <div><div class="set"><b class="h">Settings</b>
+          Gene key: Ensembl gene ID; symbols retained<br>
+          Condition column: <i>condition</i> (Healthy / CD_uninflamed / CD_inflamed)<br>
+          Discovery builds the ranking; Replication checks it<br>
+          Unit of replication: donor (<i>individual_id</i>)<br>
+          Focus cells: fibroblasts, macrophages, monocytes; other cell types retained
+        </div></div>
+      </div>
+      <div class="out">Output<span>Labelled, ID-harmonised atlas per cohort</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div>↓ donor × cell-type counts</div><div>↓ cell-state labels</div><div>↓ cell-type expression</div><div>↓ gene IDs</div></div>
+
+  <!-- ROW 3: four evidence stages -->
+  <div class="grid">
+    <div class="box blue">
+      <div class="hd"><div class="tag">Stage 02 · PyDESeq2</div><div class="ttl">Pseudobulk differential expression</div></div>
+      <div class="bd"><div>
+        <ol><li>Sum counts per donor and cell type.</li>
+        <li>Fit inflamed versus healthy per cell type with available covariates.</li>
+        <li>Repeat in Replication; record direction agreement.</li></ol>
+        <div class="set"><b class="h">Settings</b>
+          Design: ~ age + sex + batch + condition<br>
+          Recorded: log2 fold change, adjusted P, replication<br>
+          Seed rule fixed before validation targets are viewed</div>
+      </div></div>
+      <div class="out">Output<span>Seed set S₁: replicated DE genes</span></div>
+    </div>
+    <div class="box blue">
+      <div class="hd"><div class="tag">Stage 03</div><div class="ttl">Inflammatory cell states</div></div>
+      <div class="bd"><div>
+        <ol><li>Compare state proportions between donors.</li>
+        <li>Find markers of expanding states against resident myeloid cells.</li></ol>
+        <div class="set"><b class="h">Settings</b>
+          Unit: per-donor proportions<br>
+          Reference: healthy resident macrophages (CD163-hi/lo)<br>
+          No within-state DE where healthy donors are too few (3–5)</div>
+      </div></div>
+      <div class="out">Output<span>Seed set S₂: expanding-state markers</span></div>
+    </div>
+    <div class="box blue">
+      <div class="hd"><div class="tag">Stage 04</div><div class="ttl">Cell–cell signalling</div></div>
+      <div class="bd"><div>
+        <ol><li>Score potential ligand–receptor signalling per donor, including non-focus cell types.</li>
+        <li>Compare inflamed with healthy donors.</li></ol>
+        <div class="set"><b class="h">Settings</b>
+          Resource: ligand–receptor database, to be chosen<br>
+          Recorded: disease change; ligand or receptor role</div>
+      </div></div>
+      <div class="out">Output<span>Seed set S₃: altered signalling genes</span></div>
+    </div>
+    <div class="box orange">
+      <div class="hd"><div class="tag">Stage 05</div><div class="ttl">IBD genetics</div></div>
+      <div class="bd"><div>
+        <ol><li>Collect Open Targets genetic-association evidence and GWAS gene mapping.</li>
+        <li>Record support and provenance per gene.</li></ol>
+        <div class="set"><b class="h">Settings</b>
+          Evidence: genetic association only<br>
+          Combined Open Targets score: not used<br>
+          Independent of known drug status</div>
+      </div></div>
+      <div class="out">Output<span>Seed set S₄: genetically supported genes</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 3; --lc: var(--blue)">↓ shortlist for screening: S₁ ∪ S₂ ∪ S₃ ∪ S₄ · S₁–S₄ also pass to stage 08</div><div style="--lc: var(--orange)">↓ STRING links</div></div>
+
+  <!-- ROW 4: Geneformer + STRING -->
+  <div class="grid">
+    <div class="box teal s3">
+      <div class="hd"><div class="tag">Stage 06 · Geneformer <span class="fix">Revised: now feeds the ranking</span></div><div class="ttl">In-silico deletion screen</div></div>
+      <div class="bd">
+        <div>
+          <ol>
+            <li>Pilot 20–30 genes, then screen the shortlist from S₁–S₄.</li>
+            <li>Sample inflamed cells evenly across donors; delete each gene and re-embed.</li>
+            <li>Project the embedding change onto the disease-to-healthy axis of the same cell type.</li>
+            <li>Keep genes whose shift beats expression-matched random deletions and repeats across donors without loss of cell identity.</li>
+          </ol>
+          <div class="eq" data-tex="\Delta(g)=\big(z_{\setminus g}-z\big)\cdot\frac{h-d}{\lVert h-d\rVert}"></div>
+          <p class="note">z: cell embedding; h, d: healthy and inflamed centroids (mean of per-donor means). Model responses, not proven therapeutic effects.</p>
+        </div>
+        <div>
+          <div class="set"><b class="h">Settings</b>
+            Model: gf-12L-38M-i4096<br>
+            Perturbation: deletion, inflamed-cell inputs<br>
+            Reference: healthy cells of the same cell type<br>
+            Disease-only states: justified alternative reference, exploratory<br>
+            Controls: random expression-matched deletions; PCA comparison<br>
+            Untested genes: no effect assigned (not zero)</div>
+          <div class="set fixed"><b class="h">Revision · seed set</b>
+            Genes passing step 4 form S₅ and enter stage 08 like any other source. Untested genes are reached through the network, so they are not penalised.</div>
+        </div>
+      </div>
+      <div class="out">Output<span>Seed set S₅: Geneformer-supported genes · shift, donor consistency, tested flag</span></div>
+    </div>
+    <div class="box orange">
+      <div class="hd"><div class="tag">Stage 07</div><div class="ttl">STRING network</div></div>
+      <div class="bd"><div>
+        <ol><li>Download the human association network.</li>
+        <li>Map proteins to Ensembl gene IDs.</li>
+        <li>Keep confidence-weighted edges; column-normalise to W.</li>
+        <li>Keep non-DE genes; flag unmapped genes.</li></ol>
+        <div class="set"><b class="h">Settings</b>
+          Threshold: ≥ 0.7 (sensitivity ≥ 0.4)<br>
+          Edge weight: combined score<br>
+          Missing edge ≠ negative evidence<br>
+          Degree recorded for stage 08 null</div>
+        <p class="note">Associations are not all physical binding.</p>
+      </div></div>
+      <div class="out">Output<span>Transition matrix W · gene degrees</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 3; --lc: var(--teal)">↓ five seed sets S₁–S₅, equal weight within each</div><div style="--lc: var(--orange)">↓ W, degree</div></div>
+
+  <!-- ROW 5: RWR -->
+  <div class="grid">
+    <div class="box purple s4">
+      <div class="hd"><div class="tag">Stage 08 <span class="fix">Revised: degree-corrected</span></div><div class="ttl">Random walk with restart, five seed sets, degree-matched null</div></div>
+      <div class="bd">
+        <div>
+          <p>For each seed set k, the walker restarts with probability r at a seed drawn from p₀⁽ᵏ⁾, or otherwise follows an edge of W. Iterated to convergence:</p>
+          <div class="eq" data-tex="p^{(k)}_{t+1}=(1-r)\,W\,p^{(k)}_t+r\,p^{(k)}_0"></div>
+          <p>Raw stationary probabilities favour hubs, which collect probability from almost any seed set. Each gene is therefore scored against random seed sets of the same size and degree profile:</p>
+          <div class="eq" data-tex="z_k(g)=\frac{p^{(k)}_\infty(g)-\mu^{\text{null}}_k(g)}{\sigma^{\text{null}}_k(g)}"></div>
+        </div>
+        <div>
+          <div class="set"><b class="h">Settings</b>
+            Seed sets: S₁ DE · S₂ states · S₃ signalling · S₄ genetics · S₅ Geneformer<br>
+            Restart vector p₀⁽ᵏ⁾: equal weight over seeds in S<sub>k</sub>, sums to 1<br>
+            Restart probability r: 0.5 (sensitivity 0.3, 0.7)<br>
+            Network: stage 07 W, ≥ 0.7</div>
+          <div class="set fixed"><b class="h">Revision · degree-matched null</b>
+            Permutations: 1,000 per seed set, fixed random seed<br>
+            Matching: same set size, same STRING degree bins<br>
+            Score: z<sub>k</sub>(g) against each gene’s own null<br>
+            Check: Spearman ρ(final score, degree); strong positive ρ means hub bias remains</div>
+        </div>
+      </div>
+      <div class="out">Output<span>Five degree-corrected score vectors z₁ … z₅ over the mapped genes</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 2; --lc: var(--purple)">↓ z₁ … z₅</div><div style="grid-column: span 2; --lc: var(--purple)">↓ all evidence as gene-level features</div></div>
+
+  <!-- ROW 6: fusion + learned -->
+  <div class="grid">
+    <div class="box green s2">
+      <div class="hd"><div class="tag">Stage 09 · default route</div><div class="ttl">Percentile fusion and initial ranking</div></div>
+      <div class="bd">
+        <div>
+          <ol><li>Convert each z<sub>k</sub> to a percentile over the same mapped genes.</li>
+          <li>Average the five percentiles.</li>
+          <li>Rerun leaving out each source and changing settings.</li></ol>
+          <div class="eq" data-tex="R(g)=\tfrac{1}{5}\textstyle\sum_{k=1}^{5}\operatorname{pct}\big(z_k(g)\big)"></div>
+        </div>
+        <div>
+          <div class="set"><b class="h">Settings</b>
+            Source weights: equal (an explicit assumption, not learned)<br>
+            Stability: leave-one-source-out; r ∈ {0.3, 0.5, 0.7}; STRING ≥ 0.4</div>
+          <div class="set fixed"><b class="h">Revision · Geneformer check</b>
+            S₅ is drawn from S₁–S₄, so leaving it out shows whether Geneformer changes the top 100 or only echoes them.</div>
+        </div>
+      </div>
+      <div class="out">Output<span>Initial ranking R(g) with stability record</span></div>
+    </div>
+    <div class="box purple dashed s2">
+      <div class="hd"><div class="tag">Stage 10 · conditional, PATH-style</div><div class="ttl">Learned ranker, only if known targets support it</div></div>
+      <div class="bd">
+        <div>
+          <ol><li>Count unique credible IBD drug-target genes and distinct mechanisms.</li>
+          <li>If enough: regularised logistic regression on the feature table; known targets positive, repeated unlabelled samples as background.</li>
+          <li>Rank by averaged out-of-fold scores.</li></ol>
+        </div>
+        <div>
+          <div class="set"><b class="h">Settings</b>
+            Splits: related mechanisms kept together<br>
+            Scaling, imputation, label-derived network features: rebuilt inside each split<br>
+            Geneformer: only with adequate train and test coverage<br>
+            Drug status: never an input<br>
+            Use only if it beats RWR and DE on recovery</div>
+        </div>
+      </div>
+      <div class="out">Output<span>Alternative ranking (scores are not probabilities of clinical success)</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 4; --lc: var(--green)">↓ candidate rankings: DE alone · RWR fusion · learned ranker (if run)</div></div>
+
+  <!-- ROW 7: evaluation + delivery -->
+  <div class="grid">
+    <div class="box grey dashed s1">
+      <div class="hd"><div class="tag">Input · held out</div><div class="ttl">Known IBD drug targets</div></div>
+      <div class="bd"><div>
+        <p>Credible targets of approved or trialled IBD drugs. Used only for evaluation and, if stage 10 runs, as labels inside its splits.</p>
+        <p class="note">Never used for seeds, edges or settings in the default route.</p>
+      </div></div>
+      <div class="out">Output<span>Withheld target list</span></div>
+    </div>
+    <div class="box green s3">
+      <div class="hd"><div class="tag">Stage 11</div><div class="ttl">Benchmark, review and delivery of the top 100</div></div>
+      <div class="bd">
+        <div>
+          <ol><li>Compare DE alone, RWR and any learned ranker by withheld-target recovery in the top 100 and the order of recovered targets.</li>
+          <li>Without independent targets, report only cohort agreement, donor-bootstrap stability and sensitivity checks; claim no predictive accuracy.</li>
+          <li>Remove technical artefacts with curated lists; review essentiality, druggability, inhibition versus activation and intervention-specific failures.</li></ol>
+        </div>
+        <div>
+          <div class="set"><b class="h">Settings</b>
+            Evaluation evidence kept separate from inputs<br>
+            No overexpression requirement; no pathway quotas<br>
+            Review fields: annotations, never ranking inputs</div>
+          <div class="set"><b class="h">Deliverables</b>
+            top100.csv as rank,gene (100 unique genes)<br>
+            Feature table · exclusions · half-page rationale</div>
+        </div>
+      </div>
+      <div class="out">Output<span>Ranked top 100 IBD target genes</span></div>
+    </div>
+  </div>
+
+  <div class="key">
+    <p><b>Key.</b> Border and header colours:
+      <span class="k"><span class="sw grey"></span>input data</span>
+      <span class="k"><span class="sw blue"></span>derived from atlas expression</span>
+      <span class="k"><span class="sw orange"></span>prior knowledge</span>
+      <span class="k"><span class="sw teal"></span>foundation-model evidence</span>
+      <span class="k"><span class="sw purple"></span>integration</span>
+      <span class="k"><span class="sw green"></span>result.</span>
+      Grey blocks hold fixed settings. A dashed border marks a conditional or held-out element. Red labels and red-edged blocks mark the 28 November revisions.</p>
+    <p><b>Abbreviations.</b> CD, Crohn’s disease; DE, differential expression; GWAS, genome-wide association study; PCA, principal component analysis; RWR, random walk with restart; STRING, Search Tool for the Retrieval of Interacting Genes/Proteins.</p>
+    <p><b>References.</b> PATH, doi.org/10.1038/s42004-026-02049-9 · RWR, doi.org/10.1016/j.ajhg.2008.02.013 · STRING scores, string-db.org/help/scores · Geneformer in-silico perturber, geneformer.readthedocs.io.</p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    try { katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); }
+    catch (e) { el.textContent = el.getAttribute('data-tex'); }
+  });
+</script>
+</body>
+</html>
