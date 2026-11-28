@@ -35,3 +35,33 @@ label: LFC 0, p 0, `de_tested_*` 0, `replicates_*` 0, `direction_agrees_*` blank
 Rebuilt without PyDESeq2 by `.venv/bin/python -m src.s1_de.pseudobulk --features-only`.
 `s1_de.csv` (the S1 main file) should inherit this: build it from `de_features.csv`, or drop
 the `ambient` genes. S4 applies the same rule to focus labels (`src/s4_signalling/README.md`).
+
+## Design check: is the chip term costing power? (28 Nov, Seoyeon's review)
+
+**Question.** Fibroblast genes replicating in both cohorts dropped from 114 (first pass) to 29 (rerun). Of the 93 lost, 78 are still padj < 0.05 with all donors; they mostly fail in Discovery (median padj 0.35). The suspect is `chip_version`, which is confounded with condition in every focus label (donors with ≥ 10 cells):
+
+| Label | chip-b (inflamed / healthy) | chip NA (inflamed / healthy) |
+|---|---|---|
+| Fibroblasts | 10 / 0 | 0 / 1 |
+| Macrophages CD163-lo | 13 / 2 | 0 / 5 |
+| Macrophages CD163-hi | 10 / 1 | 0 / 5 |
+| Macrophages ITGA4+ | 13 / 0 | 0 / 4 |
+
+**Test.** The fibroblast DE was rerun under five designs with `src/s1_de/chip_experiment.py` (this module's `run_one`, unchanged except the covariates and donors; PyDESeq2 0.7.0). Design E drops the chip-b and chip-NA donors and has no chip term, so the chip cannot leak into the disease effect: it is the clean comparison. Counts exclude the 66 ambient genes. Raw table: `chip_experiment.csv`.
+
+| Design | Covariates | All padj < 0.05 | Discovery | Replication | Replicating | OSMR | CCL2 |
+|---|---|---|---|---|---|---|---|
+| **A (current)** | n_genes + sex + age + chip | 601 | 87 | 165 | **29** | yes | no |
+| B | n_genes + sex + age | 1,031 | 385 | 186 | 78 | yes | no |
+| C | sex + age + chip | 964 | 152 | 283 | 53 | yes | no |
+| D | sex + age | 1,629 | 699 | 350 | 154 | yes | yes |
+| **E (clean)** | n_genes + sex + age, chip-b/NA donors dropped | 620 | 100 | 162 | **31** | yes | no |
+
+**Reading.**
+1. **A ≈ E (29 vs 31).** With chip-b present only in inflamed donors, the chip term in effect drops those donors' disease information. That is what removing them does, so the current design is honest, not wasteful.
+2. **B is not safe.** Without the chip term, Discovery jumps from 87 to 385 significant genes. Five extra inflamed donors cannot explain a fourfold rise, so the chip-b donors differ strongly. Whether that is the chip or more severe disease cannot be told apart in this data. B's extra replicating genes (78 against 31 for E) may be technical.
+3. **The n_genes term matters, but moderately** (C 53 → A 29). Inflamed fibroblasts capture about 1.27× more genes per cell, so the term removes a known quality difference.
+4. **The first pass's 114 behaves like D** (no chip or quality terms: 154). Many first-pass "replicating" genes probably carried chip or quality differences. CCL2 replicates only in D.
+5. **OSMR replicates under every design**: a robust example for the rationale.
+
+**Decision (proposed to Dae): keep design A.** The drop from 114 to 29 is the honest removal of confounding, not lost power. S1 seeds still fill easily from macrophages (539 replicating genes).

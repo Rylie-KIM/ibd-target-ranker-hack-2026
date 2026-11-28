@@ -1,0 +1,6 @@
+design,donors infl/healthy (all),all padj<0.05,Disc padj<0.05,Repl padj<0.05,replicating (no ambient),OSMR rep,CCL2 rep
+A current (n_genes+sex+age+chip),48/104,601,87,165,29,True,False
+B no chip,48/104,1031,385,186,78,True,False
+C no n_genes,48/104,964,152,283,53,True,False
+D sex+age only,48/104,1629,699,350,154,True,True
+"E drop chip-b/NA donors, no chip",38/103,620,100,162,31,True,False
