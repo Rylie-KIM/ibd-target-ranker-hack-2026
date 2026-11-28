@@ -1,0 +1,203 @@
+drug,n_targets,best_stage,targets,any_failed,category,selective
+AZATHIOPRINE,1,approved,PPAT,False,broad_immunosuppressant,True
+BALSALAZIDE,4,approved,"ALOX5,PPARG,PTGS1,PTGS2",False,broad_immunosuppressant,True
+BALSALAZIDE DISODIUM,4,approved,"ALOX5,PPARG,PTGS1,PTGS2",False,broad_immunosuppressant,True
+BECLOMETHASONE DIPROPIONATE,1,phase_2,NR3C1,False,broad_immunosuppressant,True
+BETAMETHASONE,1,phase_3,NR3C1,False,broad_immunosuppressant,True
+BETAMETHASONE ACETATE,1,approved,NR3C1,False,broad_immunosuppressant,True
+BETAMETHASONE DIPROPIONATE,1,unknown,NR3C1,False,broad_immunosuppressant,True
+BETAMETHASONE SODIUM PHOSPHATE,1,approved,NR3C1,False,broad_immunosuppressant,True
+BUDESONIDE,1,approved,NR3C1,False,broad_immunosuppressant,True
+CORTICOTROPIN ZINC HYDROXIDE,1,approved,MC2R,False,broad_immunosuppressant,True
+CYCLOSPORINE,1,phase_2,PPIA,False,broad_immunosuppressant,True
+DEXAMETHASONE,1,approved,NR3C1,False,broad_immunosuppressant,True
+DEXAMETHASONE SODIUM PHOSPHATE,1,approved,NR3C1,False,broad_immunosuppressant,True
+HYDROCORTISONE,1,approved,NR3C1,False,broad_immunosuppressant,True
+HYDROCORTISONE ACETATE,1,phase_3,NR3C1,False,broad_immunosuppressant,True
+MERCAPTOPURINE,1,phase_3,PPAT,False,broad_immunosuppressant,True
+MESALAMINE,4,approved,"ALOX5,PPARG,PTGS1,PTGS2",False,broad_immunosuppressant,True
+METHOTREXATE,1,phase_3,DHFR,False,broad_immunosuppressant,True
+METHYLPREDNISOLONE,1,approved,NR3C1,False,broad_immunosuppressant,True
+METHYLPREDNISOLONE ACETATE,1,unknown,NR3C1,False,broad_immunosuppressant,True
+METHYLPREDNISOLONE SODIUM SUCCINATE,1,unknown,NR3C1,False,broad_immunosuppressant,True
+MYCOPHENOLATE MOFETIL,2,phase_2,"IMPDH1,IMPDH2",False,broad_immunosuppressant,True
+MYCOPHENOLIC ACID,2,approved,"IMPDH1,IMPDH2",False,broad_immunosuppressant,True
+OLSALAZINE,4,approved,"ALOX5,PPARG,PTGS1,PTGS2",False,broad_immunosuppressant,True
+OLSALAZINE SODIUM,4,approved,"ALOX5,PPARG,PTGS1,PTGS2",False,broad_immunosuppressant,True
+PREDNISOLONE,1,approved,NR3C1,False,broad_immunosuppressant,True
+PREDNISONE,1,approved,NR3C1,False,broad_immunosuppressant,True
+SIROLIMUS,1,phase_1,FKBP1A,False,broad_immunosuppressant,True
+SULFASALAZINE,3,approved,"ALOX5,PTGS1,PTGS2",False,broad_immunosuppressant,True
+TACROLIMUS,1,phase_2,FKBP1A,False,broad_immunosuppressant,True
+TACROLIMUS ANHYDROUS,1,phase_3,FKBP1A,False,broad_immunosuppressant,True
+THIOGUANINE,2,phase_3,"IMPDH1,IMPDH2",False,broad_immunosuppressant,True
+TRIAMCINOLONE,1,phase_3,NR3C1,False,broad_immunosuppressant,True
+TRIAMCINOLONE ACETONIDE,1,unknown,NR3C1,False,broad_immunosuppressant,True
+TRIAMCINOLONE HEXACETONIDE,1,unknown,NR3C1,False,broad_immunosuppressant,True
+VAMOROLONE,2,phase_1_2,"NR3C1,NR3C2",False,broad_immunosuppressant,True
+ABATACEPT,2,phase_3,"CD80,CD86",False,disease_modifying,True
+ABRILUMAB,2,phase_2,"ITGA4,ITGB7",False,disease_modifying,True
+ADALIMUMAB,1,approved,TNF,False,disease_modifying,True
+AFIMKIBART,1,phase_3,TNFSF15,False,disease_modifying,True
+ALDESLEUKIN,3,phase_2,"IL2RA,IL2RB,IL2RG",False,disease_modifying,True
+ALEMTUZUMAB,1,phase_2,CD52,False,disease_modifying,True
+ALICAFORSEN,1,phase_3,ICAM1,False,disease_modifying,True
+AMISELIMOD,5,phase_2,"S1PR1,S1PR2,S1PR3,S1PR4,S1PR5",False,disease_modifying,False
+AMISELIMOD HYDROCHLORIDE,5,phase_2,"S1PR1,S1PR2,S1PR3,S1PR4,S1PR5",False,disease_modifying,False
+ANDECALIXIMAB,1,phase_3,MMP9,False,disease_modifying,True
+ANRUKINZUMAB,1,phase_2,IL13,False,disease_modifying,True
+APILIMOD,1,phase_2,PIKFYVE,False,disease_modifying,True
+APILIMOD MESYLATE,1,phase_2,PIKFYVE,False,disease_modifying,True
+APREMILAST,4,phase_2,"PDE4A,PDE4B,PDE4C,PDE4D",False,disease_modifying,True
+BASILIXIMAB,3,phase_2,"IL2RA,IL2RB,IL2RG",True,disease_modifying,True
+BERTILIMUMAB,1,phase_2,CCL11,False,disease_modifying,True
+BRAZIKUMAB,2,phase_3,"IL12B,IL23A",False,disease_modifying,True
+BREPOCITINIB,2,phase_2,"JAK1,TYK2",False,disease_modifying,True
+BRIAKINUMAB,3,phase_2,"IL12A,IL12B,IL23A",False,disease_modifying,True
+CATRIDECACOG,1,phase_2,F13A1,True,disease_modifying,True
+CERTOLIZUMAB PEGOL,1,approved,TNF,False,disease_modifying,True
+CLAZAKIZUMAB,1,phase_2,IL6,False,disease_modifying,True
+COBITOLIMOD,1,phase_3,TLR9,True,disease_modifying,True
+DACLIZUMAB,3,phase_2,"IL2RA,IL2RB,IL2RG",False,disease_modifying,True
+DEUCRAVACITINIB,1,phase_2,TYK2,True,disease_modifying,True
+DOLCANATIDE,1,phase_2,GUCY2C,False,disease_modifying,True
+DORAMAPIMOD,1,phase_2,MAPK14,False,disease_modifying,True
+DUPILUMAB,1,phase_2,IL4R,False,disease_modifying,True
+DUVAKITUG,1,phase_3,TNFSF15,False,disease_modifying,True
+EBDAROKIMAB,3,phase_1,"IL12A,IL12B,IL23A",False,disease_modifying,True
+ELDELUMAB,1,phase_2,CXCL10,False,disease_modifying,True
+ELUBRIXIN,1,phase_2,CXCR2,False,disease_modifying,True
+ETANERCEPT,1,unknown,TNF,False,disease_modifying,True
+ETRASIMOD,3,approved,"S1PR1,S1PR4,S1PR5",True,disease_modifying,True
+ETRASIMOD ARGININE,3,approved,"S1PR1,S1PR4,S1PR5",False,disease_modifying,True
+ETROLIZUMAB,1,phase_3,ITGB7,True,disease_modifying,True
+FILGOTINIB,4,phase_3,"JAK1,JAK2,JAK3,TYK2",True,disease_modifying,True
+FILGRASTIM,1,phase_1_2,CSF3R,False,disease_modifying,True
+FONTOLIZUMAB,1,phase_2,IFNG,False,disease_modifying,True
+FORALUMAB,3,phase_1_2,"CD3D,CD3E,CD3G",False,disease_modifying,True
+GIVINOSTAT,11,phase_1_2,"HDAC1,HDAC10,HDAC11,HDAC2,HDAC3,HDAC4,HDAC5,HDAC6,HDAC7,HDAC8,HDAC9",True,disease_modifying,False
+GLPG-0974,1,phase_2,FFAR2,False,disease_modifying,True
+GLPG-1205,1,phase_2,GPR84,False,disease_modifying,True
+GOLIMUMAB,1,approved,TNF,True,disease_modifying,True
+GSK-1070806,1,phase_1_2,IL18,False,disease_modifying,True
+GSK2982772,1,phase_2,RIPK1,False,disease_modifying,True
+GUSELKUMAB,2,approved,"IL12B,IL23A",False,disease_modifying,True
+HGS-1025,1,phase_1,CCR5,False,disease_modifying,True
+HYDROXYCHLOROQUINE,2,phase_2,"TLR7,TLR9",False,disease_modifying,True
+INFLIXIMAB,1,approved,TNF,True,disease_modifying,True
+INTERFERON BETA-1A,2,phase_2,"IFNAR1,IFNAR2",True,disease_modifying,True
+ITACITINIB,1,phase_2,JAK1,False,disease_modifying,True
+ITX-5061,1,phase_2,MAPK14,False,disease_modifying,True
+IZENCITINIB,4,phase_2_3,"JAK1,JAK2,JAK3,TYK2",False,disease_modifying,True
+LENOGRASTIM,1,phase_1_2,CSF3R,False,disease_modifying,True
+LUTIKIZUMAB,2,phase_2,"IL1A,IL1B",False,disease_modifying,True
+MIRIKIZUMAB,2,approved,"IL12B,IL23A",False,disease_modifying,True
+MOCRAVIMOD,1,phase_2,S1PR1,False,disease_modifying,True
+MONGERSEN SODIUM,1,phase_3,SMAD7,True,disease_modifying,True
+MUROMONAB-CD3,3,phase_1_2,"CD3D,CD3E,CD3G",False,disease_modifying,True
+NATALIZUMAB,3,approved,"ITGA4,ITGB1,ITGB7",False,disease_modifying,True
+NAVARIXIN,2,phase_2,"CXCR1,CXCR2",False,disease_modifying,True
+NAVARIXIN ANHYDROUS,2,phase_2,"CXCR1,CXCR2",False,disease_modifying,True
+NEIHULIZUMAB,1,phase_2,SELPLG,False,disease_modifying,True
+NERELIMOMAB,1,phase_3,TNF,False,disease_modifying,True
+NNC0114-0006,1,phase_2,IL21,False,disease_modifying,True
+OBEFAZIMOD,2,phase_3,"NCBP1,NCBP2",False,disease_modifying,True
+OLOKIZUMAB,1,phase_2,IL6,False,disease_modifying,True
+OLORINAB,1,phase_2,CNR2,False,disease_modifying,True
+ONTAMALIMAB,1,phase_3,MADCAM1,False,disease_modifying,True
+OPRELVEKIN,1,phase_2,IL11RA,False,disease_modifying,True
+OZANIMOD,2,approved,"S1PR1,S1PR5",False,disease_modifying,True
+OZANIMOD HYDROCHLORIDE,1,approved,S1PR1,False,disease_modifying,True
+PACIBEKITUG,1,phase_2,IL6,False,disease_modifying,True
+PALIFERMIN,1,phase_1_2,FGFR2,False,disease_modifying,True
+PEFICITINIB,4,phase_2,"JAK1,JAK2,JAK3,TYK2",False,disease_modifying,True
+PEGFILGRASTIM,1,phase_1_2,CSF3R,False,disease_modifying,True
+PENTOXIFYLLINE,25,phase_2,"ADORA2A,ADORA2B,PDE10A,PDE1A,PDE1B,PDE1C,PDE2A,PDE3A,PDE3B,PDE4A,PDE4B,PDE4C,PDE4D,PDE5A,PDE6A,PDE6B,PDE6C,PDE6D,PDE6G,PDE6H,PDE7A,PDE7B,PDE8A,PDE8B,PDE9A",False,disease_modifying,False
+PLECANATIDE,1,phase_3,GUCY2C,False,disease_modifying,True
+PRINABEREL,1,phase_2,ESR2,False,disease_modifying,True
+QAX-576,1,phase_2,IL13,False,disease_modifying,True
+QUETMOLIMAB,1,phase_2,CX3CL1,False,disease_modifying,True
+QUISOVALIMAB,1,phase_1,TNFSF14,False,disease_modifying,True
+RAVAGALIMAB,1,phase_2,CD40LG,False,disease_modifying,True
+REGRAMOSTIM,1,phase_1_2,CSF3R,False,disease_modifying,True
+REMINERTANT,1,phase_2_3,NTSR1,False,disease_modifying,True
+RISANKIZUMAB,2,approved,"IL12B,IL23A",False,disease_modifying,True
+RITLECITINIB,6,phase_2,"BMX,BTK,ITK,JAK3,TEC,TXK",False,disease_modifying,False
+RITUXIMAB,1,phase_2_3,MS4A1,False,disease_modifying,True
+RIVENPROST,1,phase_2,PTGER4,False,disease_modifying,True
+ROCATINLIMAB,1,phase_2,TNFRSF4,False,disease_modifying,True
+ROPSACITINIB,1,phase_2,TYK2,False,disease_modifying,True
+ROSIGLITAZONE,1,phase_2,PPARG,False,disease_modifying,True
+SARGRAMOSTIM,2,phase_3,"CSF2RA,CSF2RB",False,disease_modifying,True
+SEMAPIMOD,1,phase_2,MAPK14,False,disease_modifying,True
+SITOKIREN,1,phase_2,REN,True,disease_modifying,True
+SIVELESTAT,1,phase_3,ELANE,False,disease_modifying,True
+SOLCITINIB,1,phase_1,JAK1,False,disease_modifying,True
+SOTRASTAURIN,11,phase_2,"PRKCA,PRKCB,PRKCD,PRKCE,PRKCG,PRKCH,PRKCI,PRKCQ,PRKCZ,PRKD1,PRKD3",False,disease_modifying,False
+SPESOLIMAB,2,phase_2_3,"IL1RAP,IL36R",False,disease_modifying,True
+SRT-2104,1,phase_1,SIRT1,False,disease_modifying,True
+TAMIBAROTENE,2,phase_2,"RARA,RARB",False,disease_modifying,True
+TETOMILAST,4,phase_3,"PDE4A,PDE4B,PDE4C,PDE4D",True,disease_modifying,True
+TILPISERTIB,1,phase_2,MAP3K8,False,disease_modifying,True
+TOFACITINIB,4,phase_3,"JAK1,JAK2,JAK3,TYK2",False,disease_modifying,True
+TRALOKINUMAB,1,phase_3,IL13,False,disease_modifying,True
+TULISOKIBART,1,phase_3,TNFSF15,False,disease_modifying,True
+UPADACITINIB,4,approved,"JAK1,JAK2,JAK3,TYK2",False,disease_modifying,True
+UPADACITINIB HEMIHYDRATE,4,approved,"JAK1,JAK2,JAK3,TYK2",False,disease_modifying,True
+USTEKINUMAB,3,approved,"IL12A,IL12B,IL23A",False,disease_modifying,True
+VATELIZUMAB,1,phase_2,ITGA2,False,disease_modifying,True
+VB-201,2,phase_2,"CD14,TLR2",False,disease_modifying,True
+VEDOLIZUMAB,2,approved,"ITGA4,ITGB7",False,disease_modifying,True
+VERCIRNON,1,phase_3,CCR9,False,disease_modifying,True
+VIDOFLUDIMUS,1,phase_2,DHODH,True,disease_modifying,True
+VISILIZUMAB,1,phase_3,CD3E,True,disease_modifying,True
+VIXARELIMAB,1,phase_2,OSMR,True,disease_modifying,True
+VORINOSTAT,4,phase_1_2,"HDAC1,HDAC2,HDAC3,HDAC6",False,disease_modifying,True
+BRODALUMAB,1,phase_2,IL17RA,True,harmful,True
+SECUKINUMAB,1,phase_2,IL17A,True,harmful,True
+ACETAMINOPHEN,4,phase_1_2,"FAAH,PTGS1,PTGS2,TRPV1",False,symptom_or_comorbidity,True
+ADECATUMUMAB,1,phase_2,EPCAM,False,symptom_or_comorbidity,True
+ALLOPURINOL,1,phase_3,XDH,False,symptom_or_comorbidity,True
+ATORVASTATIN,1,phase_2,HMGCR,False,symptom_or_comorbidity,True
+BUPROPION,2,phase_2_3,"SLC6A2,SLC6A3",False,symptom_or_comorbidity,True
+CALCITRIOL,1,phase_1_2,VDR,False,symptom_or_comorbidity,True
+CANNABIDIOL,1,phase_2_3,CNR1,False,symptom_or_comorbidity,True
+CELECOXIB,1,unknown,PTGS2,False,symptom_or_comorbidity,True
+CETRELIMAB,1,phase_2,PDCD1,False,symptom_or_comorbidity,True
+CHOLECALCIFEROL,1,phase_3,VDR,False,symptom_or_comorbidity,True
+CLOFARABINE,14,phase_1_2,"POLA1,POLA2,POLD1,POLD2,POLD3,POLD4,POLE,POLE2,POLE3,PRIM1,PRIM2,RRM1,RRM2,RRM2B",False,symptom_or_comorbidity,False
+DAPAGLIFLOZIN,1,phase_2_3,SLC5A2,False,symptom_or_comorbidity,True
+DENOSUMAB,1,phase_1_2,TNFSF11,False,symptom_or_comorbidity,True
+DESLORATADINE,1,phase_2,HRH1,False,symptom_or_comorbidity,True
+DIPHENHYDRAMINE,1,phase_1_2,HRH1,False,symptom_or_comorbidity,True
+DOXYCYCLINE,4,phase_2,"MMP1,MMP13,MMP7,MMP8",False,symptom_or_comorbidity,True
+DRONABINOL,1,phase_1_2,CNR1,False,symptom_or_comorbidity,True
+DULOXETINE,2,phase_2,"SLC6A2,SLC6A4",False,symptom_or_comorbidity,True
+EMPAGLIFLOZIN,1,phase_2,SLC5A2,False,symptom_or_comorbidity,True
+ERGOCALCIFEROL,1,phase_2_3,VDR,False,symptom_or_comorbidity,True
+FEBUXOSTAT,1,phase_1,XDH,False,symptom_or_comorbidity,True
+FENOFIBRATE,1,phase_2_3,PPARA,False,symptom_or_comorbidity,True
+FLUDARABINE PHOSPHATE,14,phase_2,"POLA1,POLA2,POLD1,POLD2,POLD3,POLD4,POLE,POLE2,POLE3,PRIM1,PRIM2,RRM1,RRM2,RRM2B",False,symptom_or_comorbidity,False
+LENALIDOMIDE,4,phase_2,"CRBN,CUL4A,DDB1,RBX1",False,symptom_or_comorbidity,True
+MELATONIN,2,phase_2,"MTNR1A,MTNR1B",False,symptom_or_comorbidity,True
+METFORMIN,51,phase_2,"COXFA4,COXFA4L2,GPD2,MT-ND1,MT-ND2,MT-ND3,MT-ND4,MT-ND4L,MT-ND5,MT-ND6,NDUFA1,NDUFA10,NDUFA11,NDUFA12,NDUFA13,NDUFA2,NDUFA3,NDUFA5,NDUFA6,NDUFA7,NDUFA8,NDUFA9,NDUFAB1,NDUFAF1,NDUFAF2,NDUFAF3,NDUFAF4,NDUFB1,NDUFB10,NDUFB11,NDUFB2,NDUFB3,NDUFB4,NDUFB5,NDUFB6,NDUFB7,NDUFB8,NDUFB9,NDUFC1,NDUFC2,NDUFS1,NDUFS2,NDUFS3,NDUFS4,NDUFS5,NDUFS6,NDUFS7,NDUFS8,NDUFV1,NDUFV2,NDUFV3",False,symptom_or_comorbidity,False
+MIRTAZAPINE,5,phase_2,"ADRA2A,ADRA2B,ADRA2C,HTR2A,HTR2C",False,symptom_or_comorbidity,False
+MODAFINIL,1,phase_2_3,SLC6A3,False,symptom_or_comorbidity,True
+NABILONE,1,unknown,CNR1,False,symptom_or_comorbidity,True
+NALTREXONE,3,phase_2,"OPRD1,OPRK1,OPRM1",False,symptom_or_comorbidity,True
+NIVOLUMAB,1,phase_1,PDCD1,False,symptom_or_comorbidity,True
+OMEPRAZOLE,2,phase_2_3,"ATP4A,ATP4B",False,symptom_or_comorbidity,True
+PHENTERMINE,1,phase_2,SLC6A2,False,symptom_or_comorbidity,True
+PRAVASTATIN,1,unknown,HMGCR,False,symptom_or_comorbidity,True
+ROPIVACAINE,10,unknown,"SCN10A,SCN11A,SCN1A,SCN2A,SCN3A,SCN4A,SCN5A,SCN7A,SCN8A,SCN9A",False,symptom_or_comorbidity,False
+ROSUVASTATIN,1,phase_2_3,HMGCR,False,symptom_or_comorbidity,True
+RUPATADINE,2,phase_2,"HRH1,PTAFR",False,symptom_or_comorbidity,True
+SOMATROPIN,1,phase_2_3,GHR,False,symptom_or_comorbidity,True
+TEDUGLUTIDE,1,phase_2,GLP2R,False,symptom_or_comorbidity,True
+TELOTRISTAT,2,phase_2,"TPH1,TPH2",False,symptom_or_comorbidity,True
+THALIDOMIDE,4,phase_3,"CRBN,CUL4A,DDB1,RBX1",False,symptom_or_comorbidity,True
+TIRZEPATIDE,2,phase_3,"GIPR,GLP1R",False,symptom_or_comorbidity,True
+TOPIRAMATE,37,phase_2,"CA2,CA4,GABRA1,GABRA2,GABRA3,GABRA4,GABRA5,GABRA6,GABRB1,GABRB2,GABRB3,GABRD,GABRE,GABRG1,GABRG2,GABRG3,GABRP,GABRQ,GRIA1,GRIA2,GRIA3,GRIA4,GRIK1,GRIK2,GRIK3,GRIK4,GRIK5,SCN10A,SCN11A,SCN1A,SCN2A,SCN3A,SCN4A,SCN5A,SCN7A,SCN8A,SCN9A",False,symptom_or_comorbidity,False
+TREMELIMUMAB,1,unknown,CTLA4,False,symptom_or_comorbidity,True
+URSODIOL,1,phase_2_3,NR1H4,False,symptom_or_comorbidity,True
+ZOLEDRONIC ACID,1,phase_3,FDPS,False,symptom_or_comorbidity,True
