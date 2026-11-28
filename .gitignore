@@ -5,3 +5,9 @@ __pycache__/
 .DS_Store
 
 .gstack/
+
+# Stage inputs and outputs too large for git (PLAN §10): record them in external/<stage>/SOURCE.md
+external/network/*.gz
+external/network/*.txt
+*.h5ad
+results/s3_geneformer/embeddings/

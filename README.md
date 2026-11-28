@@ -17,6 +17,8 @@ The dated [final-plan link](FINAL_PLAN_2026-11-28.md) redirects to the maintaine
 
 ## What is available
 
+- **Pipeline layout (PLAN §10):** one folder per stage, with the same name in three places: `src/<stage>/` (code; `run.py` writes the stage's main file), `external/<stage>/` (input data, each with `SOURCE.md`) and `results/<stage>/` (outputs). `src/common.py` is the only shared module (paths, gene key, percentiles over U, `write_result()` contract checks). Stages: `universe`, `s1_de`, `baseline_de`, `s2_states`, `s3_geneformer`, `s4_signalling`, `s5_genetics`, `network`, `filters`, `mechanisms`, `ranking`, `eval`; submissions go to `results/submissions/`. The `run.py` files are stubs until their owners write them.
+- `results/de/`, `results/opentargets/` and `results/labels/` are earlier outputs of `scripts/`; stages read them as finished inputs and never overwrite them.
 - The repository's existing executable is [scripts/explore_data.py](scripts/explore_data.py), a read-only exploration script requiring an appropriate Python environment and the local atlas.
 - The atlas belongs at data/IBDverse_TI_atlas_300k_cells.h5ad and stays outside Git. See the data-pack guide for provenance and the expected checksum.
 - The reviewed repository baseline is main 9d59920, incorporated into local pat before this documentation update. This documentation set does not include a working ranker, repaired evaluation labels, results or an installed/pinned environment. PLAN.md defines that work.

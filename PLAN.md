@@ -113,7 +113,7 @@ Replication so far (inflamed vs healthy): 114 fibroblast genes and 806 macrophag
 
 ## 4. Evidence sources
 
-Every source writes `results/sX_*.csv` with `ensembl_id, symbol, score, direction, context, seed`. `score` is the source's own strength (higher = more evidence), `seed` marks the genes that start its network walk (§5). Settings are fixed now, before anyone looks at how known targets rank.
+Every source writes its main file `results/<stage>/<stage>.csv` with `common.write_result()` (e.g. `results/s4_signalling/s4_signalling.csv`; layout in §10) with `ensembl_id, symbol, score, direction, context, seed`. `score` is the source's own strength (higher = more evidence), `seed` marks the genes that start its network walk (§5). Settings are fixed now, before anyone looks at how known targets rank.
 
 **Gene universe U:** protein-coding genes with an Ensembl ID, detected (≥ 1 UMI) in ≥ 5% of cells of at least one of the 57 labels. Percentiles are always taken over U; a gene with no score in a source gets percentile 0.
 
@@ -210,7 +210,7 @@ Run once the evidence ranking exists, before Submission 2. It answers "is our ev
 
 ## 8. Filters ("avoiding certain genes") · Seoyeon
 
-Applied before ranking, each with a reason in `results/exclusions.csv`. Resolve `-1` duplicates by Ensembl ID.
+Applied before ranking, each with a reason in `results/filters/exclusions.csv`. Resolve `-1` duplicates by Ensembl ID.
 
 - **Remove:** non-protein-coding; mitochondrial-encoded; ribosomal proteins (curated list, keep RPS6KA1); immunoglobulin/TCR segments (keep IGF1R); haemoglobin; technical sex markers (XIST, RPS4Y1, DDX3Y); IL17A, IL17RA (blockade worsened Crohn's); the 66 ambient-flagged genes in `results/de/de_summary.csv` `exclude_reason`.
 - **Demote (lose one supporting source):** van den Brink dissociation-stress genes, cell cycle, histones, housekeeping (HSPA1A, FOS, JUN, MKI67, ACTB, GAPDH, B2M); DepMap common essentials unless they have S5 support or are S6 positives. A gene is demoted at most once.
@@ -228,7 +228,7 @@ Applied before ranking, each with a reason in `results/exclusions.csv`. Resolve 
 - **Cohort agreement:** rebuild S1 (and S2, S4) from Discovery only and from Replication only; report the overlap of the two evidence-block top 100s.
 - **Leave one source out:** rebuild without each source in turn; report how many top-100 genes change. Also shows whether S3 changes the list or only echoes it.
 - ≥ 8 of 12 mechanisms with ≥ 3 genes (once the diversity pass exists).
-- §7 test result written into `results/eval.md` (Submission 2).
+- §7 test result written into `results/eval/eval.md` (Submission 2).
 
 ---
 
@@ -240,6 +240,132 @@ Applied before ranking, each with a reason in `results/exclusions.csv`. Resolve 
 | **Batuhan** | Drug status: labels (done), clinical block; S5 genetics; gene universe + ID mapping, merge into the gene table, evidence ranking, §7 test, checks, export; learned model if time |
 | **Seoyeon** | STRING network + per-source RWR with null (§5); S4; filters/exclusions, mechanism tags + diversity cap, rationale |
 | **Pat** | Helical: S3 round trip → pilot → second context |
+
+### Code layout: `src/`, `external/`, `results/`
+
+From now on we work in parallel, so **each stage has its own folder, and the stage's main CSV is the only interface between people**. Every stage uses the same name in three places:
+
+| Folder | Holds | In git |
+|---|---|---|
+| `src/<stage>/` | the code for that stage: `run.py` (entry point, writes the main file) plus any helper modules only that stage uses | yes |
+| `external/<stage>/` | **input data** that stage downloads or curates (databases, gene lists), plus `SOURCE.md`: URL, version, download date, SHA-256 | small files yes; files > 50 MB no (`SOURCE.md` says how to re-download) |
+| `results/<stage>/` | **outputs** of that stage: the main file (named in the stage table below; usually `<stage>.csv`), any intermediate tables, and `README.md` (command, inputs used, date, row counts) | yes, except large binaries (h5ad, embeddings) |
+
+```
+ibd-target-ranker-hack-2026/
+├── PLAN.md                         this plan
+├── README.md
+├── data/                           git-ignored: the atlas h5ad (shared by all stages)
+├── scripts/                        existing one-off scripts (Open Targets pulls, labels, first-pass DE, exploration)
+│
+├── src/                            pipeline code: one folder per stage, run.py writes the main file
+│   ├── __init__.py
+│   ├── common.py                   Batuhan   the only shared module: paths, helpers, write_result()
+│   ├── universe/                   Batuhan   run.py
+│   ├── s1_de/                      Dae       run.py (score), pseudobulk.py (Sub 2 rerun)
+│   ├── baseline_de/                Dae       run.py
+│   ├── s2_states/                  Dae       run.py, proportions.py, markers.py
+│   ├── s3_geneformer/              Pat       run.py (score), sample_cells.py, knockout.py, helical_jobs.py
+│   ├── s4_signalling/              Seoyeon   run.py, lr_pairs.py, donor_scores.py
+│   ├── s5_genetics/                Batuhan   run.py
+│   ├── network/                    Seoyeon   run.py, string_graph.py, rwr.py, null.py
+│   ├── filters/                    Seoyeon   run.py
+│   ├── mechanisms/                 Seoyeon   run.py
+│   ├── ranking/                    Batuhan   run.py (rank + submission), learned.py (Could)
+│   └── eval/                       Batuhan   run.py (§7 test), check_submission.py (§9)
+│
+├── external/                       input data per stage (each folder has SOURCE.md)
+│   ├── universe/                   Ensembl BioMart, HGNC
+│   ├── s4_signalling/              LIANA consensus ligand–receptor pairs
+│   ├── s5_genetics/                GWAS Catalog de Lange 2017 (fallback only)
+│   ├── network/                    STRING v12 links + aliases (large files git-ignored)
+│   ├── filters/                    DepMap essentials, van den Brink stress genes, Rb/Ig/TCR lists
+│   └── mechanisms/                 hand-curated 12-mechanism panel
+│
+└── results/                        outputs per stage (main file + intermediates + README.md)
+    ├── de/                         existing: first-pass DE, de_summary.csv          (do not overwrite)
+    ├── opentargets/                existing: Open Targets 26.09 tables               (do not overwrite)
+    ├── labels/                     existing: ibd_target_labels.csv (S6)               (do not overwrite)
+    ├── universe/                   universe.csv
+    ├── s1_de/                      s1_de.csv, pseudobulk/ (Sub 2 rerun)
+    ├── baseline_de/                baseline_de.csv
+    ├── s2_states/                  s2_states.csv, proportions_per_donor.csv, markers_<state>.csv
+    ├── s3_geneformer/              s3_geneformer.csv, cells_sampled.csv, null_genes.csv, run_log.md
+    ├── s4_signalling/              s4_signalling.csv, pair_scores_per_donor.csv, pair_tests.csv
+    ├── s5_genetics/                s5_genetics.csv
+    ├── network/                    network_z.csv, graph_summary.md
+    ├── filters/                    exclusions.csv
+    ├── mechanisms/                 mechanisms.csv
+    ├── ranking/                    gene_table.csv
+    ├── eval/                       eval.md
+    └── submissions/                submission_<n>.csv, rationale_<n>.md
+```
+
+The atlas (`data/`) is shared by all stages and is not copied anywhere. The existing `results/de/`, `results/opentargets/` and `results/labels/` stay where they are (written by `scripts/`, read by several stages); treat them as finished inputs and do not overwrite them.
+
+| Stage | Owner | `src/<stage>/` | `external/<stage>/` (inputs) | `results/<stage>/` (outputs; main file first) |
+|---|---|---|---|---|
+| `universe` | Batuhan | `run.py` | Ensembl BioMart, HGNC | `universe.csv` |
+| `s1_de` | Dae | `run.py`, `pseudobulk.py` | — (atlas, `results/de/`) | `s1_de.csv`; `pseudobulk/` = Sub 2 rerun tables (first pass in `results/de/` is kept) |
+| `baseline_de` | Dae | `run.py` | — (atlas) | `baseline_de.csv` |
+| `s2_states` | Dae | `run.py`, `proportions.py`, `markers.py` | — (atlas) | `s2_states.csv`; `proportions_per_donor.csv`, `markers_<state>.csv` |
+| `s3_geneformer` | Pat | `run.py`, `sample_cells.py`, `knockout.py`, `helical_jobs.py` | — (atlas, Helical) | `s3_geneformer.csv`; `cells_sampled.csv`, `null_genes.csv`, `run_log.md` (job IDs, credits); knockout h5ad and embeddings git-ignored |
+| `s4_signalling` | Seoyeon | `run.py`, `lr_pairs.py`, `donor_scores.py` | LIANA consensus pairs | `s4_signalling.csv`; `pair_scores_per_donor.csv`, `pair_tests.csv` |
+| `s5_genetics` | Batuhan | `run.py` | GWAS Catalog de Lange 2017 (fallback only) | `s5_genetics.csv` (Open Targets read from `results/opentargets/`) |
+| `network` | Seoyeon | `run.py`, `string_graph.py`, `rwr.py`, `null.py` | STRING v12 `protein.links.detailed`, `protein.aliases` | `network_z.csv`; `graph_summary.md` (cutoff used, genes connected, degree bins) |
+| `filters` | Seoyeon | `run.py` | DepMap common essentials, van den Brink stress genes, ribosomal/Ig/TCR lists | `exclusions.csv` |
+| `mechanisms` | Seoyeon | `run.py` | hand-curated panel of the 12 mechanisms (§6.2) | `mechanisms.csv` |
+| `ranking` | Batuhan | `run.py`, `learned.py` | — | `gene_table.csv` (every gene: all s_k, n(g), RRF, block, final rank) |
+| `eval` | Batuhan | `run.py`, `check_submission.py` | — | `eval.md` (§7 test, §9 checks) |
+| `submissions` | Batuhan | (written by `src/ranking/run.py`) | — | `submission_<n>.csv`, `rationale_<n>.md` |
+
+Helper modules inside a stage folder are imported only by that stage (`from src.network import rwr`), never by another stage. Run a stage from the repo root: `.venv/bin/python -m src.s4_signalling.run`. Each `run.py` docstring states what it reads and writes, as in `scripts/`. Helper file names above are suggestions; the owner may split their folder differently, but `run.py` is fixed. Existing `scripts/` stay where they are (their paths are hard-coded); new code for a stage goes in its `src/` folder, e.g. the Sub 2 DE rerun in `src/s1_de/pseudobulk.py`.
+
+#### `src/common.py`: the one shared module · Batuhan
+
+Every stage imports it; nothing else is shared. It holds only what all stages must do **the same way**, so the files can be joined by `src/ranking/run.py` without surprises:
+
+| Part | Functions | Why it must be shared |
+|---|---|---|
+| Paths | `ROOT`, `ATLAS`, `external_dir(stage)`, `results_dir(stage)`; `DE_FIRST_PASS`, `OPENTARGETS`, `LABELS` for the existing folders | Nobody hard-codes paths |
+| Gene key | `clean_ensembl()` (drops `.3` version suffixes), `atlas_genes()`, `symbol_to_ensembl()`, `ensembl_to_symbol()` (the 24 atlas `-1` duplicates map back to their true symbol; real symbols such as NKX2-1 stay) | One key everywhere, or genes fail to match when sources are joined |
+| Universe U | `load_universe()`, `percentile_over_universe(scores)` (over every gene in U, ties averaged, no score = 0) | §4 rule; otherwise percentiles mean different things in different sources |
+| Main files | `write_result(df, stage)`, `read_result(stage)`, `write_submission(genes, n)` | `write_result` refuses a file with missing columns, non-Ensembl or blank IDs, duplicated genes or out-of-range values (`direction`, `seed`, `action`, `mechanism`), so a broken file fails at its owner, not at the merge. `read_result` returns `None` for a stage not run yet. `write_submission` enforces 100 unique genes as `rank,gene` |
+
+Usage in a stage:
+
+```python
+from src.common import ATLAS, external_dir, write_result
+pairs = pd.read_csv(external_dir("s4_signalling") / "liana_pairs.csv")
+...
+write_result(df, "s4_signalling")   # → results/s4_signalling/s4_signalling.csv, checked
+```
+
+**Who changes it:** **nobody edits `common.py` on their own branch.** It is not frozen for ever: it changes when the contract changes (a new column, a new stage, a new check). Then (1) the contract table above is edited first and the team is told, (2) Batuhan makes the matching change in `common.py`, (3) everyone merges `origin/main`. If you need a helper only your stage uses, put it in your own stage folder instead. If `write_result` rejects your file, fix the file, not the check.
+
+
+**Main-file contracts** (key = `ensembl_id` without version; `symbol` always alongside; one row per gene):
+
+| Main file | Columns |
+|---|---|
+| `universe.csv` | `ensembl_id, symbol, biotype, max_detect_frac, best_label` |
+| `s1_de.csv`, `s2_states.csv`, `s4_signalling.csv`, `s5_genetics.csv` | `ensembl_id, symbol, score, direction, context, seed` (§4; `direction` ∈ up/down/none, `seed` ∈ 0/1) |
+| `baseline_de.csv` | `ensembl_id, symbol, rank` |
+| `network_z.csv` | `ensembl_id, symbol, degree, in_string, z_s1, z_s2, z_s4, z_s5` (blank z = source not run yet) |
+| `exclusions.csv` | `ensembl_id, symbol, action, reason` (`action` ∈ remove/demote) |
+| `mechanisms.csv` | `ensembl_id, symbol, mechanism` (one of the 12 in §6.2) |
+| `s3_geneformer.csv` | `ensembl_id, symbol, tested, delta, z, ci_low, passed` |
+| `submission_<n>.csv` | `rank, gene` |
+
+Intermediate files inside a stage folder are free-form: only the owner reads them.
+
+**Rules that keep us independent:**
+- **Write only inside your own stage folders** (`src/`, `external/`, `results/`). Read other stages only through their main file.
+- **Commit a header-correct main file early**, even with a few rows, so `src/ranking/run.py` can be wired up before the real numbers exist.
+- `src/ranking/run.py` treats a missing or empty main file as "source not available" (s_k = 0, no network z, no filters of that kind) and prints which inputs it used. The ranking must always run end to end.
+- A schema change goes through the contract table first (edit PLAN.md, tell the team), then the code.
+- Every new external file gets a line in that stage's `SOURCE.md` before it is used.
+- One branch per person (`dae/…`, `batuhan/…`, `seoyeon/…`, `pat/…`); merge into `main` in small commits; merge `origin/main` before you start each block.
 
 **Saturday**
 - [ ] **17:30** Agree this plan. Ask staff the §12 questions. Everyone merges `origin/main`.
