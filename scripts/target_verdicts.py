@@ -130,15 +130,35 @@ if __name__ == "__main__":
     pos["verdict"] = [x[0] for x in v]
     pos["evidence"] = [x[1] for x in v]
     pos["sources"] = [x[2] for x in v]
+    # "ignore" means ignore the DRUG evidence, not the gene: genetics and our own data can still rank it
+    # (e.g. IL2RA: IBD genetics 0.84, up in inflamed macrophages in both cohorts, drugs failed in UC).
     act = {"proven": "keep_boost", "promising": "keep", "one_off_failure": "keep_low",
-           "unresolved": "keep_low", "not_checked": "keep_low", "consensus_failure": "ignore", "not_disease_modifying": "ignore"}
+           "unresolved": "keep_low", "not_checked": "keep_low",
+           "consensus_failure": "ignore_drug_evidence", "not_disease_modifying": "ignore_drug_evidence"}
+    # S6 clinical-precedence score (PLAN §4 S6), replacing clin_score from build_target_labels.py
+    s6 = {"proven": 1.0, "promising": 0.7, "one_off_failure": 0.3, "unresolved": 0.3, "not_checked": 0.3,
+          "consensus_failure": 0.0, "not_disease_modifying": 0.0}
+    # Sample weight for the learned ranker's positive class (PLAN §6.3); 0 = not a positive
+    w = {"proven": 1.0, "promising": 0.8, "one_off_failure": 0.5, "unresolved": 0.3, "not_checked": 0.3,
+         "consensus_failure": 0.0, "not_disease_modifying": 0.0}
     pos["action"] = pos["verdict"].map(act)
+    pos["s6_clin_score"] = pos["verdict"].map(s6)
+    pos["train_weight"] = pos["verdict"].map(w)
+    pos["train_positive"] = pos["train_weight"] > 0
     order = {"proven": 0, "promising": 1, "one_off_failure": 2, "unresolved": 3, "not_checked": 4, "consensus_failure": 5, "not_disease_modifying": 6}
-    cols = ["symbol", "verdict", "action", "best_stage", "best_drug", "mechanism_group", "expressed_in_focus",
-            "evidence", "sources", "diseases", "drugs"]
+    cols = ["symbol", "verdict", "action", "s6_clin_score", "train_positive", "train_weight", "best_stage", "best_drug",
+            "mechanism_group", "expressed_in_focus", "evidence", "sources", "diseases", "drugs"]
     pos = pos.sort_values(["verdict", "mechanism_group", "symbol"], key=lambda s: s.map(order) if s.name == "verdict" else s)
     pos[cols].to_csv(LAB / "target_verdicts.csv", index=False)
+
+    # Learned-ranker positives: one row per gene, weighted, with the grouping column for CV folds
+    tr = pos[pos["train_positive"]][["symbol", "mechanism_group", "verdict", "train_weight", "expressed_in_focus"]]
+    tr.to_csv(LAB / "training_positives.csv", index=False)
+
     g = pos.drop_duplicates("mechanism_group")
     print("genes:", pos["verdict"].value_counts().reindex(order).to_dict())
     print("groups:", g["verdict"].value_counts().reindex(order).to_dict())
-    print("ignored genes:", ", ".join(pos.loc[pos.action == "ignore", "symbol"]))
+    print("drug evidence ignored:", ", ".join(pos.loc[pos.action == "ignore_drug_evidence", "symbol"]))
+    f = tr[tr["expressed_in_focus"]]
+    print(f"training positives: {len(tr)} genes / {tr.mechanism_group.nunique()} groups; "
+          f"in focus cells {len(f)} genes / {f.mechanism_group.nunique()} groups")

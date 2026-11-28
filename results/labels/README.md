@@ -65,10 +65,10 @@ Each of the 92 positive targets, judged per mechanism group from its trial histo
 | `promising` | Positive phase 2/3, or stopped for business reasons | `keep` | 9 | 14 |
 | `one_off_failure` | Failed once, or only in a small/narrow cohort | `keep_low` | 15 | 17 |
 | `unresolved` | Stopped or completed with no published outcome | `keep_low` | 23 | 30 |
-| `consensus_failure` | Failed repeatedly; literature calls the mechanism ineffective | `ignore` | 8 | 14 |
-| `not_disease_modifying` | Trial was for a symptom (pain, constipation), not IBD itself | `ignore` | 2 | 2 |
+| `consensus_failure` | Failed repeatedly; literature calls the mechanism ineffective | `ignore_drug_evidence` | 8 | 14 |
+| `not_disease_modifying` | Trial was for a symptom (pain, constipation), not IBD itself | `ignore_drug_evidence` | 2 | 2 |
 
-Ignored genes: CCR9, CD3D/E/G, CD80, CD86, ICAM1, IFNAR1/2, IL13, IL2RA/B/G, MMP9 (consensus failures); CNR2, GUCY2C (not disease-modifying). Each row has a one-line `evidence` summary and `sources` (papers, PMIDs, ClinicalTrials.gov links). Some sources are company press releases (obefazimod, anti-TL1A, lutikizumab, vidofludimus).
+Drug evidence ignored for: CCR9, CD3D/E/G, CD80, CD86, ICAM1, IFNAR1/2, IL13, IL2RA/B/G, MMP9 (consensus failures); CNR2, GUCY2C (not disease-modifying). Each row has a one-line `evidence` summary and `sources` (papers, PMIDs, ClinicalTrials.gov links). Some sources are company press releases (obefazimod, anti-TL1A, lutikizumab, vidofludimus).
 
 | File | What it holds |
 | --- | --- |
@@ -85,3 +85,27 @@ python scripts/target_verdicts.py         # applies the verdicts written in the 
 ```
 
 The verdicts are hand-written in `scripts/target_verdicts.py` (`V` dictionary) from the cited sources. Edit and rerun to change one.
+
+## Using the verdicts in the ranking and the learned ranker
+
+**"Ignore" means ignore the drug evidence, not the gene.** A consensus failure gets an S6 clinical score of 0, but genetics (S5) and our own data (S1–S4) can still rank it. Example: IL2RA has IBD genetics 0.84 and rises in inflamed macrophages in both cohorts, while the anti-IL-2R drugs failed in UC. Only IL17A and IL17RA (blocking them worsened Crohn's) are removed outright, via the exclusion table.
+
+| Verdict | `s6_clin_score` (S6) | `train_weight` (learned ranker) |
+| --- | --- | --- |
+| proven | 1.0 | 1.0 |
+| promising | 0.7 | 0.8 |
+| one_off_failure | 0.3 | 0.5 |
+| unresolved | 0.3 | 0.3 |
+| consensus_failure | 0.0 | 0 (not a positive) |
+| not_disease_modifying | 0.0 | 0 (not a positive) |
+
+`s6_clin_score` replaces `clin_score` from `ibd_target_labels.csv` for the 92 positive genes.
+
+**`training_positives.csv`**: 76 genes in 53 mechanism groups (56 genes / 41 groups expressed in focus cells, the set PLAN §6.3 trains on). Columns: `symbol`, `mechanism_group`, `verdict`, `train_weight`, `expressed_in_focus`.
+
+How to train on it:
+
+- Pass `train_weight` as the sample weight; all other genes are unlabelled negatives (many were simply never tested).
+- Group cross-validation folds by `mechanism_group`: about 41 independent examples, so keep the model small (regularised logistic regression on 5–8 features, one per signal).
+- Never use `s6_clin_score`, `verdict`, druggability or known-drug evidence as features.
+- Use it in Submission 2 only if it beats the hand-set weighted sum on held-out groups (PLAN §6.3).
