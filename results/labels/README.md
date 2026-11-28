@@ -54,3 +54,34 @@ Multi-gene groups among positives: JAK (4), PDE4 (4), HDAC (4), IL-12/23 (3), α
 - PLAN §6.3 restricts positives to genes expressed in focus cells: filter on `expressed_in_focus` (65 genes).
 - Never use `clin_score`, `status` or druggability as features: the model would learn "a drug exists".
 - The hand lists reflect one reading of each drug's purpose. Edit them in the script if you disagree, and rerun.
+
+## Trial-outcome verdicts (`target_verdicts.csv`)
+
+Each of the 92 positive targets, judged per mechanism group from its trial history and published outcomes. Rule agreed by the team:
+
+| Verdict | Meaning | Action | Groups | Genes |
+| --- | --- | --- | --- | --- |
+| `proven` | An IBD drug against it is approved | `keep_boost` | 6 | 15 |
+| `promising` | Positive phase 2/3, or stopped for business reasons | `keep` | 9 | 14 |
+| `one_off_failure` | Failed once, or only in a small/narrow cohort | `keep_low` | 15 | 17 |
+| `unresolved` | Stopped or completed with no published outcome | `keep_low` | 23 | 30 |
+| `consensus_failure` | Failed repeatedly; literature calls the mechanism ineffective | `ignore` | 8 | 14 |
+| `not_disease_modifying` | Trial was for a symptom (pain, constipation), not IBD itself | `ignore` | 2 | 2 |
+
+Ignored genes: CCR9, CD3D/E/G, CD80, CD86, ICAM1, IFNAR1/2, IL13, IL2RA/B/G, MMP9 (consensus failures); CNR2, GUCY2C (not disease-modifying). Each row has a one-line `evidence` summary and `sources` (papers, PMIDs, ClinicalTrials.gov links). Some sources are company press releases (obefazimod, anti-TL1A, lutikizumab, vidofludimus).
+
+| File | What it holds |
+| --- | --- |
+| `target_verdicts.csv` | One row per positive gene: verdict, action, evidence, sources |
+| `trial_records.csv` | 1,568 IBD/CD/UC trials from Open Targets: phase, status, stop reason, sponsor, linked PMIDs |
+| `amass_evidence.json` | Amass TrialCore/BiomedCore pull for 33 groups: posted results, stop reasons, linked papers |
+
+Rebuild (from the repo root):
+
+```bash
+python scripts/pull_trial_records.py      # Open Targets, free
+python scripts/amass_trial_evidence.py    # Amass API, ~$2; key read from ~/.config/amass/key, never stored in the repo
+python scripts/target_verdicts.py         # applies the verdicts written in the script
+```
+
+The verdicts are hand-written in `scripts/target_verdicts.py` (`V` dictionary) from the cited sources. Edit and rerun to change one.

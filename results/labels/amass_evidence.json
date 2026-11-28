@@ -1,0 +1,2043 @@
+{
+ "CCL11": {
+  "genes": [
+   "CCL11"
+  ],
+  "drugs": [
+   "BERTILIMUMAB"
+  ],
+  "trials": {
+   "NCT01671956": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "Sponsor Decision.",
+    "enrollment": 32,
+    "conditions": [
+     "Ulcerative Colitis, Active Moderate",
+     "Ulcerative Colitis, Active Severe"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Change From Baseline in Total Mayo Score at Day 56"
+    ],
+    "results": [
+     {
+      "title": "Change From Baseline in Total Mayo Score at Day 56",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Change From Baseline in Ulcerative Colitis Endoscopic Index of Severity (UCEIS) Score at Day 56",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "16669958",
+    "title": "Basiliximab for the treatment of steroid-resistant ulcerative colitis: further experience in moderate and severe disease",
+    "date": "2006-05-15"
+   },
+   {
+    "pmid": "30395075",
+    "title": "Mycophenolate mofetil alongside high-dose corticosteroids: optimizing the management of combination immune checkpoint inhibitor-induced colitis",
+    "date": "2019-02-01"
+   }
+  ]
+ },
+ "CCR5": {
+  "genes": [
+   "CCR5"
+  ],
+  "drugs": [
+   "HGS-1025"
+  ],
+  "trials": {
+   "NCT01434576": {
+    "phase": "PHASE1",
+    "status": "WITHDRAWN",
+    "whyStopped": "Sponsor withdrew study for business reasons",
+    "enrollment": 0,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Clinical Response",
+     "Pharmacodynamics (serum & tissue biological markers; CCR5 receptor occupancy)"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "21694533",
+    "title": "Leukocytapheresis in pediatric patients with ulcerative colitis",
+    "date": "2011-07-01"
+   },
+   {
+    "pmid": "29278424",
+    "title": "Feasibility of systematic handgrip strength testing in digestive cancer patients treated with chemotherapy: The FIGHTDIGO study",
+    "date": "2017-12-26"
+   },
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   }
+  ]
+ },
+ "CD14_group": {
+  "genes": [
+   "CD14",
+   "TLR2"
+  ],
+  "drugs": [
+   "VB-201"
+  ],
+  "trials": {
+   "NCT01839214": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 112,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Modified Mayo Score indicating remission"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "24116867",
+    "title": "VB-201, an oxidized phospholipid small molecule, inhibits CD14- and Toll-like receptor-2-dependent innate cell activation and constrains atherosclerosis",
+    "date": "2014-01-01"
+   },
+   {
+    "pmid": "21694533",
+    "title": "Leukocytapheresis in pediatric patients with ulcerative colitis",
+    "date": "2011-07-01"
+   },
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   }
+  ]
+ },
+ "CD40LG": {
+  "genes": [
+   "CD40LG"
+  ],
+  "drugs": [
+   "RAVAGALIMAB"
+  ],
+  "trials": {
+   "NCT03695185": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 42,
+    "conditions": [
+     "Ulcerative Colitis (UC)"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Percentage of Participants With Endoscopic Improvement During Induction Period"
+    ],
+    "results": [
+     {
+      "title": "Percentage of Participants With Endoscopic Improvement During Induction Period",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Percentage of Participants With Clinical Response Per Adapted Mayo Score During Induction Period",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Percentage of Participants With Clinical Remission Per Full Mayo Score During Induction Period in Participants With a Full Mayo Score of 6 to 12 at Baseline",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": [
+     "AMBC_XwCKCXDbb2mCNcV8nXBw5tKcHUF"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "41920263",
+    "title": "Efficacy and Safety of Ravagalimab in Patients with Moderate-to-Severe Ulcerative Colitis: Data from a Phase 2a Trial",
+    "date": "2026-04-01",
+    "abstract": "s. Ravagalimab also led to clinical remission per adapted Mayo Score (stool frequency score \u2264 1 and not greater than baseline, rectal bleeding score of 0, and endoscopic subscore \u2264 1 without friability) and clinical response per adapted Mayo Score (a decrease of \u2265 30% and \u2265 2 points from baseline and a decrease in rectal bleeding score of \u2265 1 or an absolute rectal bleeding score of \u2264 1) at week 8 in 9.5% and 40.2% of patients, respectively. In addition, gut biopsy analyses demonstrated target engagement, and pharmacodynamic modulation of a CD40-inducible gene (ICAM1) and CD40-dependent plasma cells. Ravagalimab was generally safe and well tolerated.\nCONCLUSION: \nRavagalimab treatment was efficacious and safe in patients with moderate-to-severe UC in this proof-of-concept study. Graphical Abstract available for this article.\nTRIAL REGISTRATION: \nClinicalTrials.gov identifier, NCT03695185."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "41920263",
+    "title": "Efficacy and Safety of Ravagalimab in Patients with Moderate-to-Severe Ulcerative Colitis: Data from a Phase 2a Trial",
+    "date": "2026-04-01"
+   },
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "12271424",
+    "title": "(18)F-FDG positron emission tomography in the early diagnosis of enterocolitis: preliminary results",
+    "date": "2002-08-01"
+   }
+  ]
+ },
+ "CD52": {
+  "genes": [
+   "CD52"
+  ],
+  "drugs": [
+   "ALEMTUZUMAB"
+  ],
+  "trials": {
+   "NCT00692939": {
+    "phase": "PHASE1/PHASE2",
+    "status": "RECRUITING",
+    "whyStopped": null,
+    "enrollment": 20,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Change and duration in the Crohn's Disease Activity Index (CDAI).",
+     "Change and duration in the Harvey Bradshaw Index (HBI)."
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT04154735": {
+    "phase": "PHASE2",
+    "status": "WITHDRAWN",
+    "whyStopped": "Discontinued by Investigator",
+    "enrollment": 0,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Clinical remission",
+     "Complete remission"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "18158956",
+    "title": "Alemtuzumab for the treatment of steroid-refractory acute graft-versus-host disease",
+    "date": "2008-01-01"
+   },
+   {
+    "pmid": "18305062",
+    "title": "FDA drug approval summary: alemtuzumab as single-agent treatment for B-cell chronic lymphocytic leukemia",
+    "date": "2008-02-01"
+   },
+   {
+    "pmid": "18946064",
+    "title": "Alemtuzumab vs. interferon beta-1a in early multiple sclerosis",
+    "date": "2008-10-23"
+   }
+  ]
+ },
+ "CNR2": {
+  "genes": [
+   "CNR2"
+  ],
+  "drugs": [
+   "OLORINAB"
+  ],
+  "trials": {
+   "NCT03155945": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 14,
+    "conditions": [
+     "Abdominal Pain",
+     "Crohn's Disease"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Number of Participants With Treatment-Emergent Adverse Events (TEAEs) and Serious Adverse Events (SAEs)"
+    ],
+    "results": [
+     {
+      "title": "Exploratory - Number of Pain-free Days Per Week",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Exploratory - Change From Baseline in Average APS (AAPS)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Exploratory - Change From Baseline in C-reactive Protein (CRP) Levels at Week 4 and Week 8",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": [
+     "AMBC_3Yl4lPMeTPuw10gzD3U82mX6Css"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "33863856",
+    "title": "Olorinab (APD371), a peripherally acting, highly selective, full agonist of the cannabinoid receptor 2, reduces colitis-induced acute and chronic visceral hypersensitivity in rodents",
+    "date": "2022-01-01",
+    "abstract": " stimuli. Colitis and CVH animals displayed significantly elevated VMRs to colorectal distension and colonic nociceptor hypersensitivity. Olorinab treatment significantly reduced VMRs to control levels in colitis and CVH animals. In addition, olorinab reduced nociceptor hypersensitivity in colitis and CVH states in a concentration- and CB2-dependent manner. By contrast, olorinab did not alter VMRs nor nociceptor responsiveness in control animals. Cannabinoid receptor 2 mRNA was detected in colonic tissue, particularly within epithelial cells, and dorsal root ganglia, with no significant differences between healthy, colitis, and CVH states. These results demonstrate that olorinab reduces visceral hypersensitivity through CB2 agonism in animal models, suggesting that olorinab may provide a novel therapy for inflammatory bowel disease- and irritable bowel syndrome-associated abdominal pain."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "36740814",
+    "title": "Efficacy and safety of olorinab, a full agonist of the cannabinoid receptor 2, for the treatment of abdominal pain in patients with irritable bowel syndrome: Results from a phase 2b randomized placebo-controlled trial (CAPTIVATE)",
+    "date": "2023-02-05"
+   },
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   }
+  ]
+ },
+ "CSF3R": {
+  "genes": [
+   "CSF3R"
+  ],
+  "drugs": [
+   "FILGRASTIM",
+   "LENOGRASTIM",
+   "PEGFILGRASTIM",
+   "REGRAMOSTIM"
+  ],
+  "trials": {
+   "NCT00025805": {
+    "phase": "PHASE1",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 23,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [],
+    "results": [],
+    "papers": [
+     "AMBC_LIJHbr8j5elYg77UlZlOyZOG4X1"
+    ]
+   },
+   "NCT00692939": {
+    "phase": "PHASE1/PHASE2",
+    "status": "RECRUITING",
+    "whyStopped": null,
+    "enrollment": 20,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Change and duration in the Crohn's Disease Activity Index (CDAI).",
+     "Change and duration in the Harvey Bradshaw Index (HBI)."
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT04224558": {
+    "phase": "PHASE1/PHASE2",
+    "status": "RECRUITING",
+    "whyStopped": null,
+    "enrollment": 15,
+    "conditions": [
+     "Crohn Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Change in C reactive protein (CRP)",
+     "Change in clinical measures of sustained remission"
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT04979832": {
+    "phase": "PHASE1/PHASE2",
+    "status": "UNKNOWN",
+    "whyStopped": null,
+    "enrollment": 18,
+    "conditions": [
+     "Pouchitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Phase 1: safety study, Determine serious adverse reactions or adverse reactions from the application of GM-CSF, metronidazole and fosfomycin in the pouch",
+     "Phase 2: Proof of concept study, Change in the pouchitis disease activity index (PDAI)"
+    ],
+    "results": [],
+    "papers": [
+     "AMBC_XMCt19w9lKGGWae4gcK4uhXuXu0"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "10631550",
+    "title": "Animal models of mucosal inflammation and their relation to human inflammatory bowel disease",
+    "date": "1999-12-01",
+    "abstract": "een useful in the identification of those immune responses uniquely involved in IBD pathogenesis and in defining the important roles of environmental influences, such as normal luminal bacterial flora and the genetic composition of the host, in modifying IBD-associated inflammation. Recent studies have focused particular attention on CD4+ T cells which produce excessive quantities either of Th1 cytokines (IFN-gamma and TNF) directed by IL-12 or of a Th2 cytokine (IL-4), relative to the production of suppressive cytokines such as IL-10 and transforming growth factor beta. Such insights will be extremely beneficial in the development of novel approaches to the control of IBD-type inflammation, such as the use of anticytokine therapies and gene therapy, and finally, in the identification of the genetic abnormalities and the antigens driving the inflammation that underlies the human disease."
+   },
+   {
+    "pmid": "42728546",
+    "title": "Endoscopic Application of GM-CSF, Fosfomycin, and Metronidazole in Pouchitis, a Phase I Safety and Pilot Study",
+    "date": "2026-09-11",
+    "abstract": "nts were included from August 2021 to December 2022 at Zealand University Hospital. One serious adverse event occurred in the form of a hospitalization for dehydration, deemed unrelated to the study drug. PDAI decreased on average 2 points, with 2 (33.3%) patients achieving clinical remission (PDAI < 7), while laboratory parameters remained similar. Bacterial composition of the pouch mucosa did not change significantly. Gene expression analysis indicated enhanced immune cell communication, reduced proteasome activity, and a shift from innate to adaptive immunity, with fewer dendritic cells and more B cells in the pouch mucosa after treatment.\nCONCLUSIONS: \nThe administration of GM-CSF, fosfomycin, and metronidazole in the pouch appears to be safe in patients with pouchitis and results in immunological changes suggesting a reduction in inflammation, ClincialTrials.gov number, NCT04979832."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "10675076",
+    "title": "Colitis associated with docetaxel-based chemotherapy in patients with metastatic breast cancer",
+    "date": "2000-01-22"
+   },
+   {
+    "pmid": "9124194",
+    "title": "Filgrastim and lack of support of intensive adjuvant chemotherapy for high-risk breast cancer patients",
+    "date": "1997-04-01"
+   },
+   {
+    "pmid": "1890860",
+    "title": "GM-CSF: clinical trials in non-Hodgkin's lymphoma patients with chemotherapy induced leucopenia",
+    "date": "1991-01-01"
+   },
+   {
+    "pmid": "11092465",
+    "title": "Lenograstim for the treatment of neutropenia in patients receiving ganciclovir for cytomegalovirus infection: a randomised, placebo-controlled trial in AIDS patients",
+    "date": "2000-11-01"
+   },
+   {
+    "pmid": "10675076",
+    "title": "Colitis associated with docetaxel-based chemotherapy in patients with metastatic breast cancer",
+    "date": "2000-01-22"
+   },
+   {
+    "pmid": "1890860",
+    "title": "GM-CSF: clinical trials in non-Hodgkin's lymphoma patients with chemotherapy induced leucopenia",
+    "date": "1991-01-01"
+   }
+  ]
+ },
+ "CX3CL1": {
+  "genes": [
+   "CX3CL1"
+  ],
+  "drugs": [
+   "QUETMOLIMAB"
+  ],
+  "trials": {
+   "NCT02039063": {
+    "phase": "PHASE1/PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 28,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Number of Participants With Abnormal Chest X-ray Findings",
+     "Number of Participants With Clinically Significant Change in Laboratory Parameters"
+    ],
+    "results": [
+     {
+      "title": "Number of Participants With Abnormal Chest X-ray Findings",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Participants With Serum Anti-E6011 Antibody at Week 12 and 52",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Participants With Clinically Significant Change in Laboratory Parameters",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": [
+     "AMBC_XhPjzdS8HLOaSst2OLvDXsdsuTm",
+     "AMBC_LUjU0nx7c6XxBA9mpXrpouJVHlp"
+    ]
+   },
+   "NCT02249078": {
+    "phase": "PHASE1",
+    "status": "WITHDRAWN",
+    "whyStopped": null,
+    "enrollment": 0,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Number of participants with Adverse Events (AEs) and Serious Adverse Events (SAEs) as a measure of the short-term safety and tolerability of E6011"
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT03733314": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 25,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Percentage of Participants With Clinical Response (CR) 100 (CR100) at Week 12"
+    ],
+    "results": [
+     {
+      "title": "Percent Change From Baseline in PRO2",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Percentage of Participants Who Achieved Steroid-free Remission up to Week 64",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Percentage of Participants With Less Than or Equal to (<=) 2 (Endoscopic Remission) SES-CD Score at Week 12",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": null,
+    "title": "DOP056 Efficacy and safety of anti-fractalkine monoclonal antibody, E6011, in patients with Crohn\u2019s disease who had lost response to anti-TNF\u03b1 agents: A multicentre, open-label, Phase 1/2 study",
+    "date": "2018-01-16",
+    "abstract": "culating FKN level in the patients. Overall, CR70 (CDAI decrease \u2265 70), CR100 (CDAI decrease \u2265 100) and clinical remission (CDAI < 150) were observed at week 12 in 10/25 (40%), 9/25 (36%) and 4/25 (16%) patients who had basal CDAI \u2265 220, respectively. After the MAD cohorts of 2, 5, and 10 mg/kg, a total of nine patients entered the extension period. During the extension, AEs were observed in 8 (89%) patients and the most common AE was viral upper respiratory tract infection. Four SAEs were reported; Crohn\u2019s disease (n = 3) and miscarriage of partner (n = 1). Of the patients with basal CDAI\u2265220 who entered the extension, 4/7 (57%) patients showed a sustained CR70 or clinical remission at week 52. E6011 has been shown to be safe and well-tolerated in the patients with Crohn\u2019s disease. Blocking FKN/CX3CR1 interaction could provide a potentially novel approach for therapy of Crohn\u2019s disease."
+   },
+   {
+    "pmid": "33599356",
+    "title": "Phase 1 study on the safety and efficacy of E6011, antifractalkine antibody, in patients with Crohn's disease",
+    "date": "2021-03-31",
+    "abstract": "utcome was safety assessment in the MAD phase.\nRESULTS: \nTwenty-seven (96%) of 28 patients had previously been treated with anti-tumor necrosis factor \u03b1 agents. During the MAD phase, adverse events (AEs) occurred in 18 (64%). The most common AE was nasopharyngitis (five patients, 18%). No severe AEs occurred. Serious AEs occurred in three patients, progression of CD in two, and anemia in one. Serum E6011 concentrations increased dose-dependently after infusion and reached a plateau around 4-6 weeks. Serum total FKN rose simultaneously. Five (18%) patients developed anti-E6011 antibodies during the study. Overall, clinical response and clinical remission were observed at Week 12 in 40% (10/25) and 16% (4/25) of active CD patients, respectively.\nCONCLUSION: \nE6011 was well-tolerated and might be effective in CD patients. These findings need to be clarified in a randomized controlled study."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "21694533",
+    "title": "Leukocytapheresis in pediatric patients with ulcerative colitis",
+    "date": "2011-07-01"
+   },
+   {
+    "pmid": "12271424",
+    "title": "(18)F-FDG positron emission tomography in the early diagnosis of enterocolitis: preliminary results",
+    "date": "2002-08-01"
+   }
+  ]
+ },
+ "CXCR1_group": {
+  "genes": [
+   "CXCR1",
+   "CXCR2"
+  ],
+  "drugs": [
+   "ELUBRIXIN"
+  ],
+  "trials": {
+   "NCT00748410": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "SB-656933 is no longer being developed for ulcerative colitis.",
+    "enrollment": 3,
+    "conditions": [
+     "Colitis, Ulcerative"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Change From Baseline at 1 and 7 Days Treatment With Daily Dose of SB-656933-AAA in 99m(Technetium-hexamethyl Derivative of Propylene Amine Oxide)Tc-HMPAO Leukocyte Single Photon Emission Computerized Tomography (SPECT) Scintigraphic Activity Scores (SAS)"
+    ],
+    "results": [
+     {
+      "title": "Vital Signs Assessment- Systolic Blood Pressure (SBP) and Diastolic Blood Pressure (DBP)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Change From Baseline at 1 and 7 Days Treatment With Daily Dose of SB-656933-AAA in 99m(Technetium-hexamethyl Derivative of Propylene Amine Oxide)Tc-HMPAO Leukocyte Single Photon Emission Computerized Tomography (SPECT) Scintigraphic Activity Scores (SAS)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Participants With Adverse Events (AEs) and Serious Adverse Events (SAEs)",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   },
+   {
+    "pmid": "15932366",
+    "title": "Trial of trefoil factor 3 enemas, in combination with oral 5-aminosalicylic acid, for the treatment of mild-to-moderate left-sided ulcerative colitis",
+    "date": "2005-06-01"
+   }
+  ]
+ },
+ "ELANE": {
+  "genes": [
+   "ELANE"
+  ],
+  "drugs": [
+   "SIVELESTAT"
+  ],
+  "trials": {},
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   },
+   {
+    "pmid": "17974096",
+    "title": "Sivelestat sodium hydrate improves septic acute lung injury by reducing alveolar dysfunction",
+    "date": "2006-01-01"
+   }
+  ]
+ },
+ "ESR2": {
+  "genes": [
+   "ESR2"
+  ],
+  "drugs": [
+   "PRINABEREL"
+  ],
+  "trials": {
+   "NCT00245947": {
+    "phase": "PHASE1",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 22,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Inflammatory serum markers",
+     "Pharmacogenomics"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   },
+   {
+    "pmid": "11953688",
+    "title": "Octreotide in patients with active ulcerative colitis treated with high dose corticosteroids (OPUS 1)",
+    "date": "2002-03-01"
+   }
+  ]
+ },
+ "F13A1": {
+  "genes": [
+   "F13A1"
+  ],
+  "drugs": [
+   "CATRIDECACOG"
+  ],
+  "trials": {
+   "NCT01706159": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "Trial screening data did not support the medical hypothesis",
+    "enrollment": 20,
+    "conditions": [
+     "Inflammation",
+     "Ulcerative Colitis"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Endoscopic Remission Defined as a Modified Baron Score of 0"
+    ],
+    "results": [
+     {
+      "title": "Remission (Clinical and Endoscopic)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Adverse Events (AEs)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Maximum Concentration (Cmax) of rFXIII",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "12271424",
+    "title": "(18)F-FDG positron emission tomography in the early diagnosis of enterocolitis: preliminary results",
+    "date": "2002-08-01"
+   },
+   {
+    "pmid": "9176076",
+    "title": "Short chain fatty acid rectal irrigation for left-sided ulcerative colitis: a randomised, placebo controlled trial",
+    "date": "1997-04-01"
+   },
+   {
+    "pmid": "8432481",
+    "title": "Ulcerative colitis disease activity following treatment of associated primary sclerosing cholangitis with cyclosporin",
+    "date": "1993-02-01"
+   }
+  ]
+ },
+ "FFAR2": {
+  "genes": [
+   "FFAR2"
+  ],
+  "drugs": [
+   "GLPG-0974"
+  ],
+  "trials": {
+   "NCT01829321": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 45,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Changes in 12-lead ECG measures",
+     "Changes in blood safety lab parameters"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "28069051",
+    "title": "Traditional Chinese medicine combination therapy for patients with steroid-dependent ulcerative colitis: study protocol for a randomized controlled trial",
+    "date": "2017-01-10"
+   },
+   {
+    "pmid": "9176076",
+    "title": "Short chain fatty acid rectal irrigation for left-sided ulcerative colitis: a randomised, placebo controlled trial",
+    "date": "1997-04-01"
+   },
+   {
+    "pmid": "15932366",
+    "title": "Trial of trefoil factor 3 enemas, in combination with oral 5-aminosalicylic acid, for the treatment of mild-to-moderate left-sided ulcerative colitis",
+    "date": "2005-06-01"
+   }
+  ]
+ },
+ "FGFR2": {
+  "genes": [
+   "FGFR2"
+  ],
+  "drugs": [
+   "PALIFERMIN"
+  ],
+  "trials": {
+   "NCT06986382": {
+    "phase": "PHASE1/PHASE2",
+    "status": "NOT_YET_RECRUITING",
+    "whyStopped": null,
+    "enrollment": 14,
+    "conditions": [
+     "Crohn Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Number of patients in remission of Crohn disease (Calprotectin)",
+     "Number of patients in remission of Crohn disease (wPCDAI or CDAI)"
+    ],
+    "results": [],
+    "papers": [
+     "AMBC_9Mgn6M9sL10AxVz8qSFkYLG2T6d",
+     "AMBC_36pT5IohIlmZkr3nawws9GYjc8F",
+     "AMBC_aJyI2tIbpeiqwnCxFEkcthWjgFt",
+     "AMBC_WwZcaSlwYAzJqN4ISqNZwVLQDZm",
+     "AMBC_TRh32o6oWO6ks09475m8vqBntPt"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "27377901",
+    "title": "Long-Term Outcomes after Treatment with Clofarabine \u00b1 Fludarabine with Once-Daily Intravenous Busulfan as Pretransplant Conditioning Therapy for Advanced Myeloid Leukemia and Myelodysplastic Syndrome",
+    "date": "2016-07-01",
+    "abstract": "s now been completed, and we present long-term follow-up data on the entire 70-patient population, which included 49 (70%), 8 (11%), and 13 (19%) patients with AML, MDS, and CML, respectively. Thirteen patients (19%) were in complete remission, and 41 patients (59%) received matched unrelated donor grafts. Engraftment was achieved in all patients. Sixty-three patients (90%) achieved complete remission. There were no deaths reported at day +30, and the 100-day nonrelapse mortality rate was 4% (n = 3). Thirty-one percent of patients (n = 22) developed grades II to IV acute graft-versus-host disease, and the median overall survival and progression-free survival times were 2.4 years and .9 years, respectively. Our results confirm the safety and overall and progression-free survival advantage of the arms with higher Clo doses and lower Flu doses, which was most prominent in the AML/MDS group."
+   },
+   {
+    "pmid": "35704481",
+    "title": "Sequential Stem Cell-Kidney Transplantation in Schimke Immuno-osseous Dysplasia",
+    "date": "2022-06-16",
+    "abstract": "Lifelong immunosuppression is required for allograft survival after kidney transplantation but may not ultimately prevent allograft loss resulting from chronic rejection. We developed an approach that attempts to abrogate immune rejection and the need for post-transplantation immunosuppression in three patients with Schimke immuno-osseous dysplasia who had both T-cell immunodeficiency and renal failure. Each patient received sequential transplants of \u03b1\u03b2 T-cell-depleted and CD19 B-cell-depleted haploidentical hematopoietic stem cells and a kidney from the same donor. Full donor hematopoietic chimerism and functional ex vivo T-cell tolerance was achieved, and the patients continued to have normal renal function without immunosuppression at 22 to 34 months after kidney transplantation. (Funded by the Kruzn for a Kure Foundation.)."
+   },
+   {
+    "pmid": "29312354",
+    "title": "Novel X-Linked Inhibitor of Apoptosis Mutation in Very Early-Onset Inflammatory Bowel Disease Child Successfully Treated with HLA-Haploidentical Hemapoietic Stem Cells Transplant after Removal of \u03b1\u03b2+ T and B Cells",
+    "date": "2017-12-22",
+    "abstract": "e intracellular protein expression in different cell subsets and T cell apoptosis. We observed reduced protein expression in lymphocytes, granulocytes, monocytes, an Epstein-Barr virus-immortalized B cell line as well as increased apoptosis, and impairment in NOD2 signaling. The child was successfully treated with HLA-haploidentical hemapoietic stem cells transplant, acquired from his mother, after ex vivo elimination of \u03b1/\u03b2 T cells and CD19 B cells. One year after the transplant, we repeated the analysis to appreciate the changes in his impairments. The recovery of XIAP protein expression, function, and normalization of apoptosis were observed. Our report emphasizes the important role of genetic analysis in the diagnosis of VEOIBD, illustrates the complete immunological and gastrointestinal recovery after transplant, and shows one of the few successful transplant cases of XIAP patients."
+   },
+   {
+    "pmid": "32084423",
+    "title": "Prevalence and Clinical Features of Inflammatory Bowel Diseases Associated With Monogenic Variants, Identified by Whole-Exome Sequencing in 1000 Children at a Single Center",
+    "date": "2020-02-19",
+    "abstract": "monogenic IBD, compared to cases of IBD not associated with a single variant, were age of onset younger than 2 years (odds ratio [OR], 6.30; P = .020), family history of autoimmune disease (OR, 5.12; P = .002), extra-intestinal manifestations (OR, 15.36; P < .0001), and surgery (OR, 3.42; P = .042). Seventeen patients had variants in genes that could be corrected with allogeneic hematopoietic stem cell transplantation.\nCONCLUSIONS: \nIn whole-exome sequencing analyses of more than 1000 children with IBD at a single center, we found that 3% had rare variants in genes previously associated with pediatric IBD. These were associated with different IBD phenotypes, and 1% of the patients had variants that could be potentially corrected with allogeneic hematopoietic stem cell transplantation. Monogenic IBD is rare, but should be considered in analysis of all patients with pediatric onset of IBD."
+   },
+   {
+    "pmid": "23158016",
+    "title": "Clinical outcome in IL-10- and IL-10 receptor-deficient patients with or without hematopoietic stem cell transplantation",
+    "date": "2012-11-14",
+    "abstract": "mutations in IL10/IL10R using genetic studies, functional studies, or both of the IL-10 signaling pathway. Medical records of IL-10/IL-10R-deficient patients were reviewed and compiled.\nRESULTS: \nOf 40 patients, we identified 7 with novel mutations, predominantly in consanguineous families with more than 1 affected member. IL-10/IL-10R-deficient patients had intractable enterocolitis, perianal disease, and fistula formation. HSCT was carried out in 2 patients with IL-10 deficiency and 1 patient with IL-10R \u03b1 chain deficiency and proved to be an effective therapy, leading to rapid improvement of clinical symptoms and quality of life.\nCONCLUSION: \nBecause the defect in patients with IL-10/IL-10R deficiency resides in hematopoietic lineage cells and their colitis is resistant to standard immunosuppressive therapy, HSCT should be considered early as a potentially curative therapeutic option."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "17075109",
+    "title": "Palifermin reduces the incidence of oral mucositis in patients with metastatic colorectal cancer treated with fluorouracil-based chemotherapy",
+    "date": "2006-10-30"
+   },
+   {
+    "pmid": "12786629",
+    "title": "Repifermin (keratinocyte growth factor-2) for the treatment of active ulcerative colitis: a randomized, double-blind, placebo-controlled, dose-escalation trial",
+    "date": "2003-06-01"
+   },
+   {
+    "pmid": "16835378",
+    "title": "Phase 1/2 randomized, placebo-control trial of palifermin to prevent graft-versus-host disease (GVHD) after allogeneic hematopoietic stem cell transplantation (HSCT)",
+    "date": "2006-07-11"
+   }
+  ]
+ },
+ "GPR84": {
+  "genes": [
+   "GPR84"
+  ],
+  "drugs": [
+   "GLPG-1205"
+  ],
+  "trials": {
+   "NCT02337608": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 64,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Changes in Mayo score at Week 8"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15932366",
+    "title": "Trial of trefoil factor 3 enemas, in combination with oral 5-aminosalicylic acid, for the treatment of mild-to-moderate left-sided ulcerative colitis",
+    "date": "2005-06-01"
+   },
+   {
+    "pmid": "2906474",
+    "title": "Olsalazine in the treatment of ulcerative colitis among patients intolerant of sulphasalazine: a prospective, randomized, placebo-controlled, double-blind, dose-ranging clinical trial",
+    "date": "1988-01-01"
+   },
+   {
+    "pmid": "1654592",
+    "title": "Ispaghula husk may relieve gastrointestinal symptoms in ulcerative colitis in remission",
+    "date": "1991-07-01"
+   }
+  ]
+ },
+ "GUCY2C": {
+  "genes": [
+   "GUCY2C"
+  ],
+  "drugs": [
+   "PLECANATIDE"
+  ],
+  "trials": {},
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "32660770",
+    "title": "Evaluation of Plecanatide for the Treatment of Chronic Idiopathic Constipation and Irritable Bowel Syndrome With Constipation in Patients 65 Years or Older",
+    "date": "2020-07-10"
+   },
+   {
+    "pmid": "37332239",
+    "title": "Plecanatide for the treatment of chronic idiopathic constipation and irritable bowel syndrome with constipation: Post hoc analyses of placebo-controlled trials in adults with severe constipation",
+    "date": "2023-06-18"
+   },
+   {
+    "pmid": "23625291",
+    "title": "Plecanatide, an oral guanylate cyclase C agonist acting locally in the gastrointestinal tract, is safe and well-tolerated in single doses",
+    "date": "2013-04-27"
+   }
+  ]
+ },
+ "HDAC1_group": {
+  "genes": [
+   "HDAC1",
+   "HDAC2",
+   "HDAC3",
+   "HDAC6"
+  ],
+  "drugs": [
+   "GIVINOSTAT",
+   "VORINOSTAT"
+  ],
+  "trials": {
+   "NCT00792740": {
+    "phase": "PHASE1/PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "As no safety warnings were detected, Interim analysis from the first 40 patients recommends to stop the trial for futility",
+    "enrollment": 51,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Number of Patients Achieving Complete Healing of Mucosal Ulcerations of Ileum and/or Colon"
+    ],
+    "results": [
+     {
+      "title": "Number of Patients Achieving Response (Based on CDAI Score)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Patients Achieving Remission (Based on CDAI Score)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Patients Achieving Full Endoscopic Remission ( Based on CDEIS Score)",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   },
+   "NCT03167437": {
+    "phase": "PHASE1/PHASE2",
+    "status": "RECRUITING",
+    "whyStopped": null,
+    "enrollment": 35,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "To evaluate the safety and tolerability of vorinostat in patients with moderate to severe CD as measured by the rate, frequency, and severity of adverse events (AEs) after 12 weeks of treatment."
+    ],
+    "results": [],
+    "papers": [
+     "AMBC_4Ck0cuLG7mPWVr6O3dkBsbW7fFC",
+     "AMBC_3dVbk3iTYatFaMGLLh0QqI17tbM",
+     "AMBC_TzWSVFDHKp4kZNEBG3yTHemR9UI",
+     "AMBC_DA7Lb5YijMXGjvR9qJDvIYr97cx"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "34389161",
+    "title": "Treatment strategies for glucose-6-phosphate dehydrogenase deficiency: past and future perspectives",
+    "date": "2021-08-10",
+    "abstract": "Glucose-6-phosphate dehydrogenase (G6PD) maintains redox balance in a variety of cell types and is essential for erythrocyte resistance to oxidative stress. G6PD deficiency, caused by mutations in the G6PD gene, is present in ~400 million people worldwide, and can cause acute hemolytic anemia. Currently, there are no therapeutics for G6PD deficiency. We discuss the role of G6PD in hemolytic and nonhemolytic disorders, treatment strategies attempted over the years, and potential reasons for their failure. We also discuss potential pharmacological pathways, including glutathione (GSH) metabolism, compensatory NADPH production routes, transcriptional upregulation of the G6PD gene, highlighting potential drug targets. The needs and opportunities described here may motivate the development of a therapeutic for hematological and other chronic diseases associated with G6PD deficiency."
+   },
+   {
+    "pmid": "24295572",
+    "title": "Vorinostat plus tacrolimus and mycophenolate to prevent graft-versus-host disease after related-donor reduced-intensity conditioning allogeneic haemopoietic stem-cell transplantation: a phase 1/2 trial",
+    "date": "2013-11-30",
+    "abstract": "dverse events included electrolyte disturbances (n=15), hyperglycaemia (11), infections (six), mucositis (four), and increased activity of liver enzymes (three). Non-symptomatic thrombocytopenia after engraftment was the most common haematological grade 3-4 adverse event (nine) but was transient and all cases resolved swiftly.\nINTERPRETATION: \nAdministration of vorinostat in combination with standard GVHD prophylaxis after related-donor reduced-intensity conditioning haemopoietic stem-cell transplantation is safe and is associated with a lower than expected incidence of severe acute GVHD. Future studies are needed to assess the effect of vorinostat for prevention of GVHD in broader settings of haemopoietic stem-cell transplantation.\nFUNDING: \nMerck, Leukemia and Lymphoma Society, National Institutes of Health, St Baldrick's Foundation, Michigan Institute for Clinical and Health Research."
+   },
+   {
+    "pmid": "25428224",
+    "title": "Histone deacetylase inhibition regulates inflammation and enhances Tregs after allogeneic hematopoietic cell transplantation in humans",
+    "date": "2014-11-26",
+    "abstract": "ated patients, confirming target HDAC inhibition. HDAC inhibition reduced proinflammatory cytokine levels in plasma and from PBMCs and decreased ex vivo responses of PBMCs to proinflammatory TLR-4 stimuli, but did not alter the number or response of conventional T cells to nonspecific stimuli. However, the numbers of regulatory T cells (Tregs) were increased, which revealed greater demethylation of the Foxp3 T regulatory-specific demethylation region. Vorinostat-treated patients showed increased expression of CD45RA and CD31 on Tregs, and these Tregs demonstrated greater suppression on a per cell basis. Consistent with preclinical findings, HDAC inhibition also increased signal transducer and activator of transcription 3 acetylation and induced indoleamine-2,3-dioxygenase. Our data demonstrate that HDAC inhibition reduces inflammatory responses of PBMC but enhances Tregs after allo-HCT. "
+   },
+   {
+    "pmid": "21556484",
+    "title": "Histone deacetylase inhibitors for treating a spectrum of diseases not related to cancer",
+    "date": "2011-05-05",
+    "abstract": "ic makes HDACi's attractive candidates for treating chronic diseases, since low doses are well tolerated. For example, low oral doses of the HDACi givinostat have been used in children to reduce arthritis and are well tolerated. In addition to the antiinflammatory properties, HDACi's have shown promise in models of neurodegenerative disorders, and HDACi's also hold promise to drive HIV-1 out of latently infected cells. No one molecular mechanism accounts for the non-cancer-related properties of HDACi's, since there are 18 genes coding for histone deacetylases. Rather, there are mechanisms unique for the pathological process of specific cell types. In this overview, we summarize the preclinical data on HDACi's for therapy in a wide spectrum of diseases unrelated to the treatment of cancer. The data suggest the use of HDACi's in treating autoimmune as well as chronic inflammatory diseases."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "23573950",
+    "title": "A phase II study of Givinostat in combination with hydroxycarbamide in patients with polycythaemia vera unresponsive to hydroxycarbamide monotherapy",
+    "date": "2013-04-10"
+   },
+   {
+    "pmid": "20560970",
+    "title": "A pilot study of the Histone-Deacetylase inhibitor Givinostat in patients with JAK2V617F positive chronic myeloproliferative neoplasms",
+    "date": "2010-06-15"
+   },
+   {
+    "pmid": "21538322",
+    "title": "Safety and efficacy of an oral histone deacetylase inhibitor in systemic-onset juvenile idiopathic arthritis",
+    "date": "2011-05-01"
+   },
+   {
+    "pmid": "19383814",
+    "title": "A phase I, pharmacokinetic and pharmacodynamic study on vorinostat in combination with 5-fluorouracil, leucovorin, and oxaliplatin in patients with refractory colorectal cancer",
+    "date": "2009-04-21"
+   },
+   {
+    "pmid": "22020318",
+    "title": "A randomized phase II study of two doses of vorinostat in combination with 5-FU/LV in patients with refractory colorectal cancer",
+    "date": "2011-10-22"
+   },
+   {
+    "pmid": "20378407",
+    "title": "Vorinostat, a histone deacetylase inhibitor, combined with pelvic palliative radiotherapy for gastrointestinal carcinoma: the Pelvic Radiation and Vorinostat (PRAVO) phase 1 study",
+    "date": "2010-04-06"
+   }
+  ]
+ },
+ "IL11RA": {
+  "genes": [
+   "IL11RA"
+  ],
+  "drugs": [
+   "OPRELVEKIN"
+  ],
+  "trials": {
+   "NCT00040521": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": null,
+    "conditions": [
+     "Crohn Disease",
+     "Inflammatory Bowel Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "9176076",
+    "title": "Short chain fatty acid rectal irrigation for left-sided ulcerative colitis: a randomised, placebo controlled trial",
+    "date": "1997-04-01"
+   },
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "2906474",
+    "title": "Olsalazine in the treatment of ulcerative colitis among patients intolerant of sulphasalazine: a prospective, randomized, placebo-controlled, double-blind, dose-ranging clinical trial",
+    "date": "1988-01-01"
+   }
+  ]
+ },
+ "IL18": {
+  "genes": [
+   "IL18"
+  ],
+  "drugs": [
+   "GSK-1070806"
+  ],
+  "trials": {
+   "NCT03681067": {
+    "phase": "PHASE1/PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 5,
+    "conditions": [
+     "Crohn Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Safety and tolerability parameters include: Blood Pressure (vital signs)",
+     "Safety and tolerability parameters include: Body Temperature (vital signs)"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   },
+   {
+    "pmid": "12360457",
+    "title": "Budesonide treatment for collagenous colitis: a randomized, double-blind, placebo-controlled, multicenter trial",
+    "date": "2002-10-01"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   }
+  ]
+ },
+ "IL21": {
+  "genes": [
+   "IL21"
+  ],
+  "drugs": [
+   "NNC0114-0006"
+  ],
+  "trials": {
+   "NCT01751152": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 53,
+    "conditions": [
+     "Crohn's Disease",
+     "Inflammation"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Change in Crohn's disease activity index (CDAI)"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "3536677",
+    "title": "Controlled trial of intravenous metronidazole as an adjunct to corticosteroids in severe ulcerative colitis",
+    "date": "1986-10-01"
+   },
+   {
+    "pmid": "12360457",
+    "title": "Budesonide treatment for collagenous colitis: a randomized, double-blind, placebo-controlled, multicenter trial",
+    "date": "2002-10-01"
+   },
+   {
+    "pmid": "8432481",
+    "title": "Ulcerative colitis disease activity following treatment of associated primary sclerosing cholangitis with cyclosporin",
+    "date": "1993-02-01"
+   }
+  ]
+ },
+ "IL4R": {
+  "genes": [
+   "IL4R"
+  ],
+  "drugs": [
+   "DUPILUMAB"
+  ],
+  "trials": {
+   "NCT05731128": {
+    "phase": "PHASE2",
+    "status": "ACTIVE_NOT_RECRUITING",
+    "whyStopped": null,
+    "enrollment": 68,
+    "conditions": [
+     "Colitis Ulcerative"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Proportion of participants achieving clinical response at Week 24"
+    ],
+    "results": [],
+    "papers": [
+     "AMBC_M0U6IVvhb4XVDDNn2yQMq3leBxe",
+     "AMBC_BL5U9KZgZXvU7L0eTWEQOzgUWw4"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": null,
+    "title": "S212 A Phase 2 Study Design to Investigate the Efficacy and Safety of Dupilumab Therapy Compared With Placebo in Adults With Moderately to Severely Active Ulcerative Colitis With an Eosinophilic Phenotype",
+    "date": "2023-10-01",
+    "abstract": "eeks prior who were receiving OCS at baseline Week 52 Normalized Enrichment Scores for the relative change in the EoE diagnostic panel transcriptome signatureNormalized Enrichment Scores for the relative change in the type 2 inflammation transcriptome signature Weeks 16 and 52 Proportion of patients in symptomatic remission over time\u2022Symptomatic remission defined as Mayo stool frequency score = 0, or Mayo stool frequency score = 1 with a \u22651-point decrease from baseline, and Mayo rectal bleeding score = 0 During treatment period Secondary safety endpoints Incidence of treatment-emergent adverse eventsIncidence of treatment-emergent serious adverse eventsConcentration of dupilumab in serum over timeIncidence of treatment-emergent ADAs against dupilumab During treatment period and follow-up period Change from baseline in the NES in type 2 inflammation transcriptome signature Weeks 24 and 52"
+   },
+   {
+    "pmid": null,
+    "title": "P726 A phase 2 study investigating the efficacy and safety of dupilumab versus placebo in adults with moderately to severely active ulcerative colitis with an eosinophilic phenotype",
+    "date": "2024-01-01",
+    "abstract": "sinophilic colitis, or presence of intestinal failure. Participants who qualify will have the opportunity to receive open-label dupilumab. Results The primary endpoint is proportion of patients in clinical remission at Week 24, defined as a modified Mayo score of \u22642 with a stool frequency score \u22641, a rectal bleeding score = 0 and a Mayo endoscopic subscore \u22641 with absence of friability. Higher scores indicate greater disease severity. Secondary endpoints include the proportion of patients achieving clinical response by modified Mayo score at Week 8, 24 and 52, and incidence of treatment-emergent or serious adverse events. Conclusion The phase 2 LIBERTY-UC SUCCEED study will evaluate the efficacy and safety of dupilumab therapy in adults with moderately to severely active UC with an eosinophilic phenotype. This will aid in addressing the need for precision medicine approaches to treat UC."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "30194992",
+    "title": "Dupilumab progressively improves systemic and cutaneous abnormalities in patients with atopic dermatitis",
+    "date": "2018-09-05"
+   },
+   {
+    "pmid": "33847325",
+    "title": "Dupilumab reduces systemic corticosteroid use and sinonasal surgery rate in CRSwNP",
+    "date": "2021-06-01"
+   },
+   {
+    "pmid": "37660704",
+    "title": "Efficacy and safety of dupilumab up to 52 weeks in adults and adolescents with eosinophilic oesophagitis (LIBERTY EoE TREET study): a multicentre, double-blind, randomised, placebo-controlled, phase 3 trial",
+    "date": "2023-08-31"
+   }
+  ]
+ },
+ "ITGA2": {
+  "genes": [
+   "ITGA2"
+  ],
+  "drugs": [
+   "VATELIZUMAB"
+  ],
+  "trials": {
+   "NCT01659138": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "Recruitment was early terminated due to slow recruitment. Not linked to any safety concern.",
+    "enrollment": 28,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Proportion of Participants with Clinical Response by Mayo Score"
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT01861249": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "Recruitment was early terminated due to slow recruitment. Not linked to any safety concern.",
+    "enrollment": 6,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Percentage of participants with Adverse Events"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "30783682",
+    "title": "VLA-2 blockade in vivo by vatelizumab induces CD4+FoxP3+ regulatory T cells",
+    "date": "2019-05-21"
+   },
+   {
+    "pmid": "8432481",
+    "title": "Ulcerative colitis disease activity following treatment of associated primary sclerosing cholangitis with cyclosporin",
+    "date": "1993-02-01"
+   }
+  ]
+ },
+ "MAP3K8": {
+  "genes": [
+   "MAP3K8"
+  ],
+  "drugs": [
+   "TILPISERTIB"
+  ],
+  "trials": {
+   "NCT04130919": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "Sponsor terminated the study since a new molecular entity was able to achieve greater target coverage",
+    "enrollment": 19,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Percentage of Participants Who Achieved Clinical Remission Per Modified Mayo Clinic Score (MCS) at Week 10"
+    ],
+    "results": [
+     {
+      "title": "Percentage of Participants Who Achieved Endoscopic Response at Week 10",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Percentage of Participants Who Achieved Clinical Remission Per Modified Mayo Clinic Score (MCS) at Week 10",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Percentage of Participants Who Experienced Treatment-emergent Adverse Events (TEAEs)",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "42634341",
+    "title": "First-In-Human Evaluation of the Pharmacokinetics, Pharmacodynamics, and Safety of Tilpisertib Fosmecarbil (GS-5290), an Oral Prodrug of a Tumor Progression Locus 2 Inhibitor in Healthy Participants",
+    "date": "2026-08-01"
+   },
+   {
+    "pmid": "15080848",
+    "title": "Low molecular weight heparin (tinzaparin) vs. placebo in the treatment of mild to moderately active ulcerative colitis",
+    "date": "2004-04-15"
+   },
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   }
+  ]
+ },
+ "NTSR1": {
+  "genes": [
+   "NTSR1"
+  ],
+  "drugs": [
+   "REMINERTANT"
+  ],
+  "trials": {},
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "35714218",
+    "title": "Remestemcel-L allogeneic bone marrow-derived mesenchymal stem cell product to treat medically refractory Crohn's colitis: preliminary phase IB/IIA study",
+    "date": "2022-07-15"
+   },
+   {
+    "pmid": "11953688",
+    "title": "Octreotide in patients with active ulcerative colitis treated with high dose corticosteroids (OPUS 1)",
+    "date": "2002-03-01"
+   },
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   }
+  ]
+ },
+ "PIKFYVE": {
+  "genes": [
+   "PIKFYVE"
+  ],
+  "drugs": [
+   "APILIMOD",
+   "APILIMOD MESYLATE"
+  ],
+  "trials": {
+   "NCT00088062": {
+    "phase": "PHASE1/PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 48,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [],
+    "results": [],
+    "papers": []
+   },
+   "NCT00138840": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 282,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Proportion of patients achieving clinical remission and clinical response at Day 29"
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT00234741": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 12,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "To measure the changes from predose in peripheral blood and mucosal cytokines in subjects with active CD after administration of STA-5326 mesylate or placebo for 4 weeks"
+    ],
+    "results": [],
+    "papers": []
+   },
+   "NCT00250198": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 12,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [],
+    "results": [],
+    "papers": [
+     "AMBC_S9UMAhbD3LaRqVbIdzLijQqsj9n"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "9811532",
+    "title": "Effects of a corticosteroid, budesonide, on production of bioactive IL-12 by human monocytes",
+    "date": "1998-10-01",
+    "abstract": "12 (p70), IL-1beta and GM-CSF concentrations using specific immunoassays. Budesonide potently inhibited the production of bioactive IL-12. A significant suppression was obtained by treatment with even very low budesonide concentrations; even 10(-11) M budesonide significantly inhibited IL-12 to 81.6+/-7.6% of the control level (P<0.05). The maximal inhibitory effect of budesonide was seen at 10(-8) M. The inhibition of IL-12 production was significantly higher than the inhibition of GM-CSF (P<0.01) or IL-1beta (P<0.001). Whereas IL-12 production was totally inhibited, GM-CSF production was inhibited to 16.4+/-3.7 and IL-1beta production to 43.1+/-7.3% of control, respectively. The dramatic capacity of corticosteroids to modulate production of IL-12 as well as other cytokines may be a major mechanism underlying the effectiveness of these drugs in a broad spectrum of inflammatory diseases."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "19918967",
+    "title": "Randomized, double-blind, placebo-controlled trial of the oral interleukin-12/23 inhibitor apilimod mesylate for treatment of active Crohn's disease",
+    "date": "2010-07-01"
+   },
+   {
+    "pmid": "22170479",
+    "title": "Brief report: a phase IIa, randomized, double-blind, placebo-controlled trial of apilimod mesylate, an interleukin-12/interleukin-23 inhibitor, in patients with rheumatoid arthritis",
+    "date": "2011-12-14"
+   },
+   {
+    "pmid": "22493730",
+    "title": "Apilimod inhibits the production of IL-12 and IL-23 and reduces dendritic cell infiltration in psoriasis",
+    "date": "2012-04-06"
+   },
+   {
+    "pmid": "19918967",
+    "title": "Randomized, double-blind, placebo-controlled trial of the oral interleukin-12/23 inhibitor apilimod mesylate for treatment of active Crohn's disease",
+    "date": "2010-07-01"
+   },
+   {
+    "pmid": "22170479",
+    "title": "Brief report: a phase IIa, randomized, double-blind, placebo-controlled trial of apilimod mesylate, an interleukin-12/interleukin-23 inhibitor, in patients with rheumatoid arthritis",
+    "date": "2011-12-14"
+   },
+   {
+    "pmid": "22493730",
+    "title": "Apilimod inhibits the production of IL-12 and IL-23 and reduces dendritic cell infiltration in psoriasis",
+    "date": "2012-04-06"
+   }
+  ]
+ },
+ "PTGER4": {
+  "genes": [
+   "PTGER4"
+  ],
+  "drugs": [
+   "RIVENPROST"
+  ],
+  "trials": {
+   "NCT00296556": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "terminated",
+    "enrollment": 7,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Remission evaluated by DAI scores at 14 and 28 days"
+    ],
+    "results": [],
+    "papers": [
+     "AMBC_N71EoBJtzjCXZs7UIyUJiT9zJft",
+     "AMBC_4x6ENNRR2Mzduhp2IiwxKYSqLHW"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "11927615",
+    "title": "The prostaglandin receptor EP4 suppresses colitis, mucosal damage and CD4 cell activation in the gut",
+    "date": "2002-04-01",
+    "abstract": "elective antagonist (AE3-208). The EP4 deficiency impaired mucosal barrier function and induced epithelial loss, crypt damage, and aggregation of neutrophils and lymphocytes in the colon. Conversely, administration of an EP4-selective agonist (AE1-734) to wild-type mice ameliorated severe colitis normally induced with 7% DSS, while that of AE3-208 suppressed recovery from colitis and induced significant proliferation of CD4+ T cells. In vitro AE3-208 enhanced and AE1-734 suppressed the proliferation and Th1 cytokine production of lamina propria mononuclear cells from the colon. DNA microarray analysis revealed elevated expression of genes associated with immune response and reduced expression of genes with mucosal repair and remodeling in the colon of EP4-deficient mice. We conclude that EP4 maintains intestinal homeostasis by keeping mucosal integrity and downregulating immune response."
+   },
+   {
+    "pmid": "9124591",
+    "title": "Cellular localization of mRNAs for prostaglandin E receptor subtypes in mouse gastrointestinal tract",
+    "date": "1997-03-01",
+    "abstract": "strointestinal tract by in situ hybridization. Strong signals for EP1 transcripts were detected in cells of the muscularis mucosae layer, especially in the body of the stomach. Intense signals for EP3 transcripts were detected in neurons of the myenteric ganglia throughout the tract. Moderate EP3 mRNA expression was also observed in fundic gland epithelial cells, except for surface mucous cells in the stomach. Expression of EP4 mRNA was moderate in surface epithelial cells of the corpus and in glands from the surface to the base of the antrum. Strong EP4 signals were observed in the epithelium in the duodenum, jejunum, and ileum. In the ileum, signals were only observed in the upper part of the villi. However, no or weak signals for EP2 transcripts were detected. These findings suggest that PGE2 modulates various gastric or intestinal functions via at least three different PGE receptors."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   },
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   }
+  ]
+ },
+ "RARA_group": {
+  "genes": [
+   "RARA",
+   "RARB"
+  ],
+  "drugs": [
+   "TAMIBAROTENE"
+  ],
+  "trials": {
+   "NCT00417391": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 24,
+    "conditions": [
+     "Crohn's Disease"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Change in Crohn's disease active index (CDAI) score"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "33829292",
+    "title": "Phase I study of tamibarotene monotherapy in pediatric and young adult patients with recurrent/refractory solid tumors",
+    "date": "2021-04-07"
+   },
+   {
+    "pmid": "26205361",
+    "title": "Tamibarotene in patients with acute promyelocytic leukaemia relapsing after treatment with all-trans retinoic acid and arsenic trioxide",
+    "date": "2015-07-24"
+   },
+   {
+    "pmid": "39590158",
+    "title": "Population Pharmacokinetics of Tamibarotene in Pediatric and Young Adult Patients with Recurrent or Refractory Solid Tumors",
+    "date": "2024-11-14"
+   }
+  ]
+ },
+ "REN": {
+  "genes": [
+   "REN"
+  ],
+  "drugs": [
+   "SITOKIREN"
+  ],
+  "trials": {
+   "NCT05019742": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "Shanghai Pharma Biotherapeutics USA Inc. experienced difficulty in recruiting clinical research sites and in enrolling patients with ulcerative colitis, and consequently, the study was terminated due to futility.",
+    "enrollment": 3,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Number of Patients With Clinical Remission",
+     "Number of Patients With Endoscopic Remission"
+    ],
+    "results": [
+     {
+      "title": "Number of Patients With Endoscopic Remission",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Patients Reporting Adverse Events",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Patients With Clinical Remission",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   },
+   "NCT05770609": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 53,
+    "conditions": [
+     "Mild to Moderate Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Endoscopic remission rate",
+     "Symptom remission rate"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "11953688",
+    "title": "Octreotide in patients with active ulcerative colitis treated with high dose corticosteroids (OPUS 1)",
+    "date": "2002-03-01"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   }
+  ]
+ },
+ "RIPK1": {
+  "genes": [
+   "RIPK1"
+  ],
+  "drugs": [
+   "GSK2982772"
+  ],
+  "trials": {
+   "NCT02903966": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 36,
+    "conditions": [
+     "Colitis, Ulcerative"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Part A: Number of Participants With Common (>=5%) Non-serious Adverse Events (Non-SAEs) and Any Serious Adverse Events (SAEs)",
+     "Part A: Number of Participants With Worst Case Abnormal Blood Pressure Results by PCI Criteria"
+    ],
+    "results": [
+     {
+      "title": "Part A: Change From Baseline in Modified Riley Scale Score (MRS)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Part A: Number of Participants Who Achieved Mayo Clinical Response",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Part B: Number of Participants Who Achieved Mayo Clinical Response",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": [
+     "AMBC_HGd1XDmO46YS9dZOKbiIyUc3xMf"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "34389633",
+    "title": "A randomised, placebo-controlled study of RIPK1 inhibitor GSK2982772 in patients with active ulcerative colitis",
+    "date": "2021-08-01",
+    "abstract": "tions in colonic biopsy samples versus plasma. No apparent differences between treatment groups were observed for PD, histological disease activity, clinical disease activity or quality-of-life measures. At screening, all patients had Mayo endoscopic scores of 2 or 3. At day 43, no patients in the placebo/open-label GSK2982772 group achieved Mayo endoscopic scores of 0 or 1 vs 3/24 (13%) for GSK2982772/open-label GSK2982772. At day 85, 1/9 (11%) achieved scores of 0 or one for placebo/open-label GSK2982772 vs 3/22 (14%) for GSK2982772/open-label GSK2982772.\nCONCLUSION: \nGSK2982772 was generally well tolerated, with no treatment-related safety concerns identified. However, no significant differences in efficacy were observed between treatment groups, suggesting that GSK2982772 as monotherapy is not a promising treatment for patients with active UC.\nTRIAL REGISTRATION NUMBER: \nNCT02903966."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "34389633",
+    "title": "A randomised, placebo-controlled study of RIPK1 inhibitor GSK2982772 in patients with active ulcerative colitis",
+    "date": "2021-08-01"
+   },
+   {
+    "pmid": "29226626",
+    "title": "Randomized clinical study of safety, pharmacokinetics, and pharmacodynamics of RIPK1 inhibitor GSK2982772 in healthy volunteers",
+    "date": "2017-12-01"
+   },
+   {
+    "pmid": "33165774",
+    "title": "Comparison of the Pharmacokinetics of RIPK1 Inhibitor GSK2982772 in Healthy Western and Japanese Subjects",
+    "date": "2021-01-01"
+   }
+  ]
+ },
+ "SELPLG": {
+  "genes": [
+   "SELPLG"
+  ],
+  "drugs": [
+   "NEIHULIZUMAB"
+  ],
+  "trials": {
+   "NCT03298022": {
+    "phase": "PHASE2",
+    "status": "TERMINATED",
+    "whyStopped": "As a consequence of operational difficulties at the clinical sites associated with the COVID-19 pandemic",
+    "enrollment": 24,
+    "conditions": [
+     "Ulcerative Colitis"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "The Proportion of Patients With Clinical Response at Week 12"
+    ],
+    "results": [
+     {
+      "title": "The Proportion of Patients With Clinical Response (mITT)",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Change of Histological Activity Grade From Baseline Using the Geboes System",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "The Number of Patients With Histological Healing",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "8432481",
+    "title": "Ulcerative colitis disease activity following treatment of associated primary sclerosing cholangitis with cyclosporin",
+    "date": "1993-02-01"
+   },
+   {
+    "pmid": "21694533",
+    "title": "Leukocytapheresis in pediatric patients with ulcerative colitis",
+    "date": "2011-07-01"
+   }
+  ]
+ },
+ "SIRT1": {
+  "genes": [
+   "SIRT1"
+  ],
+  "drugs": [
+   "SRT-2104"
+  ],
+  "trials": {
+   "NCT01453491": {
+    "phase": "PHASE1",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 17,
+    "conditions": [
+     "Colitis, Ulcerative"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Number of participants with adverse events and incidence of adverse events will be used as a measure of safety and tolerability of 50 mg and 500 mg of SRT2104 after repeat dosing for up to eight weeks in subjects with mild to moderate ulcerative colitis",
+     "SRT2104 concentration in colonic tissue will be measured via endoscopic biopsy after repeat dosing for up to 8 weeks in subjects with mild to moderate ulcerative colitis"
+    ],
+    "results": [],
+    "papers": [
+     "AMBC_7SryPjCoJxKLvtP9JseEwV3j9JW"
+    ]
+   }
+  },
+  "linked_papers": [
+   {
+    "pmid": "26595549",
+    "title": "Assessing Colonic Exposure, Safety, and Clinical Activity of SRT2104, a Novel Oral SIRT1 Activator, in Patients with Mild to Moderate Ulcerative Colitis",
+    "date": "2016-03-01",
+    "abstract": "cal remission (Mayo score \u22642, no subscore >1) was achieved in 4 patients (2 of 13 evaluable patients in each dose group). Fecal calprotectin levels declined with treatment in both groups, but after 56 days of treatment subjects were still found to have levels approximately 4-fold elevated above normal. One subject experienced an SAE requiring study withdrawal and another was withdrawn for a severe UC flare; 19 subjects (61%) across both treatment groups experienced at least 1 treatment emergent adverse event. Average drug exposure increased in a dose-dependent manner for escalating doses of SRT2104, and colonic exposure was 140 to 160 times higher than plasma exposures.\nCONCLUSIONS: \nSRT2104 did not demonstrate significant clinical activity in mild to moderately active UC. This suggests that further evaluation of SRT2104 as a therapeutic strategy for the treatment of UC is not warranted."
+   }
+  ],
+  "searched_papers": [
+   {
+    "pmid": "26595549",
+    "title": "Assessing Colonic Exposure, Safety, and Clinical Activity of SRT2104, a Novel Oral SIRT1 Activator, in Patients with Mild to Moderate Ulcerative Colitis",
+    "date": "2016-03-01"
+   },
+   {
+    "pmid": "18325386",
+    "title": "Rosiglitazone for active ulcerative colitis: a randomized placebo-controlled trial",
+    "date": "2007-12-07"
+   },
+   {
+    "pmid": "11876693",
+    "title": "Treatment of mildly to moderately active ulcerative colitis with a tryptase inhibitor (APC 2059): an open-label pilot study",
+    "date": "2002-03-01"
+   }
+  ]
+ },
+ "TNFRSF4": {
+  "genes": [
+   "TNFRSF4"
+  ],
+  "drugs": [
+   "ROCATINLIMAB"
+  ],
+  "trials": {
+   "NCT02647866": {
+    "phase": "PHASE2",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 66,
+    "conditions": [
+     "Abdominal Pain",
+     "Autoimmune Disease",
+     "Colitis",
+     "Colitis, Ulcerative",
+     "Colonic Diseases",
+     "Digestive System Diseases",
+     "Gastrointestinal Diseases",
+     "Inflammatory Bowel Diseases",
+     "Intestinal Diseases",
+     "Ulcerative Colitis"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Number of Subjects Who Show Improvement in the Mucosa at Week 12",
+     "Number of Subjects With Treatment-related Adverse Events"
+    ],
+    "results": [
+     {
+      "title": "Number of Subjects Who Achieve a Clinical Response at Week 52",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Subjects Who Achieve Clinical Remission at Week 12",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Number of Subjects With Confirmed Anti-KHK4083 Antibodies (Immunogenicity)",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   },
+   "NCT02985593": {
+    "phase": "PHASE1",
+    "status": "COMPLETED",
+    "whyStopped": null,
+    "enrollment": 155,
+    "conditions": [
+     "Healthy Men and Subjects With Ulcerative Colitis"
+    ],
+    "hasResults": false,
+    "primaryOutcome": [
+     "Incidence of treatment-emergent adverse events (TEAEs) or drug-related TEAEs and their nature"
+    ],
+    "results": [],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "41314226",
+    "title": "Efficacy and safety of rocatinlimab for the treatment of moderate-to-severe atopic dermatitis in ROCKET-IGNITE and ROCKET-HORIZON: two global, double-blind, placebo-controlled, randomised phase 3 clinical trials",
+    "date": "2025-11-25"
+   },
+   {
+    "pmid": "36509097",
+    "title": "An anti-OX40 antibody to treat moderate-to-severe atopic dermatitis: a multicentre, double-blind, placebo-controlled phase 2b study",
+    "date": "2022-12-09"
+   }
+  ]
+ },
+ "TNFSF14": {
+  "genes": [
+   "TNFSF14"
+  ],
+  "drugs": [
+   "QUISOVALIMAB"
+  ],
+  "trials": {
+   "NCT03169894": {
+    "phase": "PHASE1",
+    "status": "TERMINATED",
+    "whyStopped": "Strategic reasons",
+    "enrollment": 8,
+    "conditions": [
+     "Crohn Disease",
+     "Ulcerative Colitis"
+    ],
+    "hasResults": true,
+    "primaryOutcome": [
+     "Change From Baseline in Simple Endoscopic Score for Crohn's Disease (SES-CD)"
+    ],
+    "results": [
+     {
+      "title": "Change From Baseline in General Well-Being",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Change From Baseline in Abdominal Pain",
+      "analyses": [],
+      "groups": []
+     },
+     {
+      "title": "Change From Baseline in Simple Endoscopic Score for Crohn's Disease (SES-CD)",
+      "analyses": [],
+      "groups": []
+     }
+    ],
+    "papers": []
+   }
+  },
+  "linked_papers": [],
+  "searched_papers": [
+   {
+    "pmid": "15958805",
+    "title": "Treatment of ulcerative colitis with a humanized antibody to the alpha4beta7 integrin",
+    "date": "2005-06-16"
+   },
+   {
+    "pmid": "15940615",
+    "title": "Infliximab as rescue therapy in severe to moderately severe ulcerative colitis: a randomized, placebo-controlled study",
+    "date": "2005-06-01"
+   },
+   {
+    "pmid": "12869077",
+    "title": "Infliximab for refractory ulcerative colitis or indeterminate colitis: an open-label multicentre study",
+    "date": "2003-07-15"
+   }
+  ]
+ }
+}
