@@ -1,4 +1,4 @@
 short,state,paired_donors,donors_Healthy,donors_CD_uninflamed,donors_CD_inflamed,donors_chip_b,design,design_rank,design_cols,status,genes_tested,padj_lt_0.05,up_markers,median_lfc_shrunk,seconds
-mono_S100A8,Monocytes S100A8/9+,65,9,13,43,13,~ individual_id + group,66,66,ok,13320,11569,976,-3.04,25
-mono_SOD2,Monocytes SOD2+,28,4,5,19,4,~ individual_id + group,29,29,ok,11215,10215,553,-3.66,9
-macro_CXCL9,Macrophages CCL3/4+ CXCL9/10+,37,6,5,26,7,~ individual_id + group,38,38,ok,12911,8570,2287,-0.43,12
+mono_S100A8,Monocytes S100A8/9+,65,9,13,43,13,~ individual_id + group,66,66,ok,13320,11569,976,-3.04,21
+mono_SOD2,Monocytes SOD2+,28,4,5,19,4,~ individual_id + group,29,29,ok,11215,10215,553,-3.66,7
+macro_CXCL9,Macrophages CCL3/4+ CXCL9/10+,37,6,5,26,7,~ individual_id + group,38,38,ok,12911,8570,2287,-0.43,11

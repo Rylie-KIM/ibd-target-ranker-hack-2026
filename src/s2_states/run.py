@@ -12,7 +12,14 @@ inflamed-vs-healthy DE. S2 scores genes that mark a state which expands in infla
   3. score(g)        = expansion effect x shrunk log2FC, over markers that are up in the state
                      with padj < 0.05, expanding states only; best state wins
                      (direction = up, context = state label)
-  4. seeds           top N_SEEDS genes by score
+  4. seeds           top N_SEEDS genes by score (genes in U)
+
+Ambient rule (28 Nov, Seoyeon's review, option b): state cells carry little RNA, so RNA from other
+lineages makes up a larger share of their libraries and can look like a state marker. A gene gets no
+score from a state if (1) it is one of the 66 genes flagged `ambient` in results/de/de_summary.csv, or
+(2) its CPM in any non-myeloid lineage of results/de/lineage_cpm.csv is >= AMBIENT_FOLD x its CPM in
+that state (the same 20x rule the first-pass DE used, applied to each state's own cells).
+Excluded (gene, state) pairs are listed in ambient_excluded.csv.
 
 Reads   atlas (data/)
 Writes  results/s2_states/
@@ -22,6 +29,7 @@ Writes  results/s2_states/
           proportion_tests.csv       every myeloid label x (inflamed, uninflamed) vs healthy
           markers_<state>.csv        full DE table per state
           marker_runs.csv            donors, design rank, genes tested per state
+          ambient_excluded.csv       (gene, state) pairs dropped by the ambient rule
           README.md
 
 Run from the repo root:  .venv/bin/python -m src.s2_states.run
@@ -40,6 +48,31 @@ from src.s2_states import markers, proportions
 OUT = common.results_dir("s2_states")
 PADJ = 0.05
 N_SEEDS = 50
+AMBIENT_FOLD = 20
+OTHER_LINEAGES = ["cat:Enterocyte", "cat:Stem cell", "cat:Secretory", "cat:Plasma B cell",
+                  "cat:B cell", "cat:T cell", "cat:Mesenchymal"]
+
+
+def ambient_exclusions(marker_res: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """(ensembl_id, state short name, reason) pairs that the ambient rule removes."""
+    de = pd.read_csv(common.DE_FIRST_PASS / "de_summary.csv", usecols=["ensembl_id", "exclude_reason"], dtype=str)
+    flagged = set(de.loc[de["exclude_reason"].fillna("").str.contains("ambient"), "ensembl_id"].dropna())
+    cpm = pd.read_csv(common.DE_FIRST_PASS / "lineage_cpm.csv")
+    cpm = cpm.set_index(cpm.columns[0])
+    rows = []
+    for short, r in marker_res.items():
+        own = cpm[short].reindex(r["symbol"].values).values
+        other = cpm[OTHER_LINEAGES].reindex(r["symbol"].values)
+        fold = other.max(axis=1).values / pd.Series(own).clip(lower=1e-3).values
+        for e, s, f, lin in zip(r.index, r["symbol"], fold, other.idxmax(axis=1).values):
+            reasons = []
+            if e in flagged:
+                reasons.append("ambient-flagged (first-pass DE)")
+            if f >= AMBIENT_FOLD:
+                reasons.append(f"{f:.0f}x higher in {lin}")
+            if reasons:
+                rows.append({"ensembl_id": e, "symbol": s, "state": short, "reason": "; ".join(reasons)})
+    return pd.DataFrame(rows, columns=["ensembl_id", "symbol", "state", "reason"])
 SANITY = ["IL1B", "OSM", "TREM1"]
 
 
@@ -51,8 +84,10 @@ def load_u() -> set[str] | None:
         return None
 
 
-def score_genes(tests: pd.DataFrame, marker_res: dict[str, pd.DataFrame], universe: set[str] | None) -> pd.DataFrame:
+def score_genes(tests: pd.DataFrame, marker_res: dict[str, pd.DataFrame], universe: set[str] | None,
+                excluded: pd.DataFrame | None = None) -> pd.DataFrame:
     infl = tests[tests["contrast"] == "CD_inflamed_vs_Healthy"].set_index("label")
+    drop = set() if excluded is None else set(zip(excluded["ensembl_id"], excluded["state"]))
     per_state = []
     for short, label in proportions.STATES.items():
         r = marker_res.get(short)
@@ -60,6 +95,7 @@ def score_genes(tests: pd.DataFrame, marker_res: dict[str, pd.DataFrame], univer
             continue
         eff = float(infl.loc[label, "effect_log2"])
         up = r[(r["lfc_shrunk"] > 0) & (r["padj"] < PADJ)]
+        up = up[[(e, short) not in drop for e in up.index]]
         per_state.append(pd.DataFrame({
             "ensembl_id": up.index, "score": eff * up["lfc_shrunk"].values, "context": label,
             "expansion_effect": eff, "marker_lfc_shrunk": up["lfc_shrunk"].values,
@@ -192,7 +228,10 @@ def main() -> None:
     if universe is None:
         print("WARNING: results/universe/universe.csv not found; seeds = top "
               f"{N_SEEDS} of all scored genes. Rerun after `python -m src.universe.run`.", flush=True)
-    main_df = score_genes(tests, marker_res, universe)
+    excluded = ambient_exclusions(marker_res)
+    excluded.to_csv(OUT / "ambient_excluded.csv", index=False)
+    print(f"ambient rule: {len(excluded)} (gene, state) pairs excluded", flush=True)
+    main_df = score_genes(tests, marker_res, universe, excluded)
     common.write_result(main_df, "s2_states")
     checks = sanity(marker_res)
     print(checks.to_string(index=False))
