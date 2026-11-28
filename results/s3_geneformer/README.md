@@ -29,7 +29,7 @@ Owner Pat · PLAN §4 S3 · model `gf-12L-38M-i4096` (Geneformer V2, 512-dim) on
 | Shared file | reference + control + macrophages + the 150 null knockouts, embedded once. It fixes the healthy–inflamed axis, the unedited embedding of every control cell, and the nulls |
 | Block files | Knockouts only, ≤ 45k cells per file, plus 30 unedited control `anchor` cells. These check that each job embeds them exactly as the shared job did |
 
-**Scores** (`score.py`): Δ = mean over knockout cells of (z_ko − z_base)·(h − d)/‖h − d‖, where h and d are the means of per-donor means of the reference and control cells (> 0 = toward healthy). `ci_low` is the 2.5th percentile over 1,000 donor bootstraps. `z` is computed against the nulls in the gene's own detection × DE bin (self excluded). `passed` = z ≥ 2 and ci_low > 0. `identity` = share of knockout cells closer to the fibroblast centroid than to the macrophage centroid.
+**Scores** (`score.py`): Δ = mean over knockout cells of (z_ko − z_base)·(h − d)/‖h − d‖, where h and d are the means of per-donor means of the reference and control cells (> 0 = toward healthy). `ci_low` is the 2.5th percentile over 1,000 donor bootstraps. `z` = (Δ − mean null Δ) / √(between-gene null variance + the gene's own sampling variance δ_sd²/n_cells), with nulls from the gene's own detection × DE bin (self excluded; nulls without a DE score are not used). Without the sampling term, genes with only 15–45 knockout cells passed 3–4× as often as genes with 60 cells. `z_naive` keeps the plain version. `passed` = z ≥ 2, ci_low > 0 and identity ≥ 95%. `identity` = share of knockout cells closer to the fibroblast centroid than to the macrophage centroid.
 
 ## Files
 
@@ -55,11 +55,11 @@ Owner Pat · PLAN §4 S3 · model `gf-12L-38M-i4096` (Geneformer V2, 512-dim) on
 
 **Pat's block (atlas positions 1–11,180):**
 - 11,180 genes: 3,126 tested; 4,571 not in Geneformer's vocabulary; 3,483 detected in < 10% of inflamed fibroblasts (2,334 of those are 0 in every one).
-- **92 passed** (z ≥ 2 and ci_low > 0) = 2.9% of tested genes. By fibroblast DE bin: |Wald| < 2: 78 / 2,437; 2–5: 13 / 642; ≥ 5: 1 / 47 (GBP1).
-- Top by z: RPS8, ISG15, IFI44L, CSF1, NUP35, REG1A, IFRD2, EEF1A1. Interferon genes stand out (ISG15, IFI44L, HERC5, GBP1). Ribosomal hits (RPS8, RPS3A) are removed later by the PLAN §8 filters, not here.
-- **Honest reading:** the signal is modest. By chance, about 2.3% of genes would reach z ≥ 2, against 2.9% observed. Because nulls are matched on DE, the high-DE bin is compared with other strongly DE inflammatory genes (STAT1, CXCL1, CXCL6, PDPN are nulls there). So OSMR moves toward healthy (Δ = 0.0072, ci_low > 0) but its z is only 0.39, and IL1R1's is 0.80. Neither passes, as the plan intends: S3 should not just repeat DE.
+- **50 passed** (z ≥ 2, ci_low > 0, identity ≥ 95%) = 1.6% of tested genes. The first version of `z` gave 92, but most of those were noise from genes with few knockout cells (fixed after review; `z_naive` is kept as a column).
+- Top by z: RPS8, REG1A (fails identity, 94%), ISG15, HERC5, EEF1A1, CSF1, GBP1, TSC22D2, IFI44L. Interferon genes stand out (ISG15, HERC5, GBP1, IFI44L, IFIH1, HLA-DRA). Ribosomal hits (RPS8, RPS3A) are removed later by the PLAN §8 filters, not here.
+- **Honest reading:** the signal is modest. The pass rate (1.6%) is no higher than chance (~2.3% reach z ≥ 2 by chance), so the screen as a whole adds little. What it offers is a ranking whose top is biologically coherent (an interferon cluster), not a long list of confident hits. Because nulls are matched on DE, the high-DE bin is compared with other strongly DE inflammatory genes (STAT1, CXCL1, CXCL6, PDPN are nulls there). So OSMR moves toward healthy (Δ = 0.0072, ci_low > 0) but its z is only 0.39, and IL1R1's is 0.80. Neither passes, as the plan intends: S3 should not just repeat DE.
 
-**PCA control** (`pca_control.csv`, all 8,949 testable genes): Spearman ρ(z, z_pca) = **0.17** over Pat's 3,126 genes, and the two top-100 lists share 10 genes. So Geneformer ranks genes differently from a linear expression model, i.e. it is not just restating expression.
+**PCA control** (`pca_control.csv`, all 8,949 testable genes): Spearman ρ(z, z_pca) = **0.17** over the 3,224 scored genes (Pat's block + all nulls), and the two top-100 lists share 14 genes. So Geneformer ranks genes differently from a linear expression model, i.e. it is not just restating expression.
 
 **Cost:** shared 0.3858 + Pat's block 2.6935 = **3.08 credits** (balance 31.67 → 28.59). Upload of 1.63 GB on a ~16 Mbit/s uplink took 31 min; each embedding job took 10–23 min, all running in parallel.
 

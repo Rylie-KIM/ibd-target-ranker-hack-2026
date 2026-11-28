@@ -25,7 +25,7 @@ from src import common
 
 S3 = common.results_dir("s3_geneformer")
 PEOPLE = ["pat", "dae", "batuhan"]
-EXTRA = ["owner", "atlas_position", "n_cells", "n_donors", "delta_sd", "identity", "self_cos_median",
+EXTRA = ["z_naive", "owner", "atlas_position", "n_cells", "n_donors", "delta_sd", "identity", "self_cos_median",
          "det_infl_fibro", "de_score_fibro", "det_bin", "de_bin", "is_null", "null_n", "untested_reason"]
 
 
@@ -42,9 +42,17 @@ def main() -> None:
         else:
             r = tg[tg["owner"] == p].copy()
             r["tested"], r["passed"] = 0, 0
+            nul = pd.read_csv(S3 / "null_scores.csv", dtype={"ensembl_id": str})
+            nul = nul[nul["owner"] == p].set_index("ensembl_id")   # already scored in the shared run
             r["untested_reason"] = r["testable"].map({1: "not_run", 0: ""})
             r.loc[(r["testable"] == 0) & ~r["in_vocab"].astype(bool), "untested_reason"] = "not_in_vocab"
             r.loc[(r["testable"] == 0) & r["in_vocab"].astype(bool), "untested_reason"] = "detection_lt_10pct"
+            r = r.set_index("ensembl_id")
+            for c in ("n_cells", "n_donors", "delta", "delta_sd", "ci_low", "z", "z_naive", "passed", "identity",
+                      "self_cos_median", "null_n"):
+                r.loc[nul.index, c] = nul[c]
+            r.loc[nul.index, ["tested", "is_null", "untested_reason"]] = [1, 1, ""]
+            r = r.reset_index()
             frames.append(r)
     df = pd.concat(frames, ignore_index=True)
     df["symbol"] = common.ensembl_to_symbol(df["ensembl_id"]).fillna(df["symbol"]).values
@@ -59,9 +67,11 @@ def main() -> None:
     n_testable, n_tested = int(tg["testable"].sum()), int(df["tested"].sum())
     gates = json.loads((S3 / "screen" / "gates.json").read_text()) if (S3 / "screen" / "gates.json").exists() else {}
     complete = n_tested == n_testable
-    print(f"blocks merged: {have or 'none'}; tested {n_tested:,} of {n_testable:,} testable genes "
-          f"({'COMPLETE' if complete else 'INCOMPLETE: S3 cannot be used as a source yet'}); "
-          f"passed {int(df['passed'].sum()):,}")
+    gates_ok = bool(gates.get("auroc_pass")) and bool(gates.get("identity_pass_nulls"))
+    why = [m for m, bad in [("coverage incomplete", not complete), ("a gate failed or gates.json missing", not gates_ok)] if bad]
+    status = "USABLE as a source" if not why else "NOT USABLE as a source (" + "; ".join(why) + ")"
+    print(f"blocks merged: {have or 'none'}; tested {n_tested:,} of {n_testable:,} testable genes; "
+          f"passed {int(df['passed'].sum()):,}; S3 is {status}")
     if gates:
         print(f"gates: AUROC {gates['auroc_donor_grouped']} (pass {gates['auroc_pass']}), "
               f"null identity median {gates['identity_median_null']}")

@@ -57,10 +57,10 @@ def main():
         X, o = knockout_block(ctrl, col[r.ensembl_id], r.atlas_position)
         b = np.array([pos[c] for c in o.index.astype(str)])
         dd = proj(lognorm(X)) @ axis - base_proj[b]
-        rows.append({"ensembl_id": r.ensembl_id, "delta": dd.mean()})
+        rows.append({"ensembl_id": r.ensembl_id, "delta": dd.mean(), "delta_sd": dd.std(), "n_cells": len(dd)})
     res = pd.DataFrame(rows).merge(tg, on="ensembl_id")
     nulls = res[res["ensembl_id"].isin(pd.read_csv(S3 / "null_genes.csv")["ensembl_id"])]
-    res = add_z(res.assign(ci_low=0.0), nulls)
+    res = add_z(res.assign(ci_low=0.0, identity=1.0), nulls)
     out = res.rename(columns={"delta": "delta_pca", "z": "z_pca"})[
         ["ensembl_id", "symbol", "owner", "det_bin", "de_bin", "delta_pca", "z_pca"]]
     out.to_csv(S3 / "pca_control.csv", index=False)

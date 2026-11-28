@@ -20,9 +20,10 @@ Scores (PLAN §4 S3):
             per-donor mean embeddings of reference (healthy) / control (inflamed). > 0 = toward
             healthy. z_base is the same cell unedited, from the shared job.
   ci_low    2.5th percentile of delta over 1,000 donor bootstraps (resample source donors)
-  z         (delta - mean null delta) / sd null delta, nulls in the same detection x DE bin
-            (self excluded; < 5 nulls -> nearest DE bin with >= 5)
-  passed    z >= 2 and ci_low > 0
+  z         (delta - mean null delta) / sqrt(between-gene null variance + gene's own se^2), nulls in
+            the same detection x DE bin (self excluded; < 5 nulls -> nearest DE bin with >= 5;
+            nulls without a DE score not used). z_naive = plain (delta - mean) / sd, kept for comparison
+  passed    z >= 2 and ci_low > 0 and identity >= 0.95 (the gene's knockout cells stay fibroblasts)
   identity  share of knockout cells closer (cosine) to the fibroblast than to the macrophage centroid
 
 Embedding rows are assumed to follow the h5ad's cell order (row count checked), as in the pilot.
@@ -53,6 +54,7 @@ SPLIT = S3 / "split"
 BASE = SCREEN / "shared_base.npz"
 N_BOOT, MIN_NULL, SEED = 1000, 5, 20261128
 GATE_AUROC, GATE_IDENTITY = 0.65, 0.95
+ANCHOR_TOL = 1e-3
 FIXED = ("reference", "control", "other_type", "anchor")
 
 
@@ -116,19 +118,38 @@ def score_genes(obs, Z, base):
 
 
 def add_z(res, nulls):
-    """z of each gene against null genes in its own detection x DE bin (self excluded)."""
-    zs, ns, used = [], [], []
+    """z of each gene against null genes in its own detection x DE bin (self excluded).
+
+    Nulls without a fibroblast DE score are not used as nulls (their DE bin is unknown). If no DE
+    bin in the gene's detection bin has >= MIN_NULL nulls, the whole detection bin is used.
+
+    z = (delta - mean null delta) / sqrt(tau2 + se_g^2), where se_g^2 = delta_sd^2 / n_cells is the
+    gene's own sampling variance and tau2 = var(null delta) - mean(null se^2) is the between-gene
+    null variance (floored at 10% of var(null delta)). Without the se_g term, genes with few
+    knockout cells (15-45; low detection) got a wider z spread and passed 3-4x as often as genes
+    with 60 cells (review 28 Nov). z_naive keeps the plain (delta - mean) / sd for comparison.
+    """
+    nulls = nulls[nulls["de_score_fibro"].notna()].assign(se2=lambda d: d["delta_sd"] ** 2 / d["n_cells"])
+    zs, zn, ns, used = [], [], [], []
     for r in res.itertuples():
         pool = nulls[nulls["ensembl_id"] != r.ensembl_id]
-        for de_bin in sorted(range(3), key=lambda b: (abs(b - r.de_bin), b)):
-            p = pool[(pool["det_bin"] == r.det_bin) & (pool["de_bin"] == de_bin)]
-            if len(p) >= MIN_NULL:
+        de_bin, p = -1, pool[pool["det_bin"] == r.det_bin]
+        for b in sorted(range(3), key=lambda b: (abs(b - r.de_bin), b)):
+            q = pool[(pool["det_bin"] == r.det_bin) & (pool["de_bin"] == b)]
+            if len(q) >= MIN_NULL:
+                de_bin, p = b, q
                 break
-        zs.append((r.delta - p["delta"].mean()) / p["delta"].std())
+        if len(p) < MIN_NULL:
+            zs.append(np.nan); zn.append(np.nan); ns.append(len(p)); used.append(de_bin)
+            continue
+        var = p["delta"].var()
+        tau2 = max(var - p["se2"].mean(), 0.1 * var)
+        zs.append((r.delta - p["delta"].mean()) / np.sqrt(tau2 + r.delta_sd ** 2 / r.n_cells))
+        zn.append((r.delta - p["delta"].mean()) / p["delta"].std())
         ns.append(len(p))
         used.append(de_bin)
-    res = res.assign(z=zs, null_n=ns, null_de_bin=used)
-    res["passed"] = ((res["z"] >= 2) & (res["ci_low"] > 0)).astype(int)
+    res = res.assign(z=zs, z_naive=zn, null_n=ns, null_de_bin=used)
+    res["passed"] = ((res["z"] >= 2) & (res["ci_low"] > 0) & (res["identity"] >= GATE_IDENTITY)).astype(int)
     return res
 
 
@@ -165,13 +186,15 @@ def shared(emb):
                                                     "identity"]].head(10).to_string(index=False))
 
 
-def person(name, embs):
+def person(name, embs, allow_anchor_diff=False):
     base = dict(np.load(BASE, allow_pickle=False))
     tg = pd.read_csv(S3 / "testable_genes.csv")
     nulls = pd.read_csv(S3 / "null_scores.csv")
     parts, anchors = [], {}
     for e in embs:
         f = re.search(r"(s3_[a-z]+_\d+)", Path(e).name).group(1)
+        if not f.startswith(f"s3_{name}_"):
+            raise SystemExit(f"{e} is not one of {name}'s files (s3_{name}_<k>)")
         obs, Z = load(e, f)
         a = np.flatnonzero(obs["perturbation"].astype(str).values == "anchor")
         ctrl_row = {c: i for i, c in enumerate(base["control_ids"])}
@@ -179,18 +202,19 @@ def person(name, embs):
         diff = float(np.abs(Z[a] - base["control"][b]).max())
         anchors[f] = diff
         print(f"{f}: {Z.shape}, anchor max |diff| vs shared job = {diff:.2e}")
-        if diff > 1e-3:
-            print(f"  WARNING {f}: anchor cells differ from the shared job; deltas may be offset")
+        if diff > ANCHOR_TOL and not allow_anchor_diff:
+            raise SystemExit(f"{f}: anchor cells differ from the shared job (max |diff| {diff:.2e} > "
+                             f"{ANCHOR_TOL}); deltas would be offset. Rerun, or pass --allow-anchor-diff")
         parts.append(score_genes(obs, Z, base).assign(file=f))
     res = pd.concat(parts, ignore_index=True)
     mine = tg[tg["owner"] == name]
-    nul = nulls[nulls["owner"] == name].drop(columns=[c for c in ("z", "passed", "null_n", "null_de_bin") if c in nulls])
+    nul = nulls[nulls["owner"] == name].drop(columns=[c for c in ("z", "z_naive", "passed", "null_n", "null_de_bin") if c in nulls])
     res = res.merge(tg, on="ensembl_id", how="left")
     res = pd.concat([res, nul.assign(file="s3_shared")], ignore_index=True)
     res = add_z(res, nulls)
     res["is_null"] = res["ensembl_id"].isin(nulls["ensembl_id"]).astype(int)
     out = mine.merge(res[["ensembl_id", "file", "is_null", "n_cells", "n_donors", "delta", "delta_sd", "ci_low", "z",
-                          "passed", "identity", "self_cos_median", "null_n", "null_de_bin"]],
+                          "z_naive", "passed", "identity", "self_cos_median", "null_n", "null_de_bin"]],
                      on="ensembl_id", how="left")
     out["tested"] = out["delta"].notna().astype(int)
     out["passed"] = out["passed"].fillna(0).astype(int)
@@ -199,7 +223,8 @@ def person(name, embs):
                                                np.where(out["det_infl_fibro"] < 0.10, "detection_lt_10pct", "not_run")))
     missing = out[(out["testable"] == 1) & (out["tested"] == 0)]
     if len(missing):
-        print(f"WARNING: {len(missing)} testable genes have no score (not in any embedding file given)")
+        raise SystemExit(f"{len(missing)} of {name}'s testable genes have no score: pass all of "
+                         f"{name}'s embedding files (s3_{name}_1 ... s3_{name}_k)")
     out.to_csv(SPLIT / f"results_{name}.csv", index=False)
     (SCREEN / f"anchors_{name}.json").write_text(json.dumps(anchors, indent=2))
     t = out[out["tested"] == 1]
@@ -214,11 +239,12 @@ def main():
     ap.add_argument("--shared", metavar="EMB")
     ap.add_argument("--person", choices=["pat", "dae", "batuhan"])
     ap.add_argument("embs", nargs="*")
+    ap.add_argument("--allow-anchor-diff", action="store_true")
     a = ap.parse_args()
     if a.shared:
         shared(a.shared)
     if a.person:
-        person(a.person, a.embs)
+        person(a.person, a.embs, a.allow_anchor_diff)
 
 
 if __name__ == "__main__":
