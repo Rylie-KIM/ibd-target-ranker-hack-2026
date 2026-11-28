@@ -18,6 +18,7 @@ The dated [final-plan link](FINAL_PLAN_2026-11-28.md) redirects to the maintaine
 ## What is available
 
 - **Pipeline layout (PLAN §10):** one folder per stage, with the same name in three places: `src/<stage>/` (code; `run.py` writes the stage's main file), `external/<stage>/` (input data, each with `SOURCE.md`) and `results/<stage>/` (outputs). `src/common.py` is the only shared module (paths, gene key, percentiles over U, `write_result()` contract checks). Stages: `universe`, `s1_de`, `baseline_de`, `s2_states`, `s3_geneformer`, `s4_signalling`, `s5_genetics`, `network`, `filters`, `mechanisms`, `ranking`, `eval`; submissions go to `results/submissions/`. The `run.py` files are stubs until their owners write them.
+- **Tests:** `tests/test_<stage>.py`, runnable without pytest (`.venv/bin/python -m tests.test_network`); `RUN_SLOW=1` adds the slow reproducibility checks.
 - **Contract sync check:** `src/check_contracts.py` checks that the PLAN §10 contract table and `src/common.py` agree. It runs in `.githooks/pre-commit` (one-time setup: `git config core.hooksPath .githooks`) and in GitHub Actions (`.github/workflows/contracts.yml`).
 - `results/de/`, `results/opentargets/` and `results/labels/` are earlier outputs of `scripts/`; stages read them as finished inputs and never overwrite them.
 - The repository's existing executable is [scripts/explore_data.py](scripts/explore_data.py), a read-only exploration script requiring an appropriate Python environment and the local atlas.

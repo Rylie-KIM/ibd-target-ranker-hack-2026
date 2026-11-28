@@ -50,6 +50,17 @@ def rwr(W, P0: np.ndarray) -> tuple[np.ndarray, int]:
     return P, MAX_IT
 
 
+def null_starts(bins: np.ndarray, by_bin: dict, idx: np.ndarray, n: int, n_null: int, rng) -> np.ndarray:
+    """Restart vectors (n x n_null) of degree-matched random seed sets: each real seed is replaced by a
+    random gene from its own degree bin (no repeats within a set); weight 1/len(idx) per seed."""
+    P0 = np.zeros((n, n_null))
+    for b, cnt in pd.Series(bins[idx]).value_counts().items():
+        pool = by_bin[b]
+        picks = np.array([rng.choice(pool, size=cnt, replace=False) for _ in range(n_null)])
+        P0[picks, np.arange(n_null)[:, None]] = 1.0 / len(idx)
+    return P0
+
+
 def main() -> None:
     t0 = time.time()
     U = set(common.load_universe()["ensembl_id"])
@@ -86,12 +97,7 @@ def main() -> None:
         p0 = np.zeros((n, 1))
         p0[idx, 0] = 1.0 / len(idx)
         p, it = rwr(W, p0)
-        # degree-matched null: replace each seed by a random gene of the same degree bin
-        P0 = np.zeros((n, N_NULL))
-        for b, cnt in pd.Series(bins[idx]).value_counts().items():
-            pool = by_bin[b]
-            picks = np.array([rng.choice(pool, size=cnt, replace=False) for _ in range(N_NULL)])
-            P0[picks, np.arange(N_NULL)[:, None]] = 1.0 / len(idx)
+        P0 = null_starts(bins, by_bin, idx, n, N_NULL, rng)
         Pn, itn = rwr(W, P0)
         mu, sd = Pn.mean(axis=1), Pn.std(axis=1, ddof=1)
         z = np.where(sd > 0, (p[:, 0] - mu) / np.where(sd > 0, sd, 1), np.nan)
