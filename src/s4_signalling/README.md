@@ -53,7 +53,7 @@ Worked example, OSM → OSMR, donor A, monocytes → fibroblasts:
 7. **Repeat for every pair × cell-type combination.** Apply BH correction across all tests.
 8. **Per gene**, take its best pair: `score` = −log10 p, `direction` = sign of the change, `context` = pair, cell types and role (ligand/receptor). Seeds: genes of pairs with BH < 0.1, top 100.
 
-## Open decision: minimum cells per donor × cell type
+## Decided: minimum 5 cells per donor × cell type
 
 A donor's mean over very few cells is noisy. PLAN §4 S4 requires ≥ 10 donors per arm but sets **no minimum number of cells per donor**. Counted on the atlas (28 Nov; full table in `results/s4_signalling/donor_cell_counts.csv`), only Healthy and CD_inflamed donors:
 
@@ -76,16 +76,16 @@ A donor's mean over very few cells is noisy. PLAN §4 S4 requires ≥ 10 donors 
 
 CXCL9/10+ macrophages and SOD2+ monocytes barely exist in healthy tissue at any threshold. They cannot be compared inflamed vs healthy here; S2 covers them (PLAN trap 2).
 
-**To agree with Dae** (S1 uses ≥ 10 cells for pseudobulk DE; S4's means are a different calculation, so the thresholds need not match).
+**Approved 28 Nov (Seoyeon).** S1 uses ≥ 10 cells for pseudobulk DE; S4's per-donor values are a different calculation, so the thresholds need not match. Tell Dae.
 
-## Expression filter: recommended at 5% (to agree with Dae)
+## Decided: expression filter at 5%
 
 **Rule.** Before testing, keep a pair × sender × receiver combination only if:
 - the ligand is detected (≥ 1 UMI) in ≥ **5%** of the sender cells, and
 - the receptor in ≥ **5%** of the receiver cells,
 - in either Healthy or CD_inflamed.
 
-For a complex, every subunit must pass. Not in PLAN.
+For a complex, every subunit must pass. Not in PLAN; **approved 28 Nov (Seoyeon)**.
 
 **Why a filter at all:**
 1. **Fewer tests.** `lr_pairs.csv` is a whole-body dictionary (3,058 pairs after removing 721 neuronal ones), and there are about 57 × 7 × 2 cell-type combinations. Testing everything adds a large number of tests on signals that are not present in the gut, which makes the BH correction harsher on the real ones.
@@ -139,13 +139,19 @@ Worked case: `GLS_SLC1A3 → GRIN1_GRIN2B`, ITGA4+ macrophages → bottom-villus
 
 **Conclusion.** A small, uncertain receptor change in goblet cells, combined with an enzyme read as "glutamate secretion", produced a signal that looks neuronal but is not. If the GRIN2B change is real, S1 (DE) captures it; S4 has no basis to call it neuronal signalling.
 
-### Decision: remove definitely neuronal signals (applied in `lr_pairs.py`, rule C)
+### Decision: remove definitely neuronal signals (applied in `lr_pairs.py`, rule C; approved 28 Nov, Seoyeon)
 
 **Does the gut have neurons? Yes.** The gut has its own nervous system, the enteric nervous system, with hundreds of millions of neurons in the submucosal and myenteric plexuses. **This dataset has none.** None of the 57 atlas labels is a neuron or a glial cell. The samples are mucosal biopsies, and the neuron cell bodies sit deeper, in the submucosa and muscle layer. Their nerve fibres reach the mucosa, but dissociated single-cell sequencing captures cell bodies, not fibres.
 
 **Why removing them is still right.**
 - S4 can only test signals between cell types that are in the atlas. A glutamate "synapse" from a macrophage to a goblet cell is not neuronal transmission: GLS is a metabolic enzyme present almost everywhere, used here as a proxy for glutamate.
 - Real neuron–immune signalling in IBD (e.g. acetylcholine, VIP and CGRP from nerves) cannot be tested here, because the neurons that send it are missing. **The rationale should say this is out of reach of the dataset**, not that it does not matter.
+
+**"Neuronal" does not mean "impossible in gut cells".** The removed classes are glutamate, GABA and glycine signalling, plus synapse organisers (neurexin, neuroligin, LRRTM, SLITRK, calsyntenin, teneurin). They are neuronal in the sense that their main known role is transmission at synapses between neurons. Some of them are also reported outside neurons, for example glutamate and GABA receptors on T cells and macrophages. So the removal is a **trade-off, not a claim that these signals cannot exist in the gut**:
+- **What we lose:** possible real non-neuronal glutamate or GABA signals among immune and epithelial cells.
+- **Why we accept it:** in this resource the "ligand" is inferred from ubiquitous metabolic genes (GLS for glutamate), so a positive result cannot be told apart from an artefact. The first run showed exactly that, with 14 non-credible seeds.
+- **What still captures real changes:** if a receptor gene such as GRIN2B truly changes in goblet cells, S1 (DE) still sees it. Only its interpretation as a cell–cell signal is dropped.
+- Synapse organisers (neurexin–neuroligin and similar) are the clearest case: they physically build synapses between neurons.
 
 **What was removed: 721 pairs**
 
