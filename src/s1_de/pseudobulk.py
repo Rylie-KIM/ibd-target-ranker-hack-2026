@@ -26,22 +26,34 @@ Writes results/s1_de/pseudobulk/:
      de_myeloid_subtype                which subtype that was
      de_tested_<subtype>, replicates_<subtype>, direction_agrees_<subtype>
 
+Ambient rule (28 Nov, Seoyeon's review): the 66 genes flagged `ambient` in results/de/de_summary.csv
+are >= 20x higher in another lineage than in the focus cells, so their DE inside these focus labels is
+contamination (e.g. IGKC from plasma cells reached -log10 padj 10 in ITGA4+ macrophages). In the
+feature table they are treated as not tested in every focus label: LFC 0, p 0, de_tested 0,
+replicates 0, direction_agrees blank; column `ambient` = 1. The per-run DE tables are left unchanged.
+
 Run from the repo root:  .venv/bin/python -m src.s1_de.pseudobulk
+Rebuild only the feature table from the saved per-run tables (no PyDESeq2 needed):
+                         .venv/bin/python -m src.s1_de.pseudobulk --features-only
 """
 from __future__ import annotations
 
 import time
+import sys
 import warnings
 
 import anndata as ad
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-from pydeseq2.dds import DeseqDataSet
-from pydeseq2.default_inference import DefaultInference
-from pydeseq2.ds import DeseqStats
+try:  # only the full rerun needs PyDESeq2; --features-only does not
+    from pydeseq2.dds import DeseqDataSet
+    from pydeseq2.default_inference import DefaultInference
+    from pydeseq2.ds import DeseqStats
+except ImportError:  # pragma: no cover
+    DeseqDataSet = DefaultInference = DeseqStats = None
 
-from src.common import ATLAS, ensembl_to_symbol, results_dir
+from src.common import ATLAS, DE_FIRST_PASS, atlas_genes, ensembl_to_symbol, results_dir
 
 warnings.filterwarnings("ignore")
 
@@ -139,9 +151,17 @@ def run_one(counts, meta, genes, cohort, shrink):
                  "genes_tested": int(gene_ok.sum()), "padj_lt_0.05": int((res["padj"] < 0.05).sum())}
 
 
+def ambient_ids() -> set[str]:
+    """Ensembl IDs flagged `ambient` by the first-pass DE: contamination when measured in focus cells."""
+    de = pd.read_csv(DE_FIRST_PASS / "de_summary.csv", usecols=["ensembl_id", "exclude_reason"], dtype=str)
+    return set(de.loc[de["exclude_reason"].fillna("").str.contains("ambient"), "ensembl_id"].dropna())
+
+
 def features(results, genes):
-    """One row per atlas gene: the four §6.3 DE features plus flags."""
+    """One row per atlas gene: the four §6.3 DE features plus flags. Ambient genes count as untested."""
     f = genes.set_index("ensembl_id")
+    amb = f.index.isin(ambient_ids())
+    f["ambient"] = amb.astype(int)
     per = {}
     for st in SUBTYPES:
         r = results.get((st, "all"))
@@ -149,8 +169,8 @@ def features(results, genes):
             continue
         lfc = r["lfc_shrunk"].reindex(f.index)
         p = (-np.log10(r["padj"].clip(lower=1e-300))).clip(upper=P_CAP).reindex(f.index)
-        tested = lfc.notna()
-        per[st] = pd.DataFrame({"lfc": lfc.fillna(0.0), "p": p.fillna(0.0)})
+        tested = lfc.notna() & ~amb
+        per[st] = pd.DataFrame({"lfc": lfc.fillna(0.0).where(~amb, 0.0), "p": p.fillna(0.0).where(~amb, 0.0)})
         per[st]["score"] = per[st]["lfc"].abs() * per[st]["p"]
         f[f"de_tested_{st}"] = tested.astype(int)
         d, rr = results.get((st, "Discovery")), results.get((st, "Replication"))
@@ -159,6 +179,8 @@ def features(results, genes):
             same = np.sign(j["log2FoldChange_d"]) == np.sign(j["log2FoldChange_r"])
             f[f"replicates_{st}"] = ((j["padj_d"] < 0.05) & (j["padj_r"] < 0.05) & same).reindex(f.index).fillna(False).astype(int)
             f[f"direction_agrees_{st}"] = same.reindex(f.index).astype("Int64")
+            f.loc[amb, f"replicates_{st}"] = 0
+            f.loc[amb, f"direction_agrees_{st}"] = pd.NA
 
     f["de_lfc_fibro"] = per["fibro"]["lfc"] if "fibro" in per else 0.0
     f["de_p_fibro"] = per["fibro"]["p"] if "fibro" in per else 0.0
@@ -178,7 +200,26 @@ def features(results, genes):
     return f[lead + [c for c in f.columns if c not in lead]].reset_index()
 
 
+def load_saved_results() -> dict:
+    """Per-run tables written by a previous full run (index = ensembl_id)."""
+    out = {}
+    for st in SUBTYPES:
+        for cohort in ["all", "Discovery", "Replication"]:
+            f = OUT / f"de_{st}_{cohort}.csv"
+            if f.exists():
+                out[(st, cohort)] = pd.read_csv(f, index_col=0)
+    return out
+
+
 def main() -> None:
+    if "--features-only" in sys.argv:
+        genes = atlas_genes()[["ensembl_id", "symbol"]]
+        feat = features(load_saved_results(), genes)
+        feat.to_csv(OUT / "de_features.csv", index=False)
+        print(f"wrote {OUT/'de_features.csv'}: {len(feat)} genes, {int(feat['ambient'].sum())} ambient (from saved runs)")
+        return
+    if DeseqDataSet is None:
+        raise SystemExit("PyDESeq2 is not installed: install it, or use --features-only")
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     X, obs, genes = load_focus()

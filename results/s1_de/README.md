@@ -22,3 +22,16 @@ all-donor run; Discovery and Replication run separately for the replication chec
 capped at 10); `de_lfc_myeloid`, `de_p_myeloid` from the macrophage subtype with the highest
 |shrunk LFC| × min(10, −log10 padj), named in `de_myeloid_subtype`. Untested genes have LFC 0 and
 p 0 (`de_tested_<subtype>` = 0). Also `replicates_<subtype>` and `direction_agrees_<subtype>`.
+
+## Ambient rule in `de_features.csv` (28 Nov, Seoyeon's review)
+
+The 66 genes flagged `ambient` in `results/de/de_summary.csv` are ≥ 20× higher in another lineage
+than in the focus cells, so their DE inside fibroblasts and macrophages is contamination. In the
+rerun, 33 of them were significant: IGKC −log10 padj 10 in ITGA4+ macrophages; CD2, CD96, THEMIS
+and REG1A/B were also significant. `de_features.csv` now treats them as not tested in every focus
+label: LFC 0, p 0, `de_tested_*` 0, `replicates_*` 0, `direction_agrees_*` blank. A new column
+`ambient` = 1 marks them. All other 33,472 genes are unchanged. The per-run `de_<subtype>_<cohort>.csv` tables are untouched.
+
+Rebuilt without PyDESeq2 by `.venv/bin/python -m src.s1_de.pseudobulk --features-only`.
+`s1_de.csv` (the S1 main file) should inherit this: build it from `de_features.csv`, or drop
+the `ambient` genes. S4 applies the same rule to focus labels (`src/s4_signalling/README.md`).
