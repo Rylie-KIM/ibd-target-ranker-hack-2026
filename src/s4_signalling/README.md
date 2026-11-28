@@ -126,6 +126,19 @@ For a complex, every subunit must pass. Not in PLAN.
 - **Requiring both cohorts did not fix it.** Neuronal tests replicated in Discovery and Replication (254 of 665), while OSM→OSMR (0 of 3) and MAdCAM-1 (0 of 16) did not.
 - **A 10% filter was a poor trade.** It left 5 neuronal seeds but dropped IL1B from rank 20 to 514.
 
+### How neuronal genes became seeds in an atlas without neurons
+
+Worked case: `GLS_SLC1A3 → GRIN1_GRIN2B`, ITGA4+ macrophages → bottom-villus goblet cells. Four effects add up.
+
+1. **Neuronal genes are detected at low levels outside neurons.** In goblet cells, GRIN1 (NMDA receptor) is detected in 10.9% of healthy cells and 12.0% of inflamed cells. GRIN2B rises from **1.1% to 5.5%**, which only just passes the 5% filter. Whether this is real expression or measurement noise cannot be told from this data.
+2. **The "ligand" is a ubiquitous metabolic enzyme.** CellPhoneDB v5 represents glutamate by the genes that make or export it, glutaminase (GLS) and a glutamate transporter (SLC1A3). In ITGA4+ macrophages GLS is detected in 79–82% of cells and SLC1A3 in 11–17%. GLS is present in almost every cell type, so "cell X sends glutamate" passes the filter for almost any sender.
+3. **A change on one side is enough, and power is high.** The signal is √(ligand × receptor), so a rise in the receptor alone raises it. With 64 inflamed against 232 healthy donors, the small GRIN2B rise reaches p ≈ 10⁻²⁵.
+4. **Many chances, and the whole pair shares the score.**
+   - There were 400 glutamate pairs: several GRIN/GRIK subunits × many sender cell types. The median gene had 83 tests, and S4 keeps each gene's single best test, so extreme values get picked.
+   - Every gene in a significant pair receives that pair's score, ligand and receptor alike. GLS and SLC1A3 became seeds through GRIN2B even though they barely changed themselves. This is how 14 genes entered at once.
+
+**Conclusion.** A small, uncertain receptor change in goblet cells, combined with an enzyme read as "glutamate secretion", produced a signal that looks neuronal but is not. If the GRIN2B change is real, S1 (DE) captures it; S4 has no basis to call it neuronal signalling.
+
 ### Decision: remove definitely neuronal signals (applied in `lr_pairs.py`, rule C)
 
 **Does the gut have neurons? Yes.** The gut has its own nervous system, the enteric nervous system, with hundreds of millions of neurons in the submucosal and myenteric plexuses. **This dataset has none.** None of the 57 atlas labels is a neuron or a glial cell. The samples are mucosal biopsies, and the neuron cell bodies sit deeper, in the submucosa and muscle layer. Their nerve fibres reach the mucosa, but dissociated single-cell sequencing captures cell bodies, not fibres.
