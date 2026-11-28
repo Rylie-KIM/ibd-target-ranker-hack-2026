@@ -107,7 +107,7 @@
       <div class="hd"><div class="tag">Input · foundation model</div><div class="ttl">Geneformer</div></div>
       <div class="bd"><div>
         <p>gf-12L-38M-i4096 on Helical. Only foundation model in the plan.</p>
-        <p class="note">Scores every gene in U (stage S3): a fifth evidence source.</p>
+        <p class="note">Scores every atlas gene (stage S3): a fifth evidence source.</p>
       </div></div>
     </div>
   </div>
@@ -227,12 +227,12 @@
   <div class="arrows"><div style="grid-column: span 4; --lc: var(--teal)">↓ atlas, Geneformer, gene universe U</div></div>
   <div class="grid">
     <div class="box teal s4">
-      <div class="hd"><div class="tag">Stage S3 · Geneformer <span class="own">Pat (set-up, merge); Dae, Pat, Batuhan (screen)</span> <span class="fix">Revised: scores every gene, fifth source</span></div><div class="ttl">Knockout screen of every gene in U</div></div>
+      <div class="hd"><div class="tag">Stage S3 · Geneformer <span class="own">Pat (set-up, merge); Dae, Pat, Batuhan (screen)</span> <span class="fix">Revised: scores every gene, fifth source</span></div><div class="ttl">Knockout screen of every atlas gene</div></div>
       <div class="bd">
         <div>
           <ol>
             <li>Pilot: 20 genes in fibroblasts (incl. OSMR, IL1R1 and two marker-only controls); gives the gate result and the cost per gene.</li>
-            <li>Full screen: <b>every</b> gene in U, dealt into three equal lists by detection rate (<i>split_genes.py</i>); same cells, reference, nulls and settings for all three; then merged.</li>
+            <li>Full screen: <b>every</b> atlas gene (33,538), cut into three consecutive blocks (<i>split_genes.py</i>) only to share the runs; same cells, reference, nulls and settings for all three; results joined back into one table.</li>
             <li>Delete the gene in copies of inflamed fibroblasts, re-embed, project the change onto the inflamed-to-healthy axis:</li>
           </ol>
           <div class="eq" data-tex="\Delta(g)=\big(z_{\setminus g}-z\big)\cdot\frac{h-d}{\lVert h-d\rVert}"></div>
@@ -257,7 +257,7 @@
           <p class="note">If any gate fails, S3 is dropped as a source and reported as annotation only: a partial screen would favour whichever genes were tested.</p>
         </div>
       </div>
-      <div class="out">Output<span>s3_geneformer.csv: tested, Δ, z, passed for every gene in U</span></div>
+      <div class="out">Output<span>s3_geneformer.csv: tested, Δ, z, passed for every atlas gene (joined)</span></div>
     </div>
   </div>
 
