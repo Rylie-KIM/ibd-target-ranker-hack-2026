@@ -17,7 +17,18 @@
     --green: #3f8f4a;  --green-bg: #e5f2e6;
     --fix: #b23a48;
   }
-  @page { size: 330mm 560mm; margin: 9mm; }
+  @page { size: 330mm 640mm; margin: 9mm; }
+  .decision { border: 2px solid var(--ink); background: #fff8e6; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; }
+  .decision .tag { color: var(--ink); }
+  .decision .q { font-size: 15px; font-weight: 700; margin: 4px 0 6px; }
+  .forks { display: flex; gap: 10px; margin-top: 2px; }
+  .forks span { font-weight: 700; padding: 3px 9px; color: #fff; font-size: 10px; }
+  .forks .no { background: var(--green); } .forks .yes { background: var(--purple); }
+  .route { border: 2px solid var(--c); background: var(--bg); padding: 0 10px 10px; display: flex; flex-direction: column; }
+  .route-hd { margin: 0 -10px; background: var(--c); color: #fff; font-weight: 700; font-size: 13px; padding: 6px 10px; letter-spacing: .02em; }
+  .route-sub { font-style: italic; color: var(--muted); margin: 5px 0 8px; }
+  .route > .box { flex: 1 0 auto; }
+  .inarrow { text-align: center; color: var(--c); font-size: 14px; line-height: 1; margin: 4px 0; }
   .key .k { white-space: nowrap; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #fff; color: var(--ink);
@@ -62,8 +73,8 @@
 </head>
 <body>
 <div class="page">
-  <h1>Primary analysis pipeline: network-based prioritisation of Crohn’s disease drug targets</h1>
-  <p class="sub">Planned primary analysis; sensitivity settings are listed inside each stage, not drawn. No stage has been run yet, so outputs state what each stage produces rather than counts. Source: shared-docs/dae.methodology.md (revised 28 November 2026). Red labels mark the two revisions: degree-corrected RWR and Geneformer as a fifth seed set.</p>
+  <h1>Primary analysis pipeline: two-route prioritisation of Crohn’s disease drug targets</h1>
+  <p class="sub">Planned primary analysis; sensitivity settings are listed inside each stage, not drawn. No stage has been run yet, so outputs state what each stage produces rather than counts. Source: shared-docs/dae.methodology.md (revised 28 November 2026). After the shared evidence and RWR stages, the pipeline splits at stage 09: Route A when there are too few known drug targets to test against, Route B when there are enough. Red labels mark the two revisions: degree-corrected RWR and Geneformer as a fifth seed set.</p>
 
   <!-- ROW 1: inputs -->
   <div class="grid">
@@ -249,78 +260,126 @@
     </div>
   </div>
 
-  <div class="arrows"><div style="grid-column: span 2; --lc: var(--purple)">↓ z₁ … z₅</div><div style="grid-column: span 2; --lc: var(--purple)">↓ all evidence as gene-level features</div></div>
+  <div class="arrows"><div style="grid-column: span 4; --lc: var(--purple)">↓ degree-corrected scores z₁ … z₅ and the full feature table</div></div>
 
-  <!-- ROW 6: fusion + learned -->
-  <div class="grid">
-    <div class="box green s2">
-      <div class="hd"><div class="tag">Stage 09 · default route</div><div class="ttl">Percentile fusion and initial ranking</div></div>
-      <div class="bd">
-        <div>
-          <ol><li>Convert each z<sub>k</sub> to a percentile over the same mapped genes.</li>
-          <li>Average the five percentiles.</li>
-          <li>Rerun leaving out each source and changing settings.</li></ol>
-          <div class="eq" data-tex="R(g)=\tfrac{1}{5}\textstyle\sum_{k=1}^{5}\operatorname{pct}\big(z_k(g)\big)"></div>
-        </div>
-        <div>
-          <div class="set"><b class="h">Settings</b>
-            Source weights: equal (an explicit assumption, not learned)<br>
-            Stability: leave-one-source-out; r ∈ {0.3, 0.5, 0.7}; STRING ≥ 0.4</div>
-          <div class="set fixed"><b class="h">Revision · Geneformer check</b>
-            S₅ is drawn from S₁–S₄, so leaving it out shows whether Geneformer changes the top 100 or only echoes them.</div>
-        </div>
-      </div>
-      <div class="out">Output<span>Initial ranking R(g) with stability record</span></div>
-    </div>
-    <div class="box purple dashed s2">
-      <div class="hd"><div class="tag">Stage 10 · conditional, PATH-style</div><div class="ttl">Learned ranker, only if known targets support it</div></div>
-      <div class="bd">
-        <div>
-          <ol><li>Count unique credible IBD drug-target genes and distinct mechanisms.</li>
-          <li>If enough: regularised logistic regression on the feature table; known targets positive, repeated unlabelled samples as background.</li>
-          <li>Rank by averaged out-of-fold scores.</li></ol>
-        </div>
-        <div>
-          <div class="set"><b class="h">Settings</b>
-            Splits: related mechanisms kept together<br>
-            Scaling, imputation, label-derived network features: rebuilt inside each split<br>
-            Geneformer: only with adequate train and test coverage<br>
-            Drug status: never an input<br>
-            Use only if it beats RWR and DE on recovery</div>
-        </div>
-      </div>
-      <div class="out">Output<span>Alternative ranking (scores are not probabilities of clinical success)</span></div>
-    </div>
-  </div>
-
-  <div class="arrows"><div style="grid-column: span 4; --lc: var(--green)">↓ candidate rankings: DE alone · RWR fusion · learned ranker (if run)</div></div>
-
-  <!-- ROW 7: evaluation + delivery -->
+  <!-- DECISION -->
   <div class="grid">
     <div class="box grey dashed s1">
       <div class="hd"><div class="tag">Input · held out</div><div class="ttl">Known IBD drug targets</div></div>
       <div class="bd"><div>
-        <p>Credible targets of approved or trialled IBD drugs. Used only for evaluation and, if stage 10 runs, as labels inside its splits.</p>
-        <p class="note">Never used for seeds, edges or settings in the default route.</p>
+        <p>Credible targets of approved or trialled IBD drugs, deduplicated by gene and grouped by mechanism.</p>
+        <p class="note">Never used for seeds, edges or settings.</p>
       </div></div>
-      <div class="out">Output<span>Withheld target list</span></div>
+      <div class="out">Output<span>Target genes · mechanisms</span></div>
     </div>
-    <div class="box green s3">
-      <div class="hd"><div class="tag">Stage 11</div><div class="ttl">Benchmark, review and delivery of the top 100</div></div>
+    <div class="decision s3">
+      <div class="tag">Stage 09 · decision, fixed before any ranking is viewed</div>
+      <div class="q">Are there enough credible known drug targets, across distinct mechanisms, for stable held-out testing?</div>
+      <p>Count unique target genes and distinct mechanisms. The threshold is written into the config before the count is seen; if in doubt, take Route A.</p>
+      <div class="forks"><span class="no">NO → Route A</span><span class="yes">YES → Route B</span></div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 2; --lc: var(--green)">↓ no: too few targets</div><div style="grid-column: span 2; --lc: var(--purple)">↓ yes: enough targets</div></div>
+
+  <!-- TWO ROUTES -->
+  <div class="grid">
+    <div class="route green s2">
+      <div class="route-hd">Route A · no reliable known targets · default</div>
+      <div class="route-sub">Rank by network propagation; validate by stability only</div>
+
+      <div class="box green">
+        <div class="hd"><div class="tag">Stage A1</div><div class="ttl">Percentile fusion of the five RWR sources</div></div>
+        <div class="bd">
+          <div>
+            <ol><li>Convert each z<sub>k</sub> to a percentile over the same mapped genes.</li>
+            <li>Average the five percentiles.</li></ol>
+            <div class="eq" data-tex="R(g)=\tfrac{1}{5}\textstyle\sum_{k=1}^{5}\operatorname{pct}\big(z_k(g)\big)"></div>
+          </div>
+          <div>
+            <div class="set"><b class="h">Settings</b>
+              Source weights: equal (an explicit assumption, not learned)</div>
+            <div class="set fixed"><b class="h">Revision · Geneformer check</b>
+              S₅ is drawn from S₁–S₄, so leaving it out shows whether Geneformer changes the top 100 or only echoes them.</div>
+          </div>
+        </div>
+        <div class="out">Output<span>Ranking R(g)</span></div>
+      </div>
+      <div class="inarrow">↓</div>
+      <div class="box green">
+        <div class="hd"><div class="tag">Stage A2</div><div class="ttl">Check without labels</div></div>
+        <div class="bd"><div>
+          <ol><li>Cohort agreement: rebuild on Replication and compare the top 100.</li>
+          <li>Donor bootstrap: resample donors and record rank stability.</li>
+          <li>Sensitivity: leave out each source; r ∈ {0.3, 0.5, 0.7}; STRING ≥ 0.4.</li></ol>
+          <div class="set"><b class="h">Claim</b>
+            Stability and agreement only; no predictive accuracy</div>
+        </div></div>
+        <div class="out">Output<span>Final ranking = R(g), with stability record</span></div>
+      </div>
+    </div>
+
+    <div class="route purple s2">
+      <div class="route-hd">Route B · enough known targets · PATH-style</div>
+      <div class="route-sub">Learn feature weights from known targets; keep it only if it beats Route A</div>
+
+      <div class="box purple">
+        <div class="hd"><div class="tag">Stage B1</div><div class="ttl">Learned ranker</div></div>
+        <div class="bd">
+          <div>
+            <ol><li>Regularised logistic regression on the feature table.</li>
+            <li>Positives: known targets. Background: repeated samples of unlabelled genes.</li>
+            <li>Rank by averaged out-of-fold scores.</li></ol>
+          </div>
+          <div>
+            <div class="set"><b class="h">Settings</b>
+              Splits: related mechanisms kept together<br>
+              Scaling, imputation, label-derived network features: rebuilt inside each split<br>
+              Geneformer: only with adequate train and test coverage<br>
+              Drug status: never an input</div>
+          </div>
+        </div>
+        <div class="out">Output<span>Out-of-fold ranking (not probabilities of clinical success)</span></div>
+      </div>
+      <div class="inarrow">↓</div>
+      <div class="box purple">
+        <div class="hd"><div class="tag">Stage B2</div><div class="ttl">Benchmark on withheld targets</div></div>
+        <div class="bd">
+          <div>
+            <ol><li>Compare DE alone, Route A fusion and the learned ranker.</li>
+            <li>Metrics: withheld-target recovery in the top 100; order of recovered targets.</li>
+            <li>Choose the learned ranker only if it reliably beats both; otherwise use the Route A ranking.</li></ol>
+          </div>
+          <div><div class="set"><b class="h">Settings</b>
+            Evaluation targets kept separate from input evidence<br>
+            Route A fusion is always computed as the comparator</div></div>
+        </div>
+        <div class="out">Output<span>Final ranking = winner of the benchmark</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrows"><div style="grid-column: span 2; --lc: var(--green)">↓ final ranking</div><div style="grid-column: span 2; --lc: var(--purple)">↓ final ranking</div></div>
+
+  <!-- DELIVERY -->
+  <div class="grid">
+    <div class="box green s4">
+      <div class="hd"><div class="tag">Stage 10 · both routes</div><div class="ttl">Review and delivery of the top 100</div></div>
       <div class="bd">
         <div>
-          <ol><li>Compare DE alone, RWR and any learned ranker by withheld-target recovery in the top 100 and the order of recovered targets.</li>
-          <li>Without independent targets, report only cohort agreement, donor-bootstrap stability and sensitivity checks; claim no predictive accuracy.</li>
-          <li>Remove technical artefacts with curated lists; review essentiality, druggability, inhibition versus activation and intervention-specific failures.</li></ol>
+          <ol><li>Remove technical artefacts with curated lists.</li>
+          <li>Review essentiality, druggability, inhibition versus activation and intervention-specific failures.</li>
+          <li>Export 100 unique genes.</li></ol>
         </div>
         <div>
           <div class="set"><b class="h">Settings</b>
-            Evaluation evidence kept separate from inputs<br>
             No overexpression requirement; no pathway quotas<br>
             Review fields: annotations, never ranking inputs</div>
+        </div>
+        <div>
           <div class="set"><b class="h">Deliverables</b>
-            top100.csv as rank,gene (100 unique genes)<br>
-            Feature table · exclusions · half-page rationale</div>
+            top100.csv as rank,gene<br>
+            Feature table · exclusions · route taken · half-page rationale</div>
         </div>
       </div>
       <div class="out">Output<span>Ranked top 100 IBD target genes</span></div>
@@ -335,7 +394,7 @@
       <span class="k"><span class="sw teal"></span>foundation-model evidence</span>
       <span class="k"><span class="sw purple"></span>integration</span>
       <span class="k"><span class="sw green"></span>result.</span>
-      Grey blocks hold fixed settings. A dashed border marks a conditional or held-out element. Red labels and red-edged blocks mark the 28 November revisions.</p>
+      Grey blocks hold fixed settings. A dashed border marks held-out data. The bold-outlined box is the route decision; green and purple panels are Routes A and B. Red labels and red-edged blocks mark the 28 November revisions.</p>
     <p><b>Abbreviations.</b> CD, Crohn’s disease; DE, differential expression; GWAS, genome-wide association study; PCA, principal component analysis; RWR, random walk with restart; STRING, Search Tool for the Retrieval of Interacting Genes/Proteins.</p>
     <p><b>References.</b> PATH, doi.org/10.1038/s42004-026-02049-9 · RWR, doi.org/10.1016/j.ajhg.2008.02.013 · STRING scores, string-db.org/help/scores · Geneformer in-silico perturber, geneformer.readthedocs.io.</p>
   </div>
