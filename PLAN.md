@@ -193,8 +193,25 @@ List L = clinical block + evidence block, below. The S3 refinement (§4 S3) is a
 ### 6.3 Learned model (Could, only if ready by Sunday 08:30)
 
 PATH-style (Baltušytė et al., *Commun Chem* 2026): learn from known targets what evidence pattern they share.
-- L2-regularised logistic regression (readable weights for the rationale). Features: the four direct percentiles and four z_k. **Never** S3 (covers only the shortlist, so "was tested" would leak), never `clin_score`/`status`/druggability (the model would learn "a drug exists"), never degree (the degree-only comparator tests for that).
-- Positives: the 92 S6 positives. Background: 50 random draws of 10× as many unlabelled genes from U. Scaling done inside each training fold.
+- L2-regularised logistic regression (readable weights for the rationale). Features: the ten in the table below (agreed 28 Nov). **Never** S3 (covers only the shortlist, so "was tested" would leak), never `clin_score`/`status`/druggability (the model would learn "a drug exists").
+- One row per Ensembl gene ID. Genes not in STRING are dropped from the model table, so every row has a network score.
+
+  | Section | Feature | What it is |
+  |---|---|---|
+  | DE | `de_lfc_fibro` | Shrunken log2 fold change in fibroblasts, inflamed vs healthy |
+  | DE | `de_p_fibro` | −log10 adjusted P in fibroblasts, capped at 10 |
+  | DE | `de_lfc_myeloid` | Shrunken log2FC in the macrophage or monocyte subtype with the strongest change |
+  | DE | `de_p_myeloid` | −log10 adjusted P for that same subtype (same subtype as `de_lfc_myeloid`), capped at 10 |
+  | Expression | `expr_max` | log(1 + CPM), highest across the focus cell types |
+  | Expansion states | `s2_score` | Best marker score in an expanding inflammatory state |
+  | Signalling | `lr_score` | −log10 P of the gene's best ligand–receptor pair (0 if in no pair) |
+  | Genetics | `gen_score` | Open Targets genetic-association score (max of IBD and Crohn's) |
+  | Network | `rwr_score` | Mean degree-corrected RWR percentile across the four sources |
+  | Network | `net_degree` | log(1 + STRING connections) |
+
+- Kept in the table, never features: `label`, `mechanism_group` (fold grouping), S3 results, druggability, essentiality, clinical stage, exclusion reason.
+- Normalisation, fitted on the training folds only inside a scikit-learn `Pipeline`: clip fold changes to ±5; cap −log10 P at 10; log-transform CPM and degree; then z-score every column with the training fold's mean and SD.
+- Positives: the 92 S6 positives. Background: 50 random draws of 10× as many unlabelled genes from U.
 - 5 folds grouped by `mechanism_group`. Positives get out-of-fold scores; unlabelled genes get the mean over folds.
 - The seeds come from atlas and genetics, not labels, so network features need no rebuilding per fold.
 - Used either as the tie-break in §6.1 or as the whole evidence ranking, **only if it wins the §7 test**.
