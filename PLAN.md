@@ -2,7 +2,7 @@
 
 Imperial BioHack × Anthropic, Helical track · 28–29 November 2026 · Batuhan, Dae, Pat, Seoyeon
 
-The only document we need. If it is not in here, it is not part of the plan. Updated Saturday 28 Nov, ~17:30.
+**This is the only document we need.** It replaces every earlier plan (`shared-docs/*.plan.md`, `dae.methodology.md`, `dae.pipeline.pdf`, `dae.databases.md`, `FINAL_PLAN*.md`). It takes Dae's pipeline (one network walk per evidence source, a null matched on connection count, clinical targets held out for testing) and keeps from the earlier plan what still holds (owners, tiers, filters, diversity, Geneformer gates, timeline). If it is not in here, it is not part of the plan. Updated Saturday 28 Nov, 17:30.
 
 ---
 
@@ -13,34 +13,39 @@ The only document we need. If it is not in here, it is not part of the plan. Upd
 **Scoring:** 35 hit overlap with a hidden IBD target list (built from genetic, clinical and experimental evidence) · 15 hits ranked high and the right genes filtered out · 25 coverage of IBD biology · 25 rationale. A plain DE ranking is the baseline to beat.
 
 **Confirmed by organisers:**
-- Genes are scored as IBD targets **regardless of cell type**. Fibroblasts and macrophages are only the suggested focus; monocyte targets are fine (explain them in the rationale).
-- The leaderboard only shows 1–5; real scores come privately, maybe late. **We never tune on leaderboard feedback.**
+- Genes are scored as IBD targets **regardless of cell type**. Fibroblasts and macrophages are the suggested focus; monocyte or other-cell targets are fine if the rationale explains them.
+- The leaderboard shows only 1–5; the real score is sent privately after submission. **We never tune on leaderboard feedback.** All tuning decisions are made by our own held-out test (§7).
 
-**The idea in one line:** genes that change most in disease are not the genes whose blocking helps, so we combine atlas evidence (DE, inflammatory cell states, signalling), prior knowledge (genetics, clinical precedence) and network propagation (genes next to disease genes in the protein network) into one gene table, remove non-targets, rank, and add a small, well-controlled Geneformer knockout as our model evidence.
+**The idea in one line:** genes that change most in disease are not the genes whose blocking helps, so we collect four independent lines of evidence (DE, inflammatory cell states, cell–cell signalling, genetics), spread each one over the protein network so genes next to the evidence also count, rank genes by **how many lines of evidence agree** (no hand-set weights), put proven clinical targets in an explicit block at the top, and add a small, well-controlled Geneformer knockout.
 
 ```
-                      IBDverse atlas (300k cells, 343 donors)        Open Targets / STRING
-                                      │                                     │
-         ┌────────────────────────────┼─────────────────┐        ┌──────────┴──────────┐
-         ▼                            ▼                 ▼        ▼                     ▼
-   ATLAS EVIDENCE              ATLAS EVIDENCE     ATLAS EVIDENCE   PRIOR KNOWLEDGE     PRIOR KNOWLEDGE
-   S1 DE (fibro + macro)       S2 myeloid states  S4 signalling    S5 genetics         S6 clinical
-         └────────────────────────────┴─────────┬───────┴────────┴──────────┘              │
-                                                ▼                                          │
-                         S7 network propagation (RWR on STRING, seeds = S1 + S2 + S5 genes) │
-                                                ▼                                          │
-                                  GENE TABLE (one row per gene)                            │
-                                                ▼                                          │
-                                  FILTERS (non-targets out)                                │
-                                                ▼                                          ▼
-                 RANKING LAYER:  A weighted sum (always)   │   B learned model (if it wins the test) + S6 on top
-                                                ▼
-                   S3 Geneformer deletion on a 20–50 gene shortlist → bonus for genes passing gates
-                                                ▼
-                                  DIVERSITY PASS → TOP 100
+  IBDverse atlas (300k cells, 343 donors)                      Open Targets 26.09 / GWAS
+        │                 │                │                            │
+        ▼                 ▼                ▼                            ▼
+  S1 DE             S2 myeloid states  S4 signalling              S5 genetics          S6 clinical labels
+  (fibro + macro)   (expansion+markers)(any cell ↔ focus)         (genetic evidence)   (92 cleaned targets)
+        │                 │                │                            │                    │
+        └──── each source: direct score + its own RWR on STRING (degree-matched null) ───┘   │ held out:
+                                         ▼                                                    │ never an input
+                       GENE TABLE: per source, support = top 5% (direct or network)           │
+                                         ▼                                                    │
+                       FILTERS (non-targets out, artefacts demoted)                           │
+                                         ▼                                                    │
+     EVIDENCE RANKING: number of supporting sources ──► tie-break (rank fusion, or learned ◄──┤ labels for
+                                         │                model if it wins the test)          │ learned model
+                                         ▼                                                    │ + evaluation
+                       S3 Geneformer on a 20-gene shortlist: a pass = one more supporting source
+                                         ▼                                                    │
+        TOP 100 = clinical block (≤ 40 proven targets, ranks 1–40) ◄──────────────────────────┘
+                + evidence block (everything else, by evidence ranking) → diversity cap
 ```
 
-**Why this shape:** Geneformer can only test ~20–50 genes (credits), so it runs on a shortlist after the ranking, not as a feature for every gene. Clinical evidence always enters the final score, so known targets are not pushed below look-alikes. Network propagation reaches targets that barely change in our data (TNF, TL1A, MADCAM1). The learned model replaces the weighted sum only if a held-out test says it is better, not because labels exist.
+**Why this shape:**
+- **No weighted sum.** A hand-set weight per module was arbitrary, broke on sparse modules (most genes have no genetic or clinical score, so their percentiles were one big tie) and changed meaning whenever a module was missing. Counting agreeing sources needs no weights, handles missing modules, and gives the rationale a plain sentence: "supported by 3 of 4 lines of evidence".
+- **One network walk per source** (Dae). Each source counts once; genetics is no longer counted both directly and through the network. Genes that barely change in our data but sit next to disease genes (TNF, TNFSF15, MADCAM1) get reached.
+- **Clinical evidence is a visible block, not a hidden weight.** Proven targets almost certainly sit on the hidden list, so leaving them out would throw away hit-overlap points. Putting them in a capped block keeps that decision explicit, and keeps them out of everything we test the ranking with.
+- **Clinical labels are held out** from every input. That makes our own test (§7) able to fail, which the previous positive-control check could not.
+- **Geneformer covers only ~20 genes** (credits), so it runs on a shortlist after the evidence ranking and adds one source of support to genes that pass its gates.
 
 ---
 
@@ -48,22 +53,23 @@ The only document we need. If it is not in here, it is not part of the plan. Upd
 
 | Tier | What | When |
 |---|---|---|
-| **Must** | S1 (reuse Batuhan's DE), S4 simple, S5, S6, filters, ranking A, export check, full rationale | Submission 1, 20:00 |
-| **Should** | S2, diversity pass, atlas-only ranking C, S3 pilot (1 context, 20 genes), S7 network propagation | Submission 2 (into Submission 1 if ready) |
-| **Could** | S3 second context, learned ranking B (§6) | Only if working by **Sunday 08:30**, otherwise dropped |
-| **Not doing** | LIANA, scGPT/other models, PerturbGen, sub-clustering, pathway/TF activity, manual trial curation, extra sensitivity analyses | — |
+| **Must** | S1 (existing DE run), S4 simple, S5, labels (done), filters, evidence ranking with direct scores, clinical block, export check, full rationale | Submission 1, 20:00 |
+| **Should** | Network propagation for each source (§5), S2, S1 rerun with final settings, diversity pass, held-out test (§7), S3 pilot (fibroblasts, 20 genes), atlas-only ranking C | Submission 2 (into Submission 1 if ready) |
+| **Could** | S3 second context (ITGA4+ macrophages), learned tie-break / learned ranking (§6.3), PCA control for S3 | Only if working by **Sunday 08:30**, otherwise dropped |
+| **Not doing** | LIANA scoring methods (resource only), scGPT/other models, PerturbGen, sub-clustering, pathway/TF activity, sensitivity sweeps (restart probability, STRING cutoff), donor bootstrap, druggability/constraint databases (Pharos, DGIdb, gnomAD, HPA), manual trial curation beyond the existing lists | — |
 
-S4 and S6 carry most of the score and are new code: get them right before anyone touches the Could tier.
+S4 and the network step carry most of the new signal and are new code: get them right before anyone touches the Could tier.
 
 ---
 
-## 3. Data essentials
+## 3. Data and what already exists
 
-`data/IBDverse_TI_atlas_300k_cells.h5ad` (2.2 GB, not in git; download `https://helicalpackage.s3.eu-west-2.amazonaws.com/cookbooks/hackathon/IBDverse_TI_atlas_300k_cells.h5ad`). Load with `ad.read_h5ad(path, backed="r")`.
+**Atlas:** `data/IBDverse_TI_atlas_300k_cells.h5ad` (2.2 GB, not in git; download `https://helicalpackage.s3.eu-west-2.amazonaws.com/cookbooks/hackathon/IBDverse_TI_atlas_300k_cells.h5ad`). Load with `ad.read_h5ad(path, backed="r")`.
 
-- 300,000 cells × 33,538 genes, `X` = raw UMI counts. Symbols in `var_names` (duplicates have a `-1` suffix), Ensembl IDs in `var["gene_ids"]`.
+- 300,000 cells × 33,538 genes, `X` = raw UMI counts. Symbols in `var_names` (duplicates have a `-1` suffix), Ensembl IDs in `var["gene_ids"]`. **Ensembl ID is the gene key everywhere**; symbols are kept alongside.
 - 343 donors, one biopsy each: 232 healthy, 47 CD uninflamed, 64 CD inflamed; two cohorts (Discovery, Replication). **The donor is the unit of replication.** No UC.
-- Key `obs`: `condition`, `label` (57 cell types), `individual_id`, `cohort`, `sex`, `age_binned_10`, `chip_version` (`chip-g`/`chip-b`/literal `NA`).
+- Every fibroblast, macrophage and monocyte from the full 1.18M-cell atlas is in the sample; the other 50 labels are capped per condition.
+- Key `obs`: `condition` (`Healthy` / `CD_uninflamed` / `CD_inflamed`), `label` (57 cell types), `individual_id`, `cohort`, `sex`, `age_binned_10`, `chip_version` (`chip-g`/`chip-b`/literal `NA`).
 
 | Focus label | Donors with ≥ 20 cells (healthy / uninfl / infl) | Used in |
 |---|---|---|
@@ -73,143 +79,204 @@ S4 and S6 carry most of the score and are new code: get them right before anyone
 | Macrophages ITGA4+ | 38 / 31 / 55 | S1, S3 second context |
 | Macrophages CXCL9/10+, Monocytes S100A8/9+, SOD2+ | 3–5 healthy only | S2 |
 
+**Already on `origin/main`** (Batuhan; `git merge origin/main` into your branch first):
+
+| Folder | What | Status |
+|---|---|---|
+| `results/de/` | PyDESeq2 pseudobulk, 7 subtypes × 3 contrasts × cohorts; `de_summary.csv` with signed Wald scores, replication flags, 246 `exclude_reason` genes (180 junk, 57 ambient, 9 both) | First pass. Design `~ sex + cohort + condition`, ≥ 20 cells. Good enough for Submission 1; rerun with §4 settings for Submission 2 |
+| `results/opentargets/` | Open Targets 26.09: per-datatype association scores for 10,778 genes, drug × target × trial table, `clinical_flag` | Final |
+| `results/labels/` | `ibd_target_labels.csv`: 299 genes with an IBD trial, **92 positives in 63 mechanism groups** (14 approved, 21 phase 3, 45 phase 2, 12 phase 1; 12 of them failed for efficacy), `clin_score`, `mechanism_group`, `expressed_in_focus` | Final. Symptom drugs dropped, broad immunosuppressants not positive, IL17A/IL17RA removed. Its README's "restrict positives to focus-expressed genes" is superseded: we use all 92 (scoring is cell-type agnostic) |
+
+Replication so far (inflamed vs healthy): 114 fibroblast genes and 806 macrophage genes replicate in both cohorts. Early signals: OSMR up in fibroblasts (replicates); OSM up in S100A8/9+ monocytes; IL1B, CXCL9, FCGR1A, FCGR3A up in macrophages; CXCL1, CXCL6, PDPN, STAT1 up in fibroblasts; IL1R1 on inflamed fibroblasts.
+
 **Traps:**
 1. The 50 non-focus labels are capped per condition: their expression is usable, their abundance is not.
-2. Inflammatory monocytes/CXCL9/10+ macrophages barely exist in healthy tissue: no within-label DE, use S2.
-3. Discovery has no healthy `chip-b` donors: `chip_version` as covariate, check the design matrix.
-4. Detection rate must be per *cell*, not per donor in a pseudobulk table.
-5. TNF, IL23R, TNFSF15, MADCAM1, IL23A/IL12B are mostly outside focus cells: S4 and S5 must bring them in.
+2. Inflammatory monocytes and CXCL9/10+ macrophages barely exist in healthy tissue: no within-label DE, use S2.
+3. Discovery has no healthy `chip-b` donors: with `chip_version` as a covariate, check the design matrix is full rank.
+4. Detection rate must be per *cell* from the cell matrix, not per donor from a pseudobulk table (the per-donor version is ~1 for nearly every gene and filters nothing).
+5. TNF, IL23R, TNFSF15, MADCAM1, IL23A/IL12B are mostly outside focus cells: S4, S5 and the network must bring them in.
+6. Open Targets IDs: `MONDO_0005265` IBD, `MONDO_0005011` CD, `MONDO_0005101` UC (the old EFO IDs return null silently). Never use the `*_overall` score: it contains drug data.
+7. Do **not** use the old files in `resources/` or `scripts/trial_targets/`: they merge different drugs.
 
-**Already seen:** OSMR up in inflamed fibroblasts (both cohorts); OSM up in S100A8/9+ monocytes; IL1B up in monocytes with IL1R1 on inflamed fibroblasts.
+**External resources to download:**
 
-**External:** Open Targets 26.09 (Batuhan has it: push it). IDs `MONDO_0005265` IBD, `MONDO_0005011` CD, `MONDO_0005101` UC; drugs via `disease.drugAndClinicalCandidates` → `drug.mechanismsOfAction.rows[].targets`, stage via `maximumClinicalStage`. Ligand–receptor pairs from OmniPath/CellPhoneDB (`pip install liana`, use its resource only). STRING v12 human links + aliases from `stringdb.org` (~83 MB) for S7. Do **not** use the old files in `resources/` or `scripts/trial_targets/`: they merge different drugs.
+| Resource | What we take | Used in |
+|---|---|---|
+| Ensembl BioMart / HGNC | Ensembl ID ↔ symbol, previous symbols, biotype | Map every source to one key |
+| OmniPath/CellPhoneDB pairs via `liana` (`pip install liana`, resource only) | Ligand–receptor pairs incl. complexes | S4 |
+| STRING v12 human (taxon 9606) `protein.links.detailed` + `protein.aliases` (~83 MB) | Per-channel edge scores, protein → Ensembl gene | §5 network. Record download date and checksum |
+| GWAS Catalog, de Lange 2017 (GCST004131 IBD, GCST004132 CD, GCST004133 UC) | Lead SNPs → nearest/mapped genes | S5 fallback only if Open Targets is not allowed |
+| DepMap common essentials | Essential gene list | Filters |
+| van den Brink 2017 dissociation-stress genes | Stress gene list | Filters |
 
 ---
 
-## 4. Evidence modules
+## 4. Evidence sources
 
-Each module writes `results/sX_*.csv` with `ensembl_id, symbol, score, direction, context, status`. Settings are fixed now.
+Every source writes `results/sX_*.csv` with `ensembl_id, symbol, score, direction, context, seed`. `score` is the source's own strength (higher = more evidence), `seed` marks the genes that start its network walk (§5). Settings are fixed now, before anyone looks at how known targets rank.
 
-**S1 DE · Batuhan · Must.** Reuse the existing PyDESeq2 run (fibroblasts, CD163-lo, CD163-hi, ITGA4+; pseudobulk per donor × label, ≥ 10 cells; design `~ n_genes_mean + sex + age_binned_10 + chip_version + condition`; CD_inflamed vs Healthy; per cohort). Score = `|log2FC| × min(10, −log10 padj)` from the better-powered cohort, ×0.5 if the cohorts disagree in direction. Up and down genes both count; store direction. Remove Batuhan's 246 ambient flags. *Should:* combine cohorts by inverse-variance weighting instead.
+**Gene universe U:** protein-coding genes with an Ensembl ID, detected (≥ 1 UMI) in ≥ 5% of cells of at least one of the 57 labels. Percentiles are always taken over U; a gene with no score in a source gets percentile 0.
 
-**S2 myeloid states · Batuhan · Should.** Per donor, share of S100A8/9+ monocytes, SOD2+ monocytes and CXCL9/10+ macrophages among all macrophages + monocytes; inflamed vs healthy, Wilcoxon. Markers: pseudobulk DE of each state vs CD163-hi/lo macrophages in the same donors. Score = expansion effect × marker log2FC. Brings in IL1B, OSM, TREM1-type genes.
+**S1 DE · Batuhan · Must.**
+- *Submission 1:* existing `results/de/de_summary.csv`. Score = largest |Wald statistic| (`de_score_*`, CD_inflamed vs Healthy, all donors) over fibroblasts, the four macrophage subtypes and S100A8/9+ monocytes; ×0.5 if Discovery and Replication disagree in direction. Drop the 246 `exclude_reason` genes.
+- *Submission 2 rerun:* pseudobulk per donor × label, ≥ 10 cells, ≥ 10 donors per arm; design `~ n_genes_mean + sex + age_binned_10 + chip_version + condition`; score = `|shrunken log2FC| × min(10, −log10 padj)`, same direction rule.
+- Up and down genes both count; store direction.
+- **Seeds:** the 200 highest-scoring genes among those that replicate (padj < 0.05 in both cohorts, same direction).
 
-**S4 ligand–receptor · Seoyeon · Must.** Senders all 57 labels → receivers the focus labels, and the reverse. Per donor: `sqrt(ligand mean log-CP10k × receptor mean log-CP10k)`; complexes use the lowest subunit. Inflamed minus healthy across donors (≥ 10 per arm), Wilcoxon, BH. Each gene takes its best pair. This is how TNF, TNFSF15, MADCAM1 and OSM→OSMR enter.
+**S2 myeloid states · Batuhan · Should.** Per donor, share of S100A8/9+ monocytes, SOD2+ monocytes and CXCL9/10+ macrophages among all macrophages + monocytes; inflamed vs healthy, Wilcoxon. Markers: pseudobulk DE of each state vs CD163-hi/lo macrophages in the same donors. Score = expansion effect × marker log2FC (best state). **Seeds:** top 50 markers. Brings in IL1B, OSM, TREM1-type genes.
 
-**S5 genetics · Dae · Must.** Open Targets `genetic_association` datatype only, max of CD and IBD. Never the overall score (it contains drug data).
+**S4 ligand–receptor · Seoyeon · Must.** Senders all 57 labels → receivers the focus labels, and the reverse. Per donor: `sqrt(ligand mean log-CP10k × receptor mean log-CP10k)`; complexes use the lowest subunit. Inflamed minus healthy across donors (≥ 10 per arm), Wilcoxon, BH. Each gene takes its best pair: score = −log10 p of that pair, direction = sign, context = pair and role (ligand/receptor). **Seeds:** genes of pairs with BH < 0.1, top 100. This is how TNF, TNFSF15, MADCAM1 and OSM→OSMR enter.
 
-**S6 clinical · Batuhan · Must.** Drug × target × indication × stage rows from Open Targets. Drop symptom-only drugs (opioid/GABA receptors, sodium channels, antispasmodics, analgesics, etc.); don't credit every target of a drug with > 3 targets.
+**S5 genetics · Dae · Must.** Score = max of `IBD_genetic_association` and `Crohn_genetic_association` from `results/opentargets/ibd_gene_evidence.csv`. Genetic evidence only. **Seeds:** top 150 genes. *Fallback if Open Targets is not allowed:* GWAS Catalog de Lange 2017 mapped genes, score = −log10 p of the best lead SNP.
 
-| Best record | Score |
-|---|---|
-| Approved for CD or UC | 1.0 |
-| Phase 3 / 2 / 1 | 0.8 / 0.6 / 0.4 |
-| Stopped for lack of efficacy | half its stage score (failed drug ≠ failed target; likely on the hidden list) |
-| Blockade worsened IBD (IL17A, IL17RA) | removed |
+**S6 clinical labels · Batuhan · done.** `results/labels/ibd_target_labels.csv`. Used in exactly three places and **never as an input to the evidence ranking**:
+1. the clinical block of the final list (§6.2);
+2. positives for the held-out test (§7);
+3. positives for the learned model (§6.3).
 
-**S3 Geneformer knockout · Pat · Should.** Set one gene to 0 in copies of inflamed cells, embed with Geneformer `gf-12L-38M-i4096` on Helical, and measure movement toward healthy cells of the same type versus null genes.
-- **Pilot (Should):** fibroblasts only, 20 genes picked from S1/S4/S5 top lists after filters, incl. 2 positive controls (OSMR, IL1R1) and 2 marker-only controls (top DE genes with no target evidence). ~300 healthy reference + ~150 inflamed control cells, ≤ 10 per donor.
+`clin_score`: approved 1.0 · phase 3 0.8 · phase 2 0.6 · phase 1 0.4 · stopped for lack of efficacy 0.1 (a failed drug is not a failed target; it is likely on the hidden list) · harmful/symptom 0. Folds always group by `mechanism_group`, so JAK2 is never scored by a model that saw JAK1.
+
+**S3 Geneformer knockout · Pat · Should.** Delete one gene (set its counts to 0) in copies of inflamed cells, embed with Geneformer `gf-12L-38M-i4096` on Helical, and measure the shift toward healthy cells of the same type versus null genes.
+- **Shift:** Δ(g) = (z∖g − z) · (h − d)/‖h − d‖, where z is a cell's embedding, z∖g the same cell with g deleted, and h, d the healthy and inflamed centroids (mean of per-donor means). Score per gene = mean Δ over cells, as a z-score against the gene's own nulls.
+- **Pilot (Should):** fibroblasts only, 20 genes = 16 top evidence-ranked genes expressed in fibroblasts after filters + 2 positive controls (OSMR, IL1R1) + 2 marker-only controls (top DE genes with no other support). ~300 healthy reference + ~150 inflamed control cells, ≤ 10 per donor, all conditions in **one file** so one job embeds everything.
 - **Nulls:** 10 per gene, matched on expression **and** DE size (otherwise any DE gene looks like a hit).
-- **Metric:** shift along the inflamed → healthy centroid axis, as z against the gene's nulls.
-- **Gates:** donor-grouped AUROC inflamed vs healthy ≥ 0.65; ≥ 95% of edited cells keep their cell type; pass = z ≥ 2 and donor-bootstrap lower bound > 0.
-- Run order: 100-row round trip → pilot → second context (ITGA4+) only if the pilot passes. Get the quote and agree in chat before every paid run.
+- **Gates:** donor-grouped AUROC inflamed vs healthy on the unedited embeddings ≥ 0.65; ≥ 95% of edited cells keep their cell type; pass = z ≥ 2 and donor-bootstrap lower bound of mean Δ > 0.
+- **PCA control (Could):** same Δ in a PCA space of log-normalised expression. If PCA ranks the 20 genes the same way, say Geneformer adds little beyond expression.
+- Run order: 100-row round trip → pilot → second context (ITGA4+) only if the pilot passes. Use full knockouts (Geneformer reads gene rank, so partial knockdowns may not change its input). **Get the credit quote and agree in chat before every paid run.**
 - Say "Geneformer-predicted shift toward a healthy-like state", not "simulated treatment".
 
-**S7 network propagation · Pat (while Helical jobs run) · Should.** Spread the disease signal over the protein network so that genes next to many disease genes score high, even if their own expression barely changes.
-- **Network:** STRING v12 human, **experimental and database evidence only** (text-mining edges favour famous genes), combined score ≥ 0.7, mapped to Ensembl IDs. Remove ribosomal and respiratory-chain hub genes first.
-- **Seeds:** top 100 S1 genes (best context), top 50 S2 marker genes, top 100 S5 genes, each weighted by its percentile. For ranking C, seeds come from S1 and S2 only.
-- **Method:** random walk with restart (restart probability 0.5), ~20 lines with `networkx`/`scipy`.
-- **No self-credit:** split the seeds into 5 groups; run the walk 5 times, each time leaving one group out, and score that group's genes from the run that excluded them. Non-seed genes take the mean of the 5 runs.
-- **Hub correction:** repeat with 100 random seed sets of the same size and degree profile; S7 score = z of the real score against these. Without this, RWR mostly rewards highly connected genes.
-- **Check before use (§7):** S7 must rank the S6 targets (phase ≥ 2) that are *not* seeds better than a ranking by connection count alone. If not, S7 weight = 0.
-
 ---
 
-## 5. Filters ("avoiding certain genes") · Seoyeon
+## 5. Network propagation · Pat (while Helical jobs run) · Should
 
-Applied to the ranking only, each with a reason in `results/exclusions.csv`.
+One random walk with restart (RWR) **per source** (S1, S2, S4, S5), each spreading that source's evidence over the protein network.
 
-- **Remove:** non-protein-coding; mitochondrial-encoded; ribosomal proteins (curated list, keep RPS6KA1); immunoglobulin/TCR segments (keep IGF1R); haemoglobin; technical sex markers (XIST, RPS4Y1, DDX3Y); IL17A, IL17RA.
-- **×0.5:** stress, cell cycle, histones, housekeeping (HSPA1A, FOS, JUN, MKI67, ACTB, GAPDH, B2M).
-- **×0.3:** DepMap common essentials, unless S5 or S6 evidence.
-- Only the strongest down-weight applies. Resolve `-1` duplicates by Ensembl ID.
+- **Network:** STRING v12 human, **experimental and database channels only** (text-mining edges favour famous genes). Edge score s = 1 − (1 − experiments)(1 − database); keep s ≥ 0.7; if fewer than 8,000 genes in U are connected, use s ≥ 0.4 instead (one fixed fallback, not a sweep). Map proteins to Ensembl IDs; drop ribosomal and respiratory-chain genes before the walk (they are hubs). Column-normalise to the transition matrix W. Genes missing from STRING keep their direct score only; a missing edge is not negative evidence.
+- **Walk:** p₀ = equal weight over the source's seeds; iterate p ← (1 − r) W p + r p₀ to convergence, restart r = 0.5. ~20 lines with `scipy.sparse`.
+- **Hub correction:** 1,000 random seed sets per source, same size, seeds drawn from the same STRING degree bins (10 quantile bins), fixed random seed. z_k(g) = (p_k(g) − μ_null(g)) / σ_null(g). Run all null restart vectors as one sparse matrix product.
+- **Output:** z₁, z₂, z₄, z₅ per gene, plus degree. Report Spearman ρ(final evidence score, degree); a strong positive ρ means hub bias remains.
 
 ---
 
 ## 6. Ranking · Dae
 
-**A (Must, Submission 1):** per module, convert scores to percentiles (best context per gene), then
+### 6.1 Evidence ranking (no weights)
 
-`A = (0.20 S1 + 0.10 S2 + 0.15 S4 + 0.25 S5 + 0.15 S6 + 0.10 S7) / sum of weights of modules that ran`
+For each source k ∈ {S1, S2, S4, S5}:
+- s_k(g) = max(percentile of direct score, percentile of z_k), both over U. Before the network is ready, s_k = direct percentile only.
+- Source k **supports** g if s_k(g) ≥ 0.95 (top 5%).
 
-→ filters → S3 bonus → diversity → tie-break by Ensembl ID. Submission 1 runs without S7 if it is not ready; the formula renormalises.
+Then:
+1. **Primary key:** n(g) = number of supporting sources (0–4), +1 if g passes all S3 gates (untested genes: no change, no penalty).
+2. **Tie-break:** reciprocal rank fusion, RRF(g) = Σ_k 1/(60 + rank_k(g)), with rank_k by s_k. (Replaced by the learned score only if it wins the §7 test.)
+3. Final tie-break: Ensembl ID.
 
-**C atlas-only (Should):** A with S5 = S6 = 0 and S7 seeded from S1 + S2 only. Submit C instead if staff forbid disease databases.
+Filters (§8) are applied before ranking. Genes in the demote list lose one supporting source.
 
-**S3 bonus (Submission 2):** `+0.15 × S3 percentile` for genes passing all gates. Untested genes: no bonus, no penalty.
+### 6.2 Final list
 
-**Diversity pass (Should, Seoyeon):** tag the top ~300 with one mechanism; cap any mechanism at 25 genes in the top 100. Panel: TNF · IL-23/Th17 · JAK–STAT/cytokine receptors · IL-1/inflammasome · OSM/stromal · leukocyte and monocyte trafficking · microbe sensing/autophagy · epithelial barrier · interferon · fibrosis/remodelling · IL-10 axis · TL1A/DR3.
+- **Clinical block, ranks 1–40.** S6 positives (`label_positive`), after filters, ordered by `clin_score`, then n(g), then RRF. Cap 40: in practice all approved and non-failed phase 3 targets (14 + 13) plus the best-supported phase 2 ones; the 12 failed-efficacy positives (`clin_score` 0.1, e.g. OSMR) sort last and usually fall to the evidence block. Set now, not tuned.
+- **Evidence block, ranks 41–100.** Every other gene, including positives not in the clinical block, ordered by the evidence ranking.
+- **Diversity cap (Should, Seoyeon):** tag the top ~300 with one mechanism; no mechanism gets more than 25 genes in the top 100 (genes over the cap are replaced by the next ones down). A cap, not a quota: we never force genes in. Panel: TNF · IL-23/Th17 · JAK–STAT/cytokine receptors · IL-1/inflammasome · OSM/stromal · leukocyte and monocyte trafficking · microbe sensing/autophagy · epithelial barrier · interferon · fibrosis/remodelling · IL-10 axis · TL1A/DR3.
 
-**B learned model (Could, Dae, only if ready by Sunday 08:30).** Instead of hand-set weights, learn them from known targets.
-- Logistic regression (readable weights, quotable in the rationale) on the S1, S2, S4, S5, S7 percentiles. Positives = S6 targets at phase ≥ 2 expressed in focus cells; every other gene is unlabelled background, resampled 50 times. **Never** S3 or S6 as features: S3 covers only the shortlist (so "was tested" would leak), and S6 is the label.
-- `B = 0.85 × learned percentile + 0.15 × S6 percentile`, so known targets stay near the top.
-- **Use B for Submission 2 only if**, with positives held out in 5 folds by mechanism (their S5/S6 blanked, model retrained), it recovers ≥ 3 more held-out genes in the top 100 than A **and** than a ranking by STRING connection count alone. Otherwise A. The decision is made by this test, not by whether labels exist.
+**Ranking C, atlas only (Should):** sources S1, S2, S4 only, no clinical block, no S5. Submit C instead if staff forbid disease databases; with GWAS allowed but Open Targets not, use the S5 fallback and keep the rest.
+
+### 6.3 Learned model (Could, only if ready by Sunday 08:30)
+
+PATH-style (Baltušytė et al., *Commun Chem* 2026): learn from known targets what evidence pattern they share.
+- L2-regularised logistic regression (readable weights for the rationale). Features: the four direct percentiles and four z_k. **Never** S3 (covers only the shortlist, so "was tested" would leak), never `clin_score`/`status`/druggability (the model would learn "a drug exists"), never degree (the degree-only comparator tests for that).
+- Positives: the 92 S6 positives. Background: 50 random draws of 10× as many unlabelled genes from U. Scaling done inside each training fold.
+- 5 folds grouped by `mechanism_group`. Positives get out-of-fold scores; unlabelled genes get the mean over folds.
+- The seeds come from atlas and genetics, not labels, so network features need no rebuilding per fold.
+- Used either as the tie-break in §6.1 or as the whole evidence ranking, **only if it wins the §7 test**.
 
 ---
 
-## 7. Checks before each submission · Dae
+## 7. Held-out test · Dae · Should
 
-- 100 unique genes, ranks 1–100, header `rank,gene`, no blanks.
-- 0 genes that the filters would remove.
-- Positive controls (TNF, IL23A, IL12B, IL23R, ITGA4, ITGB7, MADCAM1, JAK1, TYK2, S1PR1, TNFSF15, OSM, OSMR, IL1B): most in our top 100, all far above the baseline. If all are below 500, a weight is wrong.
-- Clearly different from the baseline replica (pseudobulk DE CD vs healthy per focus label, up-regulated by padj, no filters).
+Run once the evidence ranking exists, before Submission 2. It answers "is our evidence ranking better than simpler alternatives?" using known targets the ranking never saw.
+
+- **Candidates** (all over U, filters applied, no clinical block):
+  1. DE baseline replica (pseudobulk DE CD vs healthy per focus label, up-regulated by padj, no filters);
+  2. degree only (STRING connection count);
+  3. **evidence count + RRF (default)**;
+  4. evidence count + learned tie-break;
+  5. learned model alone.
+- **Metric:** how many of the 92 S6 positives land in the top 100, and the median rank of all positives. Out-of-fold scores for 4 and 5.
+- **Decision, fixed now:** use 4 or 5 instead of 3 only if it recovers ≥ 3 more positives in the top 100 than 3 **and** beats 1 and 2. If 3 does not beat 2, network z gets dropped from s_k (direct scores only).
+- **If Open Targets is not allowed** there are no labels: report only cohort agreement and leave-one-out stability (§9), and claim no predictive accuracy.
+
+---
+
+## 8. Filters ("avoiding certain genes") · Seoyeon
+
+Applied before ranking, each with a reason in `results/exclusions.csv`. Resolve `-1` duplicates by Ensembl ID.
+
+- **Remove:** non-protein-coding; mitochondrial-encoded; ribosomal proteins (curated list, keep RPS6KA1); immunoglobulin/TCR segments (keep IGF1R); haemoglobin; technical sex markers (XIST, RPS4Y1, DDX3Y); IL17A, IL17RA (blockade worsened Crohn's); the 66 ambient-flagged genes in `results/de/de_summary.csv` `exclude_reason`.
+- **Demote (lose one supporting source):** van den Brink dissociation-stress genes, cell cycle, histones, housekeeping (HSPA1A, FOS, JUN, MKI67, ACTB, GAPDH, B2M); DepMap common essentials unless they have S5 support or are S6 positives. A gene is demoted at most once.
+- Druggability, essentiality and inhibition-vs-activation are noted in the rationale for the top genes, never used to rank.
+
+---
+
+## 9. Checks before each submission · Dae
+
+- 100 unique genes, ranks 1–100, header `rank,gene`, no blanks; 0 genes the filters remove.
+- Clinical block: contains TNF, IL23A, IL12B, ITGA4, ITGB7, JAK1, TYK2, S1PR1, TNFSF15 (if not, the label join is broken).
+- Evidence ranking (before the clinical block): non-label genes OSM, IL23R, NOD2 and labelled OSMR, IL1B, MADCAM1 mostly in its top 300. If all are below 500, something is wrong in S4 or the network.
+- Clearly different from the DE baseline replica (top-100 overlap reported).
+- Spearman ρ(evidence score, degree) reported; ρ > 0.5 means hub bias remains: drop network z from s_k.
+- **Cohort agreement:** rebuild S1 (and S2, S4) from Discovery only and from Replication only; report the overlap of the two evidence-block top 100s.
+- **Leave one source out:** rebuild without each source in turn; report how many top-100 genes change. Also shows whether S3 changes the list or only echoes it.
 - ≥ 8 of 12 mechanisms with ≥ 3 genes (once the diversity pass exists).
-- S7 (before it gets weight): median rank of non-seed S6 targets under S7 is better than under connection count alone.
+- §7 test result written into `results/eval.md` (Submission 2).
 
 ---
 
-## 8. Roles and timeline
+## 10. Roles and timeline
 
 | Person | Owns |
 |---|---|
-| **Batuhan** | Push DE + Open Targets data; S1, baseline replica, S6, S2 |
-| **Seoyeon** | S4, filters/exclusions, mechanism tags + diversity, rationale |
-| **Dae** | S5, merge, ranking A/C, checks, export; B if time |
-| **Pat** | Helical, S3 round trip → pilot → second context; S7 network propagation while jobs run |
+| **Batuhan** | S1 (Submission 1 from existing run, rerun for Submission 2), DE baseline replica, S2; labels (done) |
+| **Seoyeon** | S4, filters/exclusions, mechanism tags + diversity cap, rationale |
+| **Dae** | Gene universe + ID mapping, S5, merge into the gene table, evidence ranking, clinical block, §7 test, checks, export; learned model if time |
+| **Pat** | Helical: S3 round trip → pilot → second context; STRING network + per-source RWR with null (§5) while jobs run |
 
 **Saturday**
-- [ ] **17:30** Agree this plan. Ask staff §10 questions. Batuhan pushes data.
-- [ ] **17:30–19:00** S1 scores, S6 (Batuhan) · S4, filters (Seoyeon) · S5, merge script (Dae) · Helical round trip, pilot file (Pat).
-- [ ] **19:00** First ranking A; checks; rationale draft.
+- [ ] **17:30** Agree this plan. Ask staff the §12 questions. Everyone merges `origin/main`.
+- [ ] **17:30–19:00** S1 scores from existing run (Batuhan) · S4, filters (Seoyeon) · universe, S5, merge and ranking script (Dae) · Helical round trip, STRING download and RWR (Pat).
+- [ ] **19:00** First ranking (direct scores, + network if ready); checks; rationale draft.
 - [ ] **19:45** Export check. **20:00 Submission 1.**
-- [ ] **Evening (stop by midnight):** S2, diversity, C (Batuhan, Seoyeon, Dae); S3 pilot run and scoring, S7 network propagation (Pat); Could tier only after these.
+- [ ] **Evening (stop by midnight):** network for all sources, S2, S1 rerun, diversity cap, §7 test, ranking C; S3 pilot run and scoring (Pat). Could tier only after these.
 
 **Sunday**
-- [ ] **08:30** Hard cut-off: anything not working is dropped. Apply S3 bonus; rerun checks; B decision if built.
+- [ ] **08:30** Hard cut-off: anything not working is dropped. Apply S3 passes; learned-model decision from §7 if built; rerun checks.
 - [ ] **09:30** Freeze the list.
 - [ ] **10:30** Final rationale. **11:00 Submission 2.**
 
-Submission 2 = Submission 1 + whatever Should/Could items passed their checks. If S3 fails its gates, no bonus, and the rationale says so honestly.
+Submission 2 = Submission 1 + whatever Should/Could items passed their checks. If S3 fails its gates, no gene gets the extra source, and the rationale says so honestly.
 
 ---
 
-## 9. Rationale template (≈ half a page)
+## 11. Rationale template (≈ half a page)
 
-1. **Data:** IBDverse terminal ileum, 343 donors, two cohorts; donor-level DE in fibroblasts and macrophages; inflammatory monocyte/macrophage expansion (monocyte recruitment into the inflamed gut); ligand–receptor signalling between all 57 cell types and the focus cells.
-2. **Model:** Geneformer in silico knockout on Helical with expression- and DE-matched null genes, identity and marker-only controls; state the AUROC and how many genes passed.
-3. **Ranking:** atlas evidence + prior knowledge + network propagation (random walk with restart on STRING, corrected for hub genes, checked against a connection-count control) combined by weighted fusion; genetics and clinical precedence used openly; diversity across 12 mechanisms; (if used) the learned model, its feature weights and the held-out test it passed.
-4. **Genes avoided:** non-coding, ribosomal/mitochondrial, Ig/TCR, haemoglobin, sex markers, ambient and stress genes; essentials down-weighted; IL17A/IL17RA removed because blocking them worsened Crohn's; failed-trial targets kept but down-weighted.
+1. **Data:** IBDverse terminal ileum, 343 donors, two cohorts; donor-level DE in fibroblasts, macrophages and monocytes; inflammatory monocyte/macrophage expansion; ligand–receptor signalling between all 57 cell types and the focus cells; IBD genetics.
+2. **Ranking:** each line of evidence spread over the STRING network (experimental and database edges, random walk with restart, z-scored against degree-matched random seeds); genes ranked by how many independent lines agree, no hand-set weights; 40 clinically proven targets placed first and named as such; diversity across 12 mechanisms; the held-out test against DE-only and degree-only rankings, with its numbers; (if used) the learned model and its weights.
+3. **Model:** Geneformer in silico deletion on Helical with expression- and DE-matched null genes, identity and marker-only controls; state the AUROC and how many genes passed.
+4. **Genes avoided:** non-coding, ribosomal/mitochondrial, Ig/TCR, haemoglobin, sex markers, ambient and stress genes; essentials demoted; IL17A/IL17RA removed because blocking them worsened Crohn's; symptom-only drug targets not counted; failed-trial targets kept but ranked lower.
 5. **Example: OSMR.** Up in inflamed fibroblasts in both cohorts; ligand OSM from expanding inflammatory monocytes; loop linked to anti-TNF non-response; S3 result; honest note that vixarelimab (anti-OSMRβ) stopped for futility in UC.
 
 ---
 
-## 10. Open questions for staff (ask now)
+## 12. Open questions for staff (ask now)
 
-- [ ] Are Open Targets / GWAS / clinical-trial databases allowed? (If not: submit ranking C.)
+- [ ] Are Open Targets / GWAS / clinical-trial databases allowed? (Open Targets out → GWAS fallback for S5, no clinical block, no §7 test. All out → ranking C.)
 - [ ] Exact CSV header; symbols or Ensembl IDs?
 - [ ] What exactly is the DE baseline?
 - [ ] Is a rationale needed with each submission?
-- [ ] When do private scores arrive?
-- [ ] Coupon amount and where to redeem it.
+- [ ] Coupon amount and where to redeem it (we have 5 Helical credits).
 
-**If things break:** Helical fails → submit without S3 · Geneformer AUROC < 0.65 → S3 is annotation only · PyDESeq2 breaks → donor-level Welch t-test + BH · running late → drop from the bottom of the tier table; never drop filters or the export check.
+**If things break:** Helical fails → submit without S3 · Geneformer AUROC < 0.65 → S3 is annotation only · STRING/RWR not ready → direct scores only (s_k = direct percentile) · PyDESeq2 rerun breaks → keep the first-pass DE · running late → drop from the bottom of the tier table; never drop filters or the export check.
+
+---
+
+References: PATH, doi.org/10.1038/s42004-026-02049-9 · RWR (Köhler 2008), doi.org/10.1016/j.ajhg.2008.02.013 · STRING scores, string-db.org/help/scores · Geneformer in-silico perturber, geneformer.readthedocs.io · IBDverse (Krzak et al., *Nat Genet* 2026), doi.org/10.1038/s41588-026-02634-7
