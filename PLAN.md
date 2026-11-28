@@ -88,6 +88,21 @@ S4 and the network step carry most of the new signal and are new code: get them 
 | `results/labels/` | `ibd_target_labels.csv`: 299 genes with an IBD trial, **92 positives in 63 mechanism groups** (14 approved, 21 phase 3, 45 phase 2, 12 phase 1; 12 of them failed for efficacy), `clin_score`, `mechanism_group`, `expressed_in_focus` | Final. Symptom drugs dropped, broad immunosuppressants not positive, IL17A/IL17RA removed. Its README's "restrict positives to focus-expressed genes" is superseded: we use all 92 (scoring is cell-type agnostic) |
 | `src/`, `external/`, `results/<stage>/` | Pipeline skeleton (§10): `src/common.py` (paths, gene key, percentiles over U, `write_result()` contract checks, tested on the atlas), a `run.py` stub per stage, `external/<stage>/SOURCE.md` templates, empty result folders; `src/check_contracts.py` + `.githooks/pre-commit` + GitHub Actions keep the §10 contract table and `common.py` in sync | Done. Stubs raise `NotImplementedError` until owners fill them. **Everyone: merge `origin/main`, then `git config core.hooksPath .githooks` once** |
 
+**Progress on `main` (28 Nov, ~21:00).** Everything except S3 is final; the ranking needs a rerun on these inputs.
+
+| Stage | Status | Main file / key numbers | Notes |
+|---|---|---|---|
+| universe | Done (Batuhan) | 15,129 genes | |
+| S1 DE | **Done** (Dae; review and main file by Seoyeon) | `s1_de.csv`: 15,578 genes, 200 seeds | Design kept after a check of the confounded chip term; 66 ambient genes untested; `results/s1_de/README.md` |
+| S2 myeloid states | **Done** (Dae; reviewed and fixed by Seoyeon) | `s2_states.csv`: 2,713 genes, 50 seeds (all in U) | Ambient rule (66 list + per-state 20× rule); `src/s2_states/README.md` |
+| S3 Geneformer | **In progress** (Pat, Dae, Batuhan) | — | See "After S3 lands" in §10 |
+| S4 signalling | **Done** (Seoyeon) | `s4_signalling.csv`: 805 genes, 100 seeds | 3,058 pairs; neuronal pairs removed; ambient rule; `src/s4_signalling/README.md` |
+| S5 genetics | Done (Batuhan) | `s5_genetics.csv`: 1,989 genes, 150 seeds | |
+| network | **Done** (Seoyeon) | `network_z.csv`: z for S1, S2, S4, S5 | §5; `src/network/README.md`; tests in `tests/test_network.py` |
+| filters | **Done** (Seoyeon) | `exclusions.csv`: remove 14,531, demote 2,353 | DepMap 26Q3 essentials; ambient genes not removed (§8) |
+| ranking, eval | Code done (Batuhan) | `gene_table.csv`, `submission_1.csv` (draft, built before the final inputs) | `s1_fallback()` fixed for pandas 3 |
+| rationale | Draft (Seoyeon) | `results/submissions/rationale_1.md` | `[TBD]` slots wait for ranking, §7 and S3 |
+
 Replication so far (inflamed vs healthy): 114 fibroblast genes and 806 macrophage genes replicate in both cohorts. Early signals: OSMR up in fibroblasts (replicates); OSM up in S100A8/9+ monocytes; IL1B, CXCL9, FCGR1A, FCGR3A up in macrophages; CXCL1, CXCL6, PDPN, STAT1 up in fibroblasts; IL1R1 on inflamed fibroblasts.
 
 **Traps:**
@@ -123,8 +138,9 @@ Every source writes its main file `results/<stage>/<stage>.csv` with `common.wri
 - *Submission 2 rerun:* pseudobulk per donor × label, ≥ 10 cells, ≥ 10 donors per arm; design `~ n_genes_mean + sex + age_binned_10 + chip_version + condition`; score = `|shrunken log2FC| × min(10, −log10 padj)`, same direction rule.
 - Up and down genes both count; store direction.
 - **Seeds:** the 200 highest-scoring genes among those that replicate (padj < 0.05 in both cohorts, same direction).
+- *Status (28 Nov):* `results/s1_de/s1_de.csv` built by `src/s1_de/run.py` from the Sub 2 rerun (fibroblasts, CD163-lo/-hi, ITGA4⁺; the CXCL9/10⁺ and monocyte runs had < 10 healthy donors). Seeds are restricted to U. The 66 ambient genes are untested. `chip_version` is confounded with condition (chip-b donors are all inflamed); a five-design check showed the current design matches dropping those donors (29 vs 31 replicating fibroblast genes), so it is kept. Details: `results/s1_de/README.md`.
 
-**S2 myeloid states · Dae · Should.** Per donor, share of S100A8/9+ monocytes, SOD2+ monocytes and CXCL9/10+ macrophages among all macrophages + monocytes; inflamed vs healthy, Wilcoxon. Markers: pseudobulk DE of each state vs CD163-hi/lo macrophages in the same donors. Score = expansion effect × marker log2FC (best state). **Seeds:** top 50 markers. Brings in IL1B, OSM, TREM1-type genes.
+**S2 myeloid states · Dae · Should.** Per donor, share of S100A8/9+ monocytes, SOD2+ monocytes and CXCL9/10+ macrophages among all macrophages + monocytes; inflamed vs healthy, Wilcoxon. Markers: pseudobulk DE of each state vs CD163-hi/lo macrophages in the same donors. Score = expansion effect × marker log2FC (best state). **Seeds:** top 50 markers. Brings in IL1B, OSM, TREM1-type genes. *Status (28 Nov):* done; seeds are the top 50 in U. **Ambient rule:** a gene gets no score from a state if it is one of the 66 ambient genes, or if its CPM in a non-myeloid lineage is ≥ 20× its CPM in that state (7,977 gene–state pairs). The "S100A8/9⁺" and "SOD2⁺" monocyte labels carry a neutrophil profile, so the rationale calls them inflammatory cells with a neutrophil profile. Myeloid-to-myeloid ambient RNA is an open issue. Details: `src/s2_states/README.md`.
 
 **S4 ligand–receptor · Seoyeon · Must · first version done (28 Nov).** Pairs: `external/s4_signalling/lr_pairs.csv`, 3,058 pairs = LIANA consensus confirmed by ≥ 2 curated resources ∪ CellPhoneDB v5.0.0, minus 721 definitely neuronal pairs (glutamate/GABA/glycine, synapse organisers; the atlas has no neurons). Senders all 57 labels → receivers the focus labels, and the reverse. Per donor × label **pseudobulk** log-CP10k (counts summed, then normalised; per-cell means were inflated by deeper inflamed cells); donors need **≥ 5 cells** of both labels (non-focus labels have ~8 healthy cells per donor, so 10 would drop 18 of 50 senders). **Expression filter:** ligand detected in ≥ 5% of sender cells and receptor in ≥ 5% of receiver cells, in either arm. **Ambient rule:** the 66 ambient-flagged genes (`results/de/de_summary.csv`) cannot pass the filter when measured in a focus label (contamination there), only in their own cell types. Signal = `sqrt(ligand × receptor)`; complexes use the lowest subunit. Inflamed vs healthy across donors (≥ 10 per arm), Wilcoxon, BH. Rationale and run results: `src/s4_signalling/README.md`, `external/s4_signalling/SOURCE.md`. Each gene takes its best pair: score = −log10 p of that pair, direction = sign, context = pair and role (ligand/receptor). **Seeds:** genes of pairs with BH < 0.1, top 100. This is how TNF, TNFSF15, MADCAM1 and OSM→OSMR enter.
 
@@ -149,7 +165,7 @@ Every source writes its main file `results/<stage>/<stage>.csv` with `common.wri
 - Say "Geneformer-predicted shift toward a healthy-like state", not "simulated treatment".
 ---
 
-## 5. Network propagation · Seoyeon · Should
+## 5. Network propagation · Seoyeon · Should · done (28 Nov)
 
 One random walk with restart (RWR) **per source** (S1, S2, S4, S5), each spreading that source's evidence over the protein network.
 
@@ -157,6 +173,13 @@ One random walk with restart (RWR) **per source** (S1, S2, S4, S5), each spreadi
 - **Walk:** p₀ = equal weight over the source's seeds; iterate p ← (1 − r) W p + r p₀ to convergence, restart r = 0.5. ~20 lines with `scipy.sparse`.
 - **Hub correction:** 1,000 random seed sets per source, same size, seeds drawn from the same STRING degree bins (10 quantile bins), fixed random seed. z_k(g) = (p_k(g) − μ_null(g)) / σ_null(g). Run all null restart vectors as one sparse matrix product.
 - **Output:** z₁, z₂, z₄, z₅ per gene, plus degree. Report Spearman ρ(final evidence score, degree); a strong positive ρ means hub bias remains.
+- **Result (28 Nov):**
+  - Graph: s ≥ 0.7 (no fallback needed), 11,199 genes (9,664 in U), 88,556 edges, 271 hubs removed.
+  - Seeds in the graph: S1 137/200, S2 29/50, S4 96/100, S5 122/150.
+  - ρ(z, degree) is −0.38 to −0.66, so hubs are not favoured.
+  - The network adds 418–670 genes per source to the top 5% of U, so each source now supports about 1,170–1,430 genes. Among them it reaches TNF, TNFSF15, MADCAM1, IL23R, OSM, OSMR, JAK1, TYK2 and ITGA4/B7.
+  - S3 is not walked (direct percentile only).
+  - Tests: `tests/test_network.py` (graph, RWR exact solution, degree-matched null, output, reproducibility).
 
 ---
 
@@ -295,6 +318,8 @@ ibd-target-ranker-hack-2026/
 │   ├── ranking/                    Batuhan   run.py (rank + submission), learned.py (Could)
 │   └── eval/                       Batuhan   run.py (§7 test), check_submission.py (§9)
 │
+├── tests/                          tests per stage, e.g. test_network.py (run: python -m tests.test_network, or pytest)
+│
 ├── external/                       input data per stage (each folder has SOURCE.md)
 │   ├── universe/                   Ensembl BioMart, HGNC
 │   ├── s4_signalling/              LIANA consensus ligand–receptor pairs
@@ -410,6 +435,9 @@ Intermediate files inside a stage folder are free-form: only the owner reads the
 - A schema change goes through the contract table first (edit PLAN.md, tell the team), then the code.
 - Every new external file gets a line in that stage's `SOURCE.md` before it is used.
 - One branch per person (`dae/…`, `batuhan/…`, `seoyeon/…`, `pat/…`); merge into `main` in small commits; merge `origin/main` before you start each block.
+- **Tests** go in `tests/test_<stage>.py` and must run without pytest (`python -m tests.test_<stage>`); tests that need git-ignored files skip when those files are missing.
+- **Ambient rule (all expression-based stages):** the 66 genes flagged `ambient` in `results/de/de_summary.csv` are contamination when measured inside focus cells. S1 leaves them untested, S2 and S4 ignore them in focus cells, and the filters do not remove them (§8).
+- **No dependency file yet.** Versions differ between laptops: the project `.venv` has pandas 3.1, and `pydeseq2` 0.7 needs Python ≥ 3.12. Write code that runs on pandas 2 and 3.
 
 **Saturday**
 - [ ] **17:30** Agree this plan. Ask staff the §12 questions. Everyone merges `origin/main`.
@@ -424,6 +452,22 @@ Intermediate files inside a stage folder are free-form: only the owner reads the
 - [ ] **10:30** Final rationale. **11:00 Submission 2.**
 
 Submission 2 = Submission 1 + whatever Should/Could items passed their checks. If S3 fails its gates or is incomplete, it is dropped as a source, and the rationale says so honestly.
+
+**Now, before S3 (all inputs except S3 are final):**
+- [ ] **Batuhan:** rerun `python -m src.ranking.run` and `python -m src.eval.run` on the final S1, S2, S4, S5, network and filters. Report the §7 test and the §9 checks, including ρ(final evidence score, degree).
+- [ ] **Seoyeon:** mechanism tags and diversity cap (§6.2) on the current top ~300. Fill the rationale `[TBD]` slots that do not depend on S3 (network ρ, §7 numbers, mechanisms).
+
+**After S3 lands (checklist, by Sunday 08:30):**
+1. **S3 owners (Pat, Dae, Batuhan):** merge the three blocks into `results/s3_geneformer/s3_geneformer.csv` with `write_result` (one row per atlas gene; contract `ensembl_id, symbol, tested, delta, z, ci_low, passed`). Record the gates in `results/s3_geneformer/README.md`: donor-grouped AUROC ≥ 0.65, ≥ 95% of edited cells keep their identity, coverage of U. **If a gate fails or U is not fully covered, S3 is not merged as a source.**
+2. **Review (Seoyeon, as for S1/S2):**
+   - the contract and coverage of U;
+   - that null genes and seeds are not filter-removed genes;
+   - **the ambient rule**: knockouts of the 66 ambient genes in fibroblasts measure contamination, so their S3 score should be blank;
+   - how many genes pass, and whether OSMR and IL1R1 (positive controls) do.
+3. **Batuhan:** rerun the ranking and eval with S3 (direct percentile only; no network walk for S3). Report §9 leave-one-source-out, including **how many top-100 genes change without S3**, and the §7 test.
+4. **Seoyeon:** rerun the diversity cap on the new top ~300. Fill the remaining rationale `[TBD]` slots: S3 AUROC, genes passed, top-100 change without S3, OSMR's S3 result and final rank.
+5. **Batuhan:** export check (`check_submission.py`: 100 unique genes, `rank,gene`), then write `submission_2.csv`.
+6. **Everyone:** freeze the list at 09:30; final rationale at 10:30; **Submission 2 at 11:00**.
 
 ---
 
