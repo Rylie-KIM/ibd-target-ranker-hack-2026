@@ -1,13 +1,13 @@
 # results/s4_signalling
 
-Written by `python -m src.s4_signalling.run` on 2026-11-28 19:05 (29s).
+Written by `python -m src.s4_signalling.run` on 2026-11-28 20:05 (3s).
 
 Settings: MIN_CELLS=5, MIN_DONORS=10, MIN_DETECT=0.05, SEED_FDR=0.1, N_SEEDS=100; arms ('Healthy', 'CD_inflamed'); all cohorts.
 
 - Pair list: 3,058 pairs, 1,326 genes found in the atlas
 - Cell-type pairs: 749; skipped for < 10 donors per arm: 266; tested: 483
-- Tests (pair x sender x receiver after the expression filter): 79,389; BH < 0.1: 38,873
-- Genes scored: 808; seeds: 100
+- Tests (pair x sender x receiver after the expression filter): 78,577; BH < 0.1: 38,293
+- Genes scored: 805; seeds: 100
 
 Files: `s4_signalling.csv` (main file), `pair_tests_sig.csv` (tests with BH < 0.1), `donor_cell_counts.csv`, `key_gene_detection.csv`. All tests: `data/cache/s4_pair_tests.csv.gz` (git-ignored).
 

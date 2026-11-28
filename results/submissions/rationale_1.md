@@ -5,7 +5,7 @@
 **Data.**
 - We used the IBDverse terminal-ileum atlas: 343 donors (232 healthy, 47 Crohn's uninflamed, 64 Crohn's inflamed), one biopsy each, split into a Discovery and a Replication cohort.
 - **The donor, not the cell, is the unit of analysis.**
-  - Differential expression is pseudobulk per donor and cell type, inflamed vs healthy, in fibroblasts, four macrophage subtypes and monocytes. 114 fibroblast and 806 macrophage genes replicate in both cohorts.
+  - Differential expression is pseudobulk per donor and cell type, inflamed vs healthy, adjusted for sex, age, 10x chip and genes detected per cell. It covers fibroblasts and three macrophage subtypes (CD163-lo, CD163-hi, ITGA4⁺). 29 fibroblast and 539 macrophage genes replicate in both cohorts.
   - Inflammatory monocytes and CXCL9/10⁺ macrophages barely exist in healthy tissue, so we scored their expansion and markers instead of within-type DE. S100A8/9⁺ monocytes grow from 561 cells in healthy to 10,436 in inflamed tissue.
   - Cell–cell signalling: 3,058 curated ligand–receptor pairs between all 57 cell types and the focus cells, compared across donors.
   - IBD genetics from Open Targets (genetic evidence only, never its drug-based scores).

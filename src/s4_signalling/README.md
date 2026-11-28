@@ -202,6 +202,28 @@ SLURP1→CHRNA7 is also kept: an epithelial ligand acting on a macrophage nicoti
 
 **Note for the ranking (Batuhan).** S4 scores only about 800 genes. In the evidence ranking a source "supports" a gene in the top 5% of U (PLAN §6.1), and 5% of U may be about as many genes as S4 scores at all. If so, almost every S4-scored gene counts as support, so which genes pass the filter matters more than their order. Check this once U exists.
 
+## Ambient rule (28 Nov, review of S1/S4/S5)
+
+**Problem.** The 66 genes flagged `ambient` in `results/de/de_summary.csv` are at least 20× higher in another lineage than in the focus cells. RNA from the cells that really make them, for example antibody RNA from plasma cells, floats into the focus-cell droplets. Measured **inside fibroblasts or macrophages**, their signal is contamination. Measured in their own cell types, it is real.
+
+**What happened.** S4 had no rule for this, and 5 genes got their best S4 test from contamination inside a focus cell:
+- CD2, a seed, measured in ITGA4⁺ macrophages;
+- CDH1 and CD22, also in ITGA4⁺ macrophages;
+- CD96 and CATSPERB, in fibroblasts.
+
+**Rule.** A pair whose ligand (or receptor) contains an ambient gene cannot pass the expression filter when the sender (or receiver) is a focus label. In every other label it is tested as usual. Code: `ambient_genes()` and the `lig_pass` / `rec_pass` masks in `run.py`.
+
+**Effect.**
+- Scored genes go from 808 to 805 (lost: CATSPER2, CATSPERB, CCR4).
+- Seeds: CD2 and CD58 out, CD38 and EPHA4 in.
+- The remaining ambient genes are now measured in their own cell types: CD2 in plasma cells, CDH1 in enterocytes, CD6 in T cells, CCL5 in B cells.
+
+**Same rule elsewhere.**
+- **S1** measures only focus cells, so all 66 genes should have their DE evidence set to 0. The ranking's S1 fallback (first-pass DE) already drops them; Dae's rerun (`origin/DE`) does not yet.
+- **S2** also measures focus cells and needs the same rule.
+- S5 uses no expression.
+- The filters stage does not remove these genes (PLAN §8).
+
 ## No train/test split, and why
 
 S4 fits no model: it compares two groups of donors with a statistical test, so there is nothing to train and nothing to overfit in the machine-learning sense. Its safeguards are:
