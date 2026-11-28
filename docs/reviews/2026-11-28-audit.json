@@ -1,0 +1,1419 @@
+{
+  "shape": [
+    300000,
+    33538
+  ],
+  "donors": 343,
+  "labels": 57,
+  "layers": [],
+  "obsm": [],
+  "unique_ensembl_ids": true,
+  "unique_symbols": true,
+  "var_fields": [
+    "gene_ids",
+    "feature_types"
+  ],
+  "donor_metadata_consistent": true,
+  "cohort_donors": [
+    {
+      "cohort": "Discovery",
+      "condition": "Healthy",
+      "donors": 114
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "CD_uninflamed",
+      "donors": 28
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "CD_inflamed",
+      "donors": 29
+    },
+    {
+      "cohort": "Replication",
+      "condition": "Healthy",
+      "donors": 118
+    },
+    {
+      "cohort": "Replication",
+      "condition": "CD_uninflamed",
+      "donors": 19
+    },
+    {
+      "cohort": "Replication",
+      "condition": "CD_inflamed",
+      "donors": 35
+    }
+  ],
+  "donor_chip": [
+    {
+      "cohort": "Discovery",
+      "condition": "Healthy",
+      "chip_version": "NA",
+      "donors": 3
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "Healthy",
+      "chip_version": "chip-g",
+      "donors": 111
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "CD_uninflamed",
+      "chip_version": "chip-b",
+      "donors": 2
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "CD_uninflamed",
+      "chip_version": "chip-g",
+      "donors": 26
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "CD_inflamed",
+      "chip_version": "chip-b",
+      "donors": 6
+    },
+    {
+      "cohort": "Discovery",
+      "condition": "CD_inflamed",
+      "chip_version": "chip-g",
+      "donors": 23
+    },
+    {
+      "cohort": "Replication",
+      "condition": "Healthy",
+      "chip_version": "NA",
+      "donors": 3
+    },
+    {
+      "cohort": "Replication",
+      "condition": "Healthy",
+      "chip_version": "chip-b",
+      "donors": 2
+    },
+    {
+      "cohort": "Replication",
+      "condition": "Healthy",
+      "chip_version": "chip-g",
+      "donors": 113
+    },
+    {
+      "cohort": "Replication",
+      "condition": "CD_uninflamed",
+      "chip_version": "chip-b",
+      "donors": 1
+    },
+    {
+      "cohort": "Replication",
+      "condition": "CD_uninflamed",
+      "chip_version": "chip-g",
+      "donors": 18
+    },
+    {
+      "cohort": "Replication",
+      "condition": "CD_inflamed",
+      "chip_version": "chip-b",
+      "donors": 7
+    },
+    {
+      "cohort": "Replication",
+      "condition": "CD_inflamed",
+      "chip_version": "chip-g",
+      "donors": 28
+    }
+  ],
+  "focus_cells": 69005,
+  "focus_by_condition": [
+    {
+      "label": "Fibroblasts",
+      "condition": "Healthy",
+      "cells": 3698
+    },
+    {
+      "label": "Fibroblasts",
+      "condition": "CD_uninflamed",
+      "cells": 2060
+    },
+    {
+      "label": "Fibroblasts",
+      "condition": "CD_inflamed",
+      "cells": 1980
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "condition": "Healthy",
+      "cells": 333
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "condition": "CD_uninflamed",
+      "cells": 169
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "condition": "CD_inflamed",
+      "cells": 1871
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "condition": "Healthy",
+      "cells": 5411
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "condition": "CD_uninflamed",
+      "cells": 2768
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "condition": "CD_inflamed",
+      "cells": 3157
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "condition": "Healthy",
+      "cells": 8871
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "condition": "CD_uninflamed",
+      "cells": 4294
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "condition": "CD_inflamed",
+      "cells": 7178
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "condition": "Healthy",
+      "cells": 3098
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "condition": "CD_uninflamed",
+      "cells": 2516
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "condition": "CD_inflamed",
+      "cells": 6684
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "condition": "Healthy",
+      "cells": 561
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "condition": "CD_uninflamed",
+      "cells": 1499
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "condition": "CD_inflamed",
+      "cells": 10436
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "condition": "Healthy",
+      "cells": 162
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "condition": "CD_uninflamed",
+      "cells": 208
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "condition": "CD_inflamed",
+      "cells": 2051
+    }
+  ],
+  "discovery_designs": [
+    {
+      "label": "Fibroblasts",
+      "min_cells": 10,
+      "donors": {
+        "Healthy": 50,
+        "CD_inflamed": 22,
+        "CD_uninflamed": 21
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Fibroblasts",
+      "min_cells": 20,
+      "donors": {
+        "Healthy": 30,
+        "CD_inflamed": 15,
+        "CD_uninflamed": 14
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "min_cells": 10,
+      "donors": {
+        "Healthy": 90,
+        "CD_uninflamed": 27,
+        "CD_inflamed": 25
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "min_cells": 20,
+      "donors": {
+        "Healthy": 65,
+        "CD_uninflamed": 24,
+        "CD_inflamed": 24
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "min_cells": 10,
+      "donors": {
+        "Healthy": 72,
+        "CD_uninflamed": 26,
+        "CD_inflamed": 25
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "min_cells": 20,
+      "donors": {
+        "Healthy": 44,
+        "CD_uninflamed": 23,
+        "CD_inflamed": 18
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "min_cells": 10,
+      "donors": {
+        "Healthy": 43,
+        "CD_uninflamed": 26,
+        "CD_inflamed": 26
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "min_cells": 20,
+      "donors": {
+        "CD_inflamed": 23,
+        "Healthy": 21,
+        "CD_uninflamed": 17
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "min_cells": 10,
+      "donors": {
+        "CD_inflamed": 12,
+        "CD_uninflamed": 3,
+        "Healthy": 2
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "min_cells": 20,
+      "donors": {
+        "CD_inflamed": 3,
+        "Healthy": 2,
+        "CD_uninflamed": 1
+      },
+      "rank": 6,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": false
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "min_cells": 10,
+      "donors": {
+        "CD_inflamed": 20,
+        "CD_uninflamed": 9,
+        "Healthy": 3
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "min_cells": 20,
+      "donors": {
+        "CD_inflamed": 18,
+        "CD_uninflamed": 4,
+        "Healthy": 2
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "min_cells": 10,
+      "donors": {
+        "CD_inflamed": 6,
+        "CD_uninflamed": 3,
+        "Healthy": 2
+      },
+      "rank": 7,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-b",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "min_cells": 20,
+      "donors": {
+        "CD_inflamed": 5,
+        "CD_uninflamed": 2,
+        "Healthy": 1
+      },
+      "rank": 6,
+      "columns": [
+        "sex_male",
+        "chip_version_chip-g",
+        "condition_CD_uninflamed",
+        "condition_Healthy",
+        "age",
+        "intercept"
+      ],
+      "full_rank": true
+    }
+  ],
+  "references": {
+    "ot_genes": 298,
+    "ot_selective": 125,
+    "ot_selective_phase2": 114,
+    "trial_drugs": 292,
+    "trial_genes": 173,
+    "new_trial_genes": 44,
+    "industry": 205,
+    "industry_mapped": 115,
+    "industry_phase2": 146,
+    "industry_phase2_mapped": 102,
+    "drug_columns": [
+      "drug",
+      "status",
+      "aliases",
+      "targets",
+      "source",
+      "evidence",
+      "best_ibd_trial_phase",
+      "industry_sponsored",
+      "n_trials_max_alias",
+      "first_trial_start",
+      "chembl_status",
+      "example_raw"
+    ],
+    "gene_columns": [
+      "gene",
+      "best_ibd_trial_phase",
+      "n_drugs",
+      "drugs",
+      "sources",
+      "first_trial_start",
+      "in_open_targets_list",
+      "open_targets_stage"
+    ],
+    "manual_entries": 43,
+    "manual_no_url": 43
+  },
+  "reference_examples": [
+    {
+      "drug": "FILGOTINIB",
+      "status": "mapped",
+      "aliases": "GLPG0634;GS-6034;filgotinib",
+      "targets": "JAK1;JAK2;JAK3;TYK2",
+      "source": "ChEMBL",
+      "evidence": "FILGOTINIB: Tyrosine-protein kinase JAK1 inhibitor; Tyrosine-protein kinase JAK2 inhibitor; Tyrosine-protein kinase JAK3 inhibitor; Tyrosine-protein kinase TYK2 inhibitor",
+      "best_ibd_trial_phase": 3.0,
+      "industry_sponsored": true,
+      "n_trials_max_alias": 2,
+      "first_trial_start": "2022-07-26",
+      "chembl_status": "mapped",
+      "example_raw": "Filgotinib"
+    },
+    {
+      "drug": "PRUCALOPRIDE",
+      "status": "mapped",
+      "aliases": "prucalopride;resolol",
+      "targets": "HTR4",
+      "source": "ChEMBL",
+      "evidence": "PRUCALOPRIDE: Serotonin 4 (5-HT4) receptor agonist",
+      "best_ibd_trial_phase": 3.0,
+      "industry_sponsored": false,
+      "n_trials_max_alias": 1,
+      "first_trial_start": "2023-02-01",
+      "chembl_status": "mapped,not_in_chembl",
+      "example_raw": "prucalopride"
+    },
+    {
+      "drug": "TOFACITINIB",
+      "status": "mapped",
+      "aliases": "XELJANZ;tofacitinib",
+      "targets": "JAK1;JAK2;JAK3;TYK2",
+      "source": "ChEMBL",
+      "evidence": "TOFACITINIB: Janus Kinase (JAK) inhibitor",
+      "best_ibd_trial_phase": 3.0,
+      "industry_sponsored": true,
+      "n_trials_max_alias": 5,
+      "first_trial_start": "2021-06-01",
+      "chembl_status": "mapped",
+      "example_raw": "Tofacitinib 10 MG [Xeljanz]"
+    },
+    {
+      "drug": "TULISOKIBART",
+      "status": "mapped",
+      "aliases": "MK-7240;PRA023;tulisokibart",
+      "targets": "TNFSF15",
+      "source": "KEGG",
+      "evidence": "D12760 Tulisokibart (USAN/INN): TNFSF15 [HSA:9966] [KO:K05478]",
+      "best_ibd_trial_phase": 3.0,
+      "industry_sponsored": true,
+      "n_trials_max_alias": 6,
+      "first_trial_start": "2021-07-14",
+      "chembl_status": "in_chembl_no_target,not_in_chembl",
+      "example_raw": "IV Tulisokibart"
+    },
+    {
+      "drug": "UPADACITINIB HEMIHYDRATE",
+      "status": "mapped",
+      "aliases": "ABT-494;RINVOQ;upadacitinib",
+      "targets": "JAK1;JAK2;JAK3;TYK2",
+      "source": "ChEMBL",
+      "evidence": "UPADACITINIB HEMIHYDRATE: Tyrosine-protein kinase JAK1 inhibitor; Tyrosine-protein kinase JAK2 inhibitor; Tyrosine-protein kinase JAK3 inhibitor; Tyrosine-protein kinase TYK2 inhibitor",
+      "best_ibd_trial_phase": 3.0,
+      "industry_sponsored": true,
+      "n_trials_max_alias": 9,
+      "first_trial_start": "2018-03-21",
+      "chembl_status": "mapped",
+      "example_raw": "Upadacitinib"
+    },
+    {
+      "drug": "CABOZANTINIB",
+      "status": "mapped",
+      "aliases": "cabozantinib",
+      "targets": "KDR;MET",
+      "source": "ChEMBL",
+      "evidence": "CABOZANTINIB: Hepatocyte growth factor receptor inhibitor; Vascular endothelial growth factor receptor 2 inhibitor",
+      "best_ibd_trial_phase": 1.0,
+      "industry_sponsored": false,
+      "n_trials_max_alias": 1,
+      "first_trial_start": "2019-07-16",
+      "chembl_status": "mapped",
+      "example_raw": "Cabozantinib"
+    },
+    {
+      "drug": "CAFFEINE",
+      "status": "mapped",
+      "aliases": "caffeine",
+      "targets": "ADORA1;ADORA2A;ADORA2B;ADORA3",
+      "source": "ChEMBL",
+      "evidence": "CAFFEINE: Adenosine receptor antagonist",
+      "best_ibd_trial_phase": 1.0,
+      "industry_sponsored": true,
+      "n_trials_max_alias": 2,
+      "first_trial_start": "2018-02-02",
+      "chembl_status": "mapped",
+      "example_raw": "Caffeine"
+    },
+    {
+      "drug": "CIZUTAMIG",
+      "status": "mapped",
+      "aliases": "cizutamig",
+      "targets": "CD3E;TNFRSF17",
+      "source": "KEGG",
+      "evidence": "D13214 Cizutamig (USAN/INN): TNFRSF17 (BCMA, CD269) [HSA:608] [KO:K05153] | CD3E [HSA:916] [KO:K06451]",
+      "best_ibd_trial_phase": 0.5,
+      "industry_sponsored": false,
+      "n_trials_max_alias": 1,
+      "first_trial_start": "2026-01",
+      "chembl_status": "in_chembl_no_target",
+      "example_raw": "cizutamig"
+    }
+  ],
+  "matrix_nnz": 908402738,
+  "window_raw_detection": [
+    {
+      "label": "Fibroblasts",
+      "median_detected": 3134.5,
+      "above2048_fraction": 0.7090909090909091,
+      "above4096_fraction": 0.3085858585858586
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "median_detected": 601.0,
+      "above2048_fraction": 0.030509891334633603,
+      "above4096_fraction": 0.007522986904430203
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "median_detected": 4433.0,
+      "above2048_fraction": 0.8346531517263225,
+      "above4096_fraction": 0.5495723788406716
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "median_detected": 4234.0,
+      "above2048_fraction": 0.8713345302214243,
+      "above4096_fraction": 0.5326152004787552
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "median_detected": 2466.0,
+      "above2048_fraction": 0.6440406199893105,
+      "above4096_fraction": 0.11491181186531267
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "median_detected": 437.0,
+      "above2048_fraction": 0.003641241855116903,
+      "above4096_fraction": 0.0
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "median_detected": 362.0,
+      "above2048_fraction": 0.0014627011214041932,
+      "above4096_fraction": 0.0
+    }
+  ],
+  "detection": [
+    {
+      "label": "Macrophages CD163-hi",
+      "condition": "CD_inflamed",
+      "cells": 3157,
+      "TNF": 0.197656,
+      "TNFSF15": 0.149509,
+      "OSM": 0.012987,
+      "OSMR": 0.008869,
+      "IL23A": 0.013621,
+      "IL12B": 0.004751,
+      "IL23R": 0.008869,
+      "ITGA4": 0.847957
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "condition": "CD_inflamed",
+      "cells": 6684,
+      "TNF": 0.160682,
+      "TNFSF15": 0.066727,
+      "OSM": 0.028875,
+      "OSMR": 0.009276,
+      "IL23A": 0.016308,
+      "IL12B": 0.000299,
+      "IL23R": 0.018402,
+      "ITGA4": 0.908737
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "condition": "CD_inflamed",
+      "cells": 7178,
+      "TNF": 0.019922,
+      "TNFSF15": 0.009752,
+      "OSM": 0.00209,
+      "OSMR": 0.000418,
+      "IL23A": 0.000836,
+      "IL12B": 0.000836,
+      "IL23R": 0.00209,
+      "ITGA4": 0.181527
+    },
+    {
+      "label": "Fibroblasts",
+      "condition": "CD_inflamed",
+      "cells": 1980,
+      "TNF": 0.014141,
+      "TNFSF15": 0.159091,
+      "OSM": 0.00404,
+      "OSMR": 0.514141,
+      "IL23A": 0.003535,
+      "IL12B": 0.0,
+      "IL23R": 0.013636,
+      "ITGA4": 0.173737
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "condition": "CD_inflamed",
+      "cells": 1871,
+      "TNF": 0.301978,
+      "TNFSF15": 0.030465,
+      "OSM": 0.202565,
+      "OSMR": 0.008017,
+      "IL23A": 0.057189,
+      "IL12B": 0.010155,
+      "IL23R": 0.021379,
+      "ITGA4": 0.407269
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "condition": "CD_inflamed",
+      "cells": 10436,
+      "TNF": 0.012361,
+      "TNFSF15": 0.000767,
+      "OSM": 0.149003,
+      "OSMR": 0.000383,
+      "IL23A": 0.000383,
+      "IL12B": 0.0,
+      "IL23R": 0.001533,
+      "ITGA4": 0.020218
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "condition": "CD_inflamed",
+      "cells": 2051,
+      "TNF": 0.041443,
+      "TNFSF15": 0.014139,
+      "OSM": 0.241833,
+      "OSMR": 0.000488,
+      "IL23A": 0.000488,
+      "IL12B": 0.0,
+      "IL23R": 0.0,
+      "ITGA4": 0.005851
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "condition": "CD_uninflamed",
+      "cells": 2516,
+      "TNF": 0.164149,
+      "TNFSF15": 0.069555,
+      "OSM": 0.011129,
+      "OSMR": 0.008347,
+      "IL23A": 0.019475,
+      "IL12B": 0.000795,
+      "IL23R": 0.022655,
+      "ITGA4": 0.883545
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "condition": "CD_uninflamed",
+      "cells": 169,
+      "TNF": 0.272189,
+      "TNFSF15": 0.053254,
+      "OSM": 0.159763,
+      "OSMR": 0.0,
+      "IL23A": 0.08284,
+      "IL12B": 0.029586,
+      "IL23R": 0.023669,
+      "ITGA4": 0.532544
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "condition": "CD_uninflamed",
+      "cells": 2768,
+      "TNF": 0.206286,
+      "TNFSF15": 0.126445,
+      "OSM": 0.005058,
+      "OSMR": 0.013728,
+      "IL23A": 0.013006,
+      "IL12B": 0.005419,
+      "IL23R": 0.009754,
+      "ITGA4": 0.875
+    },
+    {
+      "label": "Fibroblasts",
+      "condition": "CD_uninflamed",
+      "cells": 2060,
+      "TNF": 0.005825,
+      "TNFSF15": 0.114078,
+      "OSM": 0.000485,
+      "OSMR": 0.357282,
+      "IL23A": 0.001456,
+      "IL12B": 0.000485,
+      "IL23R": 0.005825,
+      "ITGA4": 0.183495
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "condition": "CD_uninflamed",
+      "cells": 4294,
+      "TNF": 0.017699,
+      "TNFSF15": 0.009548,
+      "OSM": 0.001397,
+      "OSMR": 0.0,
+      "IL23A": 0.001397,
+      "IL12B": 0.001164,
+      "IL23R": 0.001863,
+      "ITGA4": 0.198184
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "condition": "CD_uninflamed",
+      "cells": 1499,
+      "TNF": 0.013342,
+      "TNFSF15": 0.002001,
+      "OSM": 0.144763,
+      "OSMR": 0.0,
+      "IL23A": 0.001334,
+      "IL12B": 0.0,
+      "IL23R": 0.0,
+      "ITGA4": 0.019346
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "condition": "CD_uninflamed",
+      "cells": 208,
+      "TNF": 0.115385,
+      "TNFSF15": 0.0,
+      "OSM": 0.293269,
+      "OSMR": 0.0,
+      "IL23A": 0.004808,
+      "IL12B": 0.0,
+      "IL23R": 0.0,
+      "ITGA4": 0.009615
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "condition": "Healthy",
+      "cells": 5411,
+      "TNF": 0.161892,
+      "TNFSF15": 0.089078,
+      "OSM": 0.000739,
+      "OSMR": 0.007947,
+      "IL23A": 0.00961,
+      "IL12B": 0.004805,
+      "IL23R": 0.003696,
+      "ITGA4": 0.857328
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "condition": "Healthy",
+      "cells": 3098,
+      "TNF": 0.168496,
+      "TNFSF15": 0.074887,
+      "OSM": 0.005165,
+      "OSMR": 0.008715,
+      "IL23A": 0.016139,
+      "IL12B": 0.000323,
+      "IL23R": 0.013557,
+      "ITGA4": 0.891543
+    },
+    {
+      "label": "Fibroblasts",
+      "condition": "Healthy",
+      "cells": 3698,
+      "TNF": 0.005408,
+      "TNFSF15": 0.106274,
+      "OSM": 0.0,
+      "OSMR": 0.309627,
+      "IL23A": 0.001893,
+      "IL12B": 0.00027,
+      "IL23R": 0.004597,
+      "ITGA4": 0.204164
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "condition": "Healthy",
+      "cells": 8871,
+      "TNF": 0.012513,
+      "TNFSF15": 0.007102,
+      "OSM": 0.000338,
+      "OSMR": 0.000338,
+      "IL23A": 0.001015,
+      "IL12B": 0.002367,
+      "IL23R": 0.001015,
+      "ITGA4": 0.182054
+    },
+    {
+      "label": "Monocytes S100A8/9+",
+      "condition": "Healthy",
+      "cells": 561,
+      "TNF": 0.030303,
+      "TNFSF15": 0.001783,
+      "OSM": 0.035651,
+      "OSMR": 0.0,
+      "IL23A": 0.001783,
+      "IL12B": 0.001783,
+      "IL23R": 0.0,
+      "ITGA4": 0.035651
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "condition": "Healthy",
+      "cells": 333,
+      "TNF": 0.306306,
+      "TNFSF15": 0.108108,
+      "OSM": 0.036036,
+      "OSMR": 0.003003,
+      "IL23A": 0.012012,
+      "IL12B": 0.012012,
+      "IL23R": 0.018018,
+      "ITGA4": 0.510511
+    },
+    {
+      "label": "Monocytes SOD2+",
+      "condition": "Healthy",
+      "cells": 162,
+      "TNF": 0.141975,
+      "TNFSF15": 0.0,
+      "OSM": 0.061728,
+      "OSMR": 0.0,
+      "IL23A": 0.0,
+      "IL12B": 0.0,
+      "IL23R": 0.0,
+      "ITGA4": 0.012346
+    }
+  ],
+  "tnf_top_inflamed": [
+    {
+      "label": "T cells CD4+ memory CXCR6+",
+      "fraction": 0.4179728317659352
+    },
+    {
+      "label": "B cells germinal centre/plasmablasts",
+      "fraction": 0.37319711538461536
+    },
+    {
+      "label": "ILCs",
+      "fraction": 0.3213885778275476
+    },
+    {
+      "label": "Macrophages CCL3/4+ CXCL9/10+",
+      "fraction": 0.3019775521111705
+    },
+    {
+      "label": "T cells CD4+ memory",
+      "fraction": 0.28213166144200624
+    },
+    {
+      "label": "B cells memory FCRL2+",
+      "fraction": 0.23824451410658307
+    }
+  ],
+  "syntax_checked": [
+    "scripts/explore_data.py",
+    "scripts/fetch_ot_targets.py",
+    "scripts/inspect_data.py",
+    "scripts/trial_targets/00_symbols.py",
+    "scripts/trial_targets/01_fetch_trials.py",
+    "scripts/trial_targets/02_tokenize.py",
+    "scripts/trial_targets/03_chembl.py",
+    "scripts/trial_targets/04_kegg.py",
+    "scripts/trial_targets/05_gsrs_kegg.py",
+    "scripts/trial_targets/06_kegg_by_name.py",
+    "scripts/trial_targets/07_merge.py"
+  ],
+  "dependency_versions": {
+    "anndata": "0.12.19",
+    "scanpy": "1.11.5",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "pydeseq2": "not installed",
+    "liana": "not installed",
+    "helical": "not installed",
+    "pytest": "not installed",
+    "formulaic": "1.2.2",
+    "scikit-learn": "1.9.1"
+  },
+  "data_sha256": "cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a",
+  "data_hash_matches_provenance": true,
+  "chip_g_designs": [
+    {
+      "label": "Fibroblasts",
+      "minimum_cells": 10,
+      "counts": {
+        "Healthy": 49,
+        "CD_uninflamed": 20,
+        "CD_inflamed": 17
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Fibroblasts",
+      "minimum_cells": 20,
+      "counts": {
+        "Healthy": 29,
+        "CD_uninflamed": 14,
+        "CD_inflamed": 11
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "minimum_cells": 10,
+      "counts": {
+        "Healthy": 87,
+        "CD_uninflamed": 25,
+        "CD_inflamed": 19
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-lo",
+      "minimum_cells": 20,
+      "counts": {
+        "Healthy": 62,
+        "CD_uninflamed": 22,
+        "CD_inflamed": 18
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "minimum_cells": 10,
+      "counts": {
+        "Healthy": 69,
+        "CD_uninflamed": 24,
+        "CD_inflamed": 20
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages CD163-hi",
+      "minimum_cells": 20,
+      "counts": {
+        "Healthy": 42,
+        "CD_uninflamed": 21,
+        "CD_inflamed": 16
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "minimum_cells": 10,
+      "counts": {
+        "Healthy": 41,
+        "CD_uninflamed": 24,
+        "CD_inflamed": 20
+      },
+      "full_rank": true
+    },
+    {
+      "label": "Macrophages ITGA4+",
+      "minimum_cells": 20,
+      "counts": {
+        "Healthy": 19,
+        "CD_inflamed": 17,
+        "CD_uninflamed": 15
+      },
+      "full_rank": true
+    }
+  ],
+  "reviewed_sources": [
+    {
+      "path": ".gitignore",
+      "bytes": 52,
+      "sha256": "46499d0a731616e4aeb6bee3dc6e2784f3b436af770e0e5123bea7d7f89cc217"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 19655,
+      "sha256": "b47175e259292866656739fdfadadfe4a0009aad46c177924be8d68ac5600b2e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 845,
+      "sha256": "b646784162615600e60baa004dd193d6f56f73da12ba9bf798dc5e1c415ddfab"
+    },
+    {
+      "path": "data/README_data_pack.md",
+      "bytes": 5993,
+      "sha256": "5d40dd73156ebd13defdab11d5120747aa780a6e2c2d6417ba6da3f4779a1c93"
+    },
+    {
+      "path": "docs/data_sources.md",
+      "bytes": 18964,
+      "sha256": "3241de4af2400d72af7135756b5a2e730a77fc09a22331d25ff0d41335069f2d"
+    },
+    {
+      "path": "docs/papers/krzak2026_natgenet_ibdverse.pdf",
+      "bytes": 2155628,
+      "sha256": "363c0d51b662133b09060846240213f81e06c797556eb85375179daaa2af0622"
+    },
+    {
+      "path": "docs/plan_review.md",
+      "bytes": 41289,
+      "sha256": "35ca3cb952ec0edfb75d43c7246566b952f588158fea02f7e390ccdf1798a650"
+    },
+    {
+      "path": "resources/ibd_trial_drug_targets.csv",
+      "bytes": 39795,
+      "sha256": "ad10379dfe58b731921afb179a0759f7d8b80092f3fe2f46a57e0724e0823428"
+    },
+    {
+      "path": "resources/ibd_trial_gene_targets.csv",
+      "bytes": 10665,
+      "sha256": "34aa5b741ce160d43ad1fd308c6cdf1b60577f88486ee1c124756c379c4556c0"
+    },
+    {
+      "path": "resources/ibd_trial_manual_map.json",
+      "bytes": 5553,
+      "sha256": "8fe1430891ea95c953bafc0aca18cb7dc576649297abad86ca97fbd4bdd9e2fb"
+    },
+    {
+      "path": "resources/ot_ibd_drug_targets.csv",
+      "bytes": 8646,
+      "sha256": "46d9c5f841eb808457f7672429b9568197b87ea72b2868ec32224e793164cc63"
+    },
+    {
+      "path": "scripts/explore_data.py",
+      "bytes": 3483,
+      "sha256": "88a2571befe555d6f597fd926eb9f85e9bde6952a3186ed1de0527cad9e1ad06"
+    },
+    {
+      "path": "scripts/fetch_ot_targets.py",
+      "bytes": 2371,
+      "sha256": "05fb8f21115ac1182da472c612a356171173f2e6b2322461be81bbbbefec2e52"
+    },
+    {
+      "path": "scripts/inspect_data.py",
+      "bytes": 1262,
+      "sha256": "3e0259e411b54a44bce86d4d6023687ae6cea416627021ba672a5f8727601e05"
+    },
+    {
+      "path": "scripts/trial_targets/00_symbols.py",
+      "bytes": 307,
+      "sha256": "6d2416e7a60fea9f76680d9e5e41acb4cef78ca3be52e09d700dc26e10db0005"
+    },
+    {
+      "path": "scripts/trial_targets/01_fetch_trials.py",
+      "bytes": 2590,
+      "sha256": "eb69a9511382a79cd744b529d197ea66446137431c683be6da2a68ba9a0949ab"
+    },
+    {
+      "path": "scripts/trial_targets/02_tokenize.py",
+      "bytes": 2476,
+      "sha256": "73c60773b238c1c1883249702196ea640f77e89d7ea328a1bc567f1d9de084ec"
+    },
+    {
+      "path": "scripts/trial_targets/03_chembl.py",
+      "bytes": 2503,
+      "sha256": "1d01c3a1c7759a5333b55a4c0ed948b176b9ae4ba4759cf20b7d27def5e41629"
+    },
+    {
+      "path": "scripts/trial_targets/04_kegg.py",
+      "bytes": 1614,
+      "sha256": "65b7be24b5e6f75c6552d614708409dbc4fddf2607ae53596e386d39ab25b5d0"
+    },
+    {
+      "path": "scripts/trial_targets/05_gsrs_kegg.py",
+      "bytes": 2704,
+      "sha256": "e14eef49efb7883362b6c49ad52aca5f7e81eae1b593d28dc71c765d0585ddeb"
+    },
+    {
+      "path": "scripts/trial_targets/06_kegg_by_name.py",
+      "bytes": 2154,
+      "sha256": "dee7cbc105e62e52fbd8d4b1d3364a47f07e8b3eeb8154dc94bb30a28a61c00c"
+    },
+    {
+      "path": "scripts/trial_targets/07_merge.py",
+      "bytes": 6417,
+      "sha256": "d88bf7316bcb251a3c53fc242eb8f99331218bf28cc471a290c63b0eeece77ee"
+    },
+    {
+      "path": "scripts/trial_targets/run.sh",
+      "bytes": 1254,
+      "sha256": "9c36358a4ba7d004312bb73c626f9f2f89076d6b6b6241ae8d0809df073083e9"
+    },
+    {
+      "path": "shared-docs/sy.plan.md",
+      "bytes": 62217,
+      "sha256": "fa659643d38e893b852722d5f8c8fa2d9501220e716d40a1bed0b4edbed8f556"
+    }
+  ],
+  "git": {
+    "branch": "pat",
+    "head": "184c8c382329ccd27788fec328c74533de9d066b",
+    "original_branch": "main",
+    "original_head": "82fbfae320c41080e0e3c699253c977c282f4fb4",
+    "origin": "https://github.com/Rylie-KIM/ibd-target-ranker-hack-2026.git",
+    "local_work_files_preserved": 21
+  },
+  "snapshot_notice": {
+    "date": "2026-11-28",
+    "timezone": "Europe/London",
+    "baseline_commit": "184c8c382329ccd27788fec328c74533de9d066b",
+    "scope": "Pre-consolidation local review; source hashes identify original files, not rewritten current docs. Prototype scripts and target CSV/JSON files are excluded from the documentation commit. Legacy target counts are not validated benchmark counts.",
+    "current_plan": "PLAN.md"
+  },
+  "documentation_integration_review": {
+    "date": "2026-11-28",
+    "local_branch": "pat",
+    "baseline_commit": "9d59920d80db2c75a7b85af446d91e53434f30c6",
+    "origin_pat_at_check": "184c8c382329ccd27788fec328c74533de9d066b",
+    "origin_main_at_check": "9d59920d80db2c75a7b85af446d91e53434f30c6",
+    "preserved_stash": "3eeec134e96b93940fa9e9aec35d1e0296d13355",
+    "new_commits_reviewed": [
+      "cbedd3696cd5f1514faa56c5ad6434b886885d04",
+      "3932cd2646439dd7e4a0cfb51b0840110b72e5b5",
+      "8da8f3fdb3b2dcfe71512bb4ef8b218eac07a88c",
+      "9d59920d80db2c75a7b85af446d91e53434f30c6"
+    ],
+    "colleague_sources": [
+      {
+        "path": "README.md",
+        "commit": "9d59920d80db2c75a7b85af446d91e53434f30c6",
+        "sha256": "3e26aa08f7a91d253adca9d807a3fb91380aef1cbe8b7b007a47f767d3c590ff"
+      },
+      {
+        "path": "shared-docs/sy.plan.md",
+        "commit": "9d59920d80db2c75a7b85af446d91e53434f30c6",
+        "sha256": "1cf8f564b1e05b86784bb26f5253fa68332310555419428cd323fac198d7d1b6"
+      },
+      {
+        "path": "shared-docs/batuhan.plan.md",
+        "commit": "9d59920d80db2c75a7b85af446d91e53434f30c6",
+        "sha256": "702812f32376953ed0cec3bcd2347ba11133b6f6a421dc121d82313f3ec3899a"
+      }
+    ],
+    "colleague_results_status": "Reported on another laptop; scripts/results absent from this checkout, pending handover verification. Prior replication exposure requires disclosure.",
+    "commit_or_push_performed": false
+  },
+  "authors_repository_review": {
+    "repository": "andersonlab/sc_ti_atlas",
+    "commit": "33711e15a3b673b1d2f4b75f8e60fb9f96c1802e",
+    "scope": "Static source/config review and bounded local metadata checks; no upstream pipeline execution.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/README.md",
+        "decoded_content_sha256": "dff7ad586253734d2492e92e33509e3f36e5eeb2e856e689b0f54395bbc8f6da",
+        "lines": 281
+      },
+      {
+        "path": "configs/dge/params__TI-fr005-case-control.yml",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/configs/dge/params__TI-fr005-case-control.yml",
+        "decoded_content_sha256": "0aa1efbf41eb2bd8618e63082911c834d2c1d2cef5c81e41c5325a4d4acb6a79",
+        "lines": 58
+      },
+      {
+        "path": "configs/dge/params__TI-fr005-cds_only.yml",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/configs/dge/params__TI-fr005-cds_only.yml",
+        "decoded_content_sha256": "cdc0a777570801e61466b48787f783179c7985c839e5eb71fdcb16c426e7b4d1",
+        "lines": 49
+      },
+      {
+        "path": "configs/dge/params__TI-fr005-healthy_only.yml",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/configs/dge/params__TI-fr005-healthy_only.yml",
+        "decoded_content_sha256": "b0e557086f7f63146741e885a55cc902e75a81929f302c2b42019e6777d63cfa",
+        "lines": 58
+      },
+      {
+        "path": ".gitmodules",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/.gitmodules",
+        "decoded_content_sha256": "ba8344eabae9c3fd9731f63b764a8695c783708363b9ffdda5ee59c46df4affa",
+        "lines": 11
+      },
+      {
+        "path": "scripts/train_celltypist.py",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/scripts/train_celltypist.py",
+        "decoded_content_sha256": "01846c9d45f784f8011f0c866972b5efe0449dfb8e3adffb467aa64095a005bb",
+        "lines": 102
+      },
+      {
+        "path": "scripts/differential_abundance.R",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/scripts/differential_abundance.R",
+        "decoded_content_sha256": "2c5ab9050b690fe036ac8d44e19a8f66bfdea450548bac7c27a4d4347c210e04",
+        "lines": 127
+      },
+      {
+        "path": "scripts/subset_anndata.py",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/scripts/subset_anndata.py",
+        "decoded_content_sha256": "32931b82583ca8ab4571e94c4799d79f3deb5e5cd8750e7b34c50dddebd3ce61",
+        "lines": 89
+      },
+      {
+        "path": "scripts/run-qc_cluster.sh",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/scripts/run-qc_cluster.sh",
+        "decoded_content_sha256": "f297c389097531608152c0abdec000a040593c178fedab238cfa3792a060b46e",
+        "lines": 54
+      },
+      {
+        "path": "data/data-variable_gene_filter.tsv",
+        "url": "https://github.com/andersonlab/sc_ti_atlas/blob/33711e15a3b673b1d2f4b75f8e60fb9f96c1802e/data/data-variable_gene_filter.tsv",
+        "decoded_content_sha256": "0bc6257a736da44262b54204956d692c3086b28b96e4d450af988482ecbfba67",
+        "lines": 620
+      }
+    ],
+    "filter": {
+      "rows": 619,
+      "unique_ensembl_ids": 619,
+      "file_label_counts": {
+        "immunoglobulin": 459,
+        "ribosomal": 147,
+        "mitochondrial": 13
+      },
+      "labels_not_validated_as_biological_families": true,
+      "counterexamples": [
+        {
+          "ensembl_gene_id": "ENSG00000140443",
+          "gene_symbol": "IGF1R",
+          "gene_type": "immunoglobulin"
+        },
+        {
+          "ensembl_gene_id": "ENSG00000117676",
+          "gene_symbol": "RPS6KA1",
+          "gene_type": "ribosomal"
+        }
+      ],
+      "usage": "QC/HVG exclusion and CellTypist training; not a validated therapeutic-target blacklist"
+    },
+    "local_metadata_check": {
+      "donor_sample_pairs": 343,
+      "unique_donors": 343,
+      "unique_samples": 343,
+      "max_samples_per_donor": 1,
+      "max_donors_per_sample": 1,
+      "missing_donor_or_sample_ids": 0,
+      "required_upstream_fields_absent": [
+        "n_genes_by_counts",
+        "pct_counts_gene_group__mito_transcript",
+        "ses_cd"
+      ],
+      "label_column": "label",
+      "age_column": "age_binned_10"
+    },
+    "unresolved_de_gitlink": "55ccc06b854bad9ac75746dc0ea01754044934d0",
+    "static_subset_script_parse": {
+      "result": "SyntaxError",
+      "line": 1,
+      "cause": "Extraneous Omega character before import"
+    },
+    "limits": [
+      "DE engine URL absent from .gitmodules; aggregation/filter semantics unverified",
+      "Local PyDESeq2 comparison is an adaptation, not exact glmGamPoi reproduction",
+      "Authors method not verified as organiser baseline",
+      "Older archive equivalence to 2026 released pack not established"
+    ]
+  },
+  "public_pack_readme_check": {
+    "url": "https://helicalpackage.s3.eu-west-2.amazonaws.com/cookbooks/hackathon/README.md",
+    "sha256": "5d40dd73156ebd13defdab11d5120747aa780a6e2c2d6417ba6da3f4779a1c93",
+    "matches_original_local_guide": true,
+    "contains_competition_scoring_rules": false
+  }
+}

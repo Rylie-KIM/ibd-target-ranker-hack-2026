@@ -1,15 +1,29 @@
-# ibd-target-ranker-hack-2026
+# IBD Target Ranker
 
-Imperial BioHack (Helical track, 28–29 Nov 2026): rank IBD drug targets by combining Helical's single-cell foundation models with an IBD scRNA-seq atlas (fibroblasts and macrophages).
-Ranked top-100 target list (CSV) is scored on hit recovery, coverage of IBD biology and a differential-expression baseline.
+Imperial BioHack, Helical track, 28–29 November 2026. Prioritise 100 candidate IBD target genes from the IBDverse Crohn's terminal-ileum atlas, using donor-level expression evidence, population expansion, cell communication and permitted genetics, with a controlled foundation-model experiment.
 
-## Structure
+**Start with [PLAN.md](PLAN.md). It is the single source of implementation decisions.** A ranking pipeline and results are not present or verified in this checkout. Batuhan reports work on another laptop; the handover below defines verification before reuse. Exact competition rules and live model access/budget still need confirmation.
 
-| Path | Contents |
-|---|---|
-| `docs/hack.track.md` | Brief, scoring, Helical models and credits, research notes |
-| `docs/data-pack.md` | IBDverse data pack column guide, plus notes on what it means for the task |
-| `data/` (git-ignored) | `IBDverse_TI_atlas_300k_cells.h5ad` (300k cells, Crohn's terminal ileum, raw counts) and `README_datapack.md`; download from `https://helicalpackage.s3.eu-west-2.amazonaws.com/cookbooks/hackathon/` |
-| `scripts/explore_data.py` | Summarise the atlas (structure, focus cells, donors, marker detection). Run with `.venv/bin/python` (uv env, git-ignored) |
-| `shared-docs/sy.plan.md` | Team concept guide and plan (English, diagrams): task and scoring, how counts arise, h5ad structure, all 57 cell types, foundation models, in-silico perturbation, ligand–receptor, gene filters, rank fusion, MCP, external databases, pipeline options P1–P12 with methods and a two-submission plan |
-| `scripts/show_data.py` | Quick look: list `data/`, print the AnnData summary, `obs`/`var`/`uns` samples and a raw-count table for a few cells (`--label Fibroblasts --n 8`) |
+## Read in this order
+
+1. [Implementation plan](PLAN.md): priorities, roles, tasks, defaults, acceptance criteria and unresolved decisions.
+2. [Team concept guide](shared-docs/sy.plan.md): plain-language introduction and workflow.
+3. [Methodology explanation and evaluation](docs/plan_review.md): why the safeguards and comparisons matter.
+4. [Data-pack guide](docs/data_pack.md) and [source register](docs/data_sources.md): inputs, identifiers, sampling and evidence policy.
+5. [Colleague handover](shared-docs/batuhan.plan.md) and [authors' code review](docs/reviews/2026-11-28-atlas-source-review.md): reported assets, verified upstream methods and adoption limits.
+6. [Review evidence](docs/reviews/2026-11-28-evidence.md): checked facts, original-source hashes and defects found in local prototypes.
+
+The dated [final-plan link](FINAL_PLAN_2026-11-28.md) redirects to the maintained plan; it is not a second plan.
+
+## What is available
+
+- The repository's existing executable is [scripts/explore_data.py](scripts/explore_data.py), a read-only exploration script requiring an appropriate Python environment and the local atlas.
+- The atlas belongs at data/IBDverse_TI_atlas_300k_cells.h5ad and stays outside Git. See the data-pack guide for provenance and the expected checksum.
+- The reviewed repository baseline is main 9d59920, incorporated into local pat before this documentation update. This documentation set does not include a working ranker, repaired evaluation labels, results or an installed/pinned environment. PLAN.md defines that work.
+- Local acquisition scripts and target tables inspected during the review are excluded pending repair. They merge distinct drug names and lose evidence needed for reliable evaluation. The evidence record preserves the findings without presenting those outputs as validated inputs.
+
+## Keeping changes consistent
+
+Update PLAN.md first when a method, threshold, priority or decision changes. Update the relevant explanation/source note in the same change. Keep review snapshots dated and labelled as snapshots. Do not replace an unconfirmed rule or unavailable metric with an assumption stated as fact.
+
+Commit the aligned documentation and .gitignore together. Keep raw data, environments, caches, local backups, downloaded papers and unaudited target outputs out of this documentation change. Proposed source/test paths in PLAN.md are future work, not missing files to copy blindly into the commit.
