@@ -6,7 +6,7 @@
 - We used the IBDverse terminal-ileum atlas: 343 donors (232 healthy, 47 Crohn's uninflamed, 64 Crohn's inflamed), one biopsy each, split into a Discovery and a Replication cohort.
 - **The donor, not the cell, is the unit of analysis.**
   - Differential expression is pseudobulk per donor and cell type, inflamed vs healthy, adjusted for sex, age, 10x chip and genes detected per cell. It covers fibroblasts and three macrophage subtypes (CD163-lo, CD163-hi, ITGA4⁺). 29 fibroblast and 539 macrophage genes replicate in both cohorts.
-  - Inflammatory monocytes and CXCL9/10⁺ macrophages barely exist in healthy tissue, so we scored their expansion and markers instead of within-type DE. S100A8/9⁺ monocytes grow from 561 cells in healthy to 10,436 in inflamed tissue.
+  - Three inflammatory myeloid states barely exist in healthy tissue, so we scored their expansion and markers (against resident macrophages of the same donors) instead of within-type DE. Their share of myeloid cells rises with inflammation: S100A8/9⁺ cells 2.8% → 21.3%, SOD2⁺ cells 0.4% → 2.6%, CXCL9/10⁺ macrophages 0.8% → 3.1%. The atlas labels the first two as monocytes, but they carry a neutrophil profile (CSF3R, FCGR3B, CXCR2; almost no CSF1R), so we call them S100A8/9⁺ inflammatory cells.
   - Cell–cell signalling: 3,058 curated ligand–receptor pairs between all 57 cell types and the focus cells, compared across donors.
   - IBD genetics from Open Targets (genetic evidence only, never its drug-based scores).
 
@@ -33,11 +33,12 @@
 
 **Example: OSMR.**
 - OSMR rises in inflamed fibroblasts in both cohorts.
-- Its ligand OSM rises in the expanding S100A8/9⁺ inflammatory monocytes. This monocyte-to-fibroblast loop has been linked to anti-TNF non-response.
+- Its ligand OSM is a strong marker of the expanding S100A8/9⁺ inflammatory cells (neutrophil profile). This myeloid-to-fibroblast loop has been linked to anti-TNF non-response.
 - **[TBD: OSMR's Geneformer result and final rank]**
 - We note that vixarelimab (anti-OSMRβ) stopped for futility in ulcerative colitis, so OSMR is kept as a failed-trial target rather than a proven one.
 
 **Limits stated honestly.**
 - The biopsies contain no enteric neurons, so neuron–immune signals cannot be tested. We removed glutamate, GABA and synapse pairs, which otherwise produced spurious hits.
 - Small-molecule signals (e.g. PGE2→EP4/PTGER4) are inferred from the expression of the enzymes that make them.
+- Ambient RNA: genes ≥ 20× higher in another lineage than in the cells where they were measured were not used as evidence from those cells (S1, S2, S4). Leakage between myeloid states, e.g. S100A8/9 RNA from the expanding inflammatory cells into macrophages, cannot be separated from real expression without raw droplet data.
 - The IL-23 axis is barely captured in this atlas (IL12B is in ≤ 1.2% of cells of any type). IL23A/IL12B enter through the clinical evidence and IL23R through genetics, not through expression.

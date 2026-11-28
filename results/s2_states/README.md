@@ -26,9 +26,9 @@ Per donor: state sample and resident sample, each ≥ 10 cells; donors of any co
 
 | short       | state                         |   paired_donors |   donors_Healthy |   donors_CD_uninflamed |   donors_CD_inflamed |   donors_chip_b | design                  |   design_rank |   design_cols | status   |   genes_tested |   padj_lt_0.05 |   up_markers |   median_lfc_shrunk |   seconds |
 |:------------|:------------------------------|----------------:|-----------------:|-----------------------:|---------------------:|----------------:|:------------------------|--------------:|--------------:|:---------|---------------:|---------------:|-------------:|--------------------:|----------:|
-| mono_S100A8 | Monocytes S100A8/9+           |              65 |                9 |                     13 |                   43 |              13 | ~ individual_id + group |            66 |            66 | ok       |          13320 |          11569 |          976 |               -3.04 |        25 |
-| mono_SOD2   | Monocytes SOD2+               |              28 |                4 |                      5 |                   19 |               4 | ~ individual_id + group |            29 |            29 | ok       |          11215 |          10215 |          553 |               -3.66 |         9 |
-| macro_CXCL9 | Macrophages CCL3/4+ CXCL9/10+ |              37 |                6 |                      5 |                   26 |               7 | ~ individual_id + group |            38 |            38 | ok       |          12911 |           8570 |         2287 |               -0.43 |        12 |
+| mono_S100A8 | Monocytes S100A8/9+           |              65 |                9 |                     13 |                   43 |              13 | ~ individual_id + group |            66 |            66 | ok       |          13320 |          11569 |          976 |               -3.04 |        21 |
+| mono_SOD2   | Monocytes SOD2+               |              28 |                4 |                      5 |                   19 |               4 | ~ individual_id + group |            29 |            29 | ok       |          11215 |          10215 |          553 |               -3.66 |         7 |
+| macro_CXCL9 | Macrophages CCL3/4+ CXCL9/10+ |              37 |                6 |                      5 |                   26 |               7 | ~ individual_id + group |            38 |            38 | ok       |          12911 |           8570 |         2287 |               -0.43 |        11 |
 
 `median_lfc_shrunk` far below 0 means most genes look lower in the state than in resident macrophages: the state libraries have far fewer genes per cell (CD163-hi cells dominate the resident pool). It moves the `lfc > 0` cut, not the order within a state.
 
@@ -44,32 +44,32 @@ Lineage check: share of cells with ≥ 1 UMI (monocyte/macrophage genes vs neutr
 
 ## 3. Main file
 
-`s2_states.csv`: 2733 genes with a score (up-markers with padj < 0.05 of an expanding state; best state kept), 50 seeds. **Provisional seeds:** `results/universe/universe.csv` did not exist at run time, so seeds = top 50 of all scored genes (lncRNAs included); rerun this stage once U is built. Best state: Macrophages CCL3/4+ CXCL9/10+ 1802, Monocytes S100A8/9+ 750, Monocytes SOD2+ 181. Genes not in the file have `s2_score` 0.
+`s2_states.csv`: 2713 genes with a score (up-markers with padj < 0.05 of an expanding state; best state kept), 50 seeds. Seeds = top 50 by score among genes in U (2404 scored genes are in U). Best state: Macrophages CCL3/4+ CXCL9/10+ 1783, Monocytes S100A8/9+ 749, Monocytes SOD2+ 181. Genes not in the file have `s2_score` 0.
 
 Top 20:
 
 |   rank | symbol     |   score | context             |   marker_lfc_shrunk |   marker_padj |
 |-------:|:-----------|--------:|:--------------------|--------------------:|--------------:|
-|      1 | CXCR1      |  42.438 | Monocytes S100A8/9+ |               14.63 |      1e-136   |
+|      1 | CXCR1      |  42.437 | Monocytes S100A8/9+ |               14.63 |      1e-136   |
 |      2 | AC073172.1 |  31.147 | Monocytes S100A8/9+ |               10.74 |      4.1e-08  |
-|      3 | KCNJ15     |  30.229 | Monocytes S100A8/9+ |               10.42 |      3.6e-245 |
+|      3 | KCNJ15     |  30.229 | Monocytes S100A8/9+ |               10.42 |      3.5e-245 |
 |      4 | AC022498.1 |  30.099 | Monocytes S100A8/9+ |               10.38 |      8.8e-05  |
 |      5 | S100A8     |  29.702 | Monocytes S100A8/9+ |               10.24 |      1.1e-268 |
-|      6 | ADGRG3     |  29.464 | Monocytes S100A8/9+ |               10.16 |      4e-210   |
-|      7 | PROK2      |  29.189 | Monocytes S100A8/9+ |               10.06 |      4.5e-234 |
+|      6 | ADGRG3     |  29.464 | Monocytes S100A8/9+ |               10.16 |      4.1e-210 |
+|      7 | PROK2      |  29.189 | Monocytes S100A8/9+ |               10.06 |      4.6e-234 |
 |      8 | AL139042.1 |  28.724 | Monocytes S100A8/9+ |                9.9  |      5.2e-09  |
-|      9 | CMTM2      |  28.239 | Monocytes S100A8/9+ |                9.74 |      3.8e-197 |
+|      9 | CMTM2      |  28.239 | Monocytes S100A8/9+ |                9.74 |      3.9e-197 |
 |     10 | FCGR3B     |  28.217 | Monocytes S100A8/9+ |                9.73 |      0        |
 |     11 | AQP9       |  28.087 | Monocytes S100A8/9+ |                9.68 |      3.7e-233 |
 |     12 | NFE4       |  28.041 | Monocytes S100A8/9+ |                9.67 |      2.6e-11  |
-|     13 | NFE2       |  27.919 | Monocytes S100A8/9+ |                9.63 |      4e-107   |
-|     14 | S100A12    |  27.753 | Monocytes S100A8/9+ |                9.57 |      3.6e-190 |
+|     13 | NFE2       |  27.919 | Monocytes S100A8/9+ |                9.63 |      4.1e-107 |
+|     14 | S100A12    |  27.753 | Monocytes S100A8/9+ |                9.57 |      3.7e-190 |
 |     15 | LUCAT1     |  27.339 | Monocytes S100A8/9+ |                9.43 |      1.5e-221 |
 |     16 | ALPL       |  27.037 | Monocytes S100A8/9+ |                9.32 |      1.2e-173 |
 |     17 | VNN3       |  26.82  | Monocytes S100A8/9+ |                9.25 |      1.9e-124 |
-|     18 | KRT23      |  26.728 | Monocytes S100A8/9+ |                9.22 |      9.4e-54  |
-|     19 | CNTNAP3    |  26.648 | Monocytes S100A8/9+ |                9.19 |      2.8e-64  |
-|     20 | MCEMP1     |  26.648 | Monocytes S100A8/9+ |                9.19 |      2.2e-20  |
+|     18 | KRT23      |  26.727 | Monocytes S100A8/9+ |                9.22 |      9.2e-54  |
+|     19 | MCEMP1     |  26.648 | Monocytes S100A8/9+ |                9.19 |      2.2e-20  |
+|     20 | CNTNAP3    |  26.648 | Monocytes S100A8/9+ |                9.19 |      2.8e-64  |
 
 ## Sanity check (pre-specified): markers of S100A8/9+ monocytes
 
