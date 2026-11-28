@@ -1,0 +1,300 @@
+symbol,clinical_flag,best_stage,diseases,drugs,actions,drugs_failed_eff_or_safety,note
+ELANE,boost,PHASE_3,"Crohn,UC",SIVELESTAT,INHIBITOR,,"phase 3, no efficacy/safety stops recorded"
+IL12A,boost,APPROVAL,"Crohn,IBD,UC","BRIAKINUMAB, EBDAROKIMAB, USTEKINUMAB",INHIBITOR,,approved IBD drug
+IL12B,boost,APPROVAL,"Crohn,IBD,UC","BRAZIKUMAB, BRIAKINUMAB, EBDAROKIMAB, GUSELKUMAB, MIRIKIZUMAB, RISANKIZUMAB, USTEKINUMAB",INHIBITOR,,approved IBD drug
+IL23A,boost,APPROVAL,"Crohn,IBD,UC","BRAZIKUMAB, BRIAKINUMAB, EBDAROKIMAB, GUSELKUMAB, MIRIKIZUMAB, RISANKIZUMAB, USTEKINUMAB",INHIBITOR,,approved IBD drug
+ITGA4,boost,APPROVAL,"Crohn,IBD,UC","ABRILUMAB, NATALIZUMAB, VEDOLIZUMAB",INHIBITOR,,approved IBD drug
+ITGB1,boost,APPROVAL,Crohn,NATALIZUMAB,INHIBITOR,,approved IBD drug
+ITGB7,boost,APPROVAL,"Crohn,IBD,UC","ABRILUMAB, ETROLIZUMAB, NATALIZUMAB, VEDOLIZUMAB","ANTAGONIST,INHIBITOR",ETROLIZUMAB,approved IBD drug
+JAK1,boost,APPROVAL,"Crohn,IBD,UC","BREPOCITINIB, FILGOTINIB, ITACITINIB, IZENCITINIB, PEFICITINIB, SOLCITINIB, TOFACITINIB, UPADACITINIB, UPADACITINIB HEMIHYDRATE",INHIBITOR,FILGOTINIB,approved IBD drug
+JAK2,boost,APPROVAL,"Crohn,IBD,UC","FILGOTINIB, IZENCITINIB, PEFICITINIB, TOFACITINIB, UPADACITINIB, UPADACITINIB HEMIHYDRATE",INHIBITOR,FILGOTINIB,approved IBD drug
+JAK3,boost,APPROVAL,"Crohn,IBD,UC","FILGOTINIB, IZENCITINIB, PEFICITINIB, RITLECITINIB, TOFACITINIB, UPADACITINIB, UPADACITINIB HEMIHYDRATE",INHIBITOR,FILGOTINIB,approved IBD drug
+MADCAM1,boost,PHASE_3,"Crohn,UC",ONTAMALIMAB,INHIBITOR,,"phase 3, no efficacy/safety stops recorded"
+NR3C1,boost,APPROVAL,"Crohn,IBD,UC","BECLOMETHASONE DIPROPIONATE, BETAMETHASONE, BETAMETHASONE ACETATE, BETAMETHASONE DIPROPIONATE, BETAMETHASONE SODIUM PHOSPHATE, BUDESONIDE, DEXAMETHASONE, DEXAMETHASONE SODIUM PHOSPHATE, HYDROCORTISONE, HYDROCORTISONE ACETATE, METHYLPREDNISOLONE, METHYLPREDNISOLONE ACETATE, METHYLPREDNISOLONE SODIUM SUCCINATE, PREDNISOLONE, PREDNISONE, TRIAMCINOLONE, TRIAMCINOLONE ACETONIDE, TRIAMCINOLONE HEXACETON",AGONIST,,approved IBD drug
+S1PR1,boost,APPROVAL,"Crohn,IBD,UC","AMISELIMOD, AMISELIMOD HYDROCHLORIDE, ETRASIMOD, ETRASIMOD ARGININE, MOCRAVIMOD, OZANIMOD, OZANIMOD HYDROCHLORIDE","AGONIST,MODULATOR",ETRASIMOD,approved IBD drug
+S1PR4,boost,APPROVAL,"Crohn,IBD,UC","AMISELIMOD, AMISELIMOD HYDROCHLORIDE, ETRASIMOD, ETRASIMOD ARGININE",MODULATOR,ETRASIMOD,approved IBD drug
+S1PR5,boost,APPROVAL,"Crohn,IBD,UC","AMISELIMOD, AMISELIMOD HYDROCHLORIDE, ETRASIMOD, ETRASIMOD ARGININE, OZANIMOD",MODULATOR,ETRASIMOD,approved IBD drug
+TNF,boost,APPROVAL,"Crohn,IBD,UC","ADALIMUMAB, CERTOLIZUMAB PEGOL, ETANERCEPT, GOLIMUMAB, INFLIXIMAB, NERELIMOMAB",INHIBITOR,"GOLIMUMAB, INFLIXIMAB",approved IBD drug
+TNFSF15,boost,PHASE_3,"Crohn,UC","AFIMKIBART, DUVAKITUG, TULISOKIBART",INHIBITOR,,"phase 3, no efficacy/safety stops recorded"
+TYK2,boost,APPROVAL,"Crohn,IBD,UC","BREPOCITINIB, DEUCRAVACITINIB, FILGOTINIB, IZENCITINIB, PEFICITINIB, ROPSACITINIB, TOFACITINIB, UPADACITINIB, UPADACITINIB HEMIHYDRATE","INHIBITOR,NEGATIVE ALLOSTERIC MODULATOR","DEUCRAVACITINIB, FILGOTINIB",approved IBD drug
+ADORA2A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,ANTAGONIST,,early-stage or stopped for other reasons
+ADORA2B,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,ANTAGONIST,,early-stage or stopped for other reasons
+ADRA2A,neutral,PHASE_2,IBD,MIRTAZAPINE,ANTAGONIST,,early-stage or stopped for other reasons
+ADRA2B,neutral,PHASE_2,IBD,MIRTAZAPINE,ANTAGONIST,,early-stage or stopped for other reasons
+ADRA2C,neutral,PHASE_2,IBD,MIRTAZAPINE,ANTAGONIST,,early-stage or stopped for other reasons
+ATP4A,neutral,PHASE_2_3,"Crohn,UC",OMEPRAZOLE,INHIBITOR,,early-stage or stopped for other reasons
+ATP4B,neutral,PHASE_2_3,"Crohn,UC",OMEPRAZOLE,INHIBITOR,,early-stage or stopped for other reasons
+BMX,neutral,PHASE_2,"Crohn,UC",RITLECITINIB,INHIBITOR,,early-stage or stopped for other reasons
+BTK,neutral,PHASE_2,"Crohn,UC",RITLECITINIB,INHIBITOR,,early-stage or stopped for other reasons
+CA2,neutral,PHASE_2,UC,TOPIRAMATE,INHIBITOR,,early-stage or stopped for other reasons
+CA4,neutral,PHASE_2,UC,TOPIRAMATE,INHIBITOR,,early-stage or stopped for other reasons
+CCL11,neutral,PHASE_2,UC,BERTILIMUMAB,INHIBITOR,,early-stage or stopped for other reasons
+CCR5,neutral,PHASE_1,UC,HGS-1025,INHIBITOR,,early-stage or stopped for other reasons
+CD14,neutral,PHASE_2,UC,VB-201,INHIBITOR,,early-stage or stopped for other reasons
+CD3D,neutral,PHASE_1_2,"Crohn,UC","FORALUMAB, MUROMONAB-CD3",INHIBITOR,,early-stage or stopped for other reasons
+CD3G,neutral,PHASE_1_2,"Crohn,UC","FORALUMAB, MUROMONAB-CD3",INHIBITOR,,early-stage or stopped for other reasons
+CD40LG,neutral,PHASE_2,"Crohn,UC",RAVAGALIMAB,ANTAGONIST,,early-stage or stopped for other reasons
+CD52,neutral,PHASE_2,Crohn,ALEMTUZUMAB,INHIBITOR,,early-stage or stopped for other reasons
+CNR1,neutral,PHASE_2_3,"Crohn,IBD,UC","CANNABIDIOL, DRONABINOL, NABILONE","AGONIST,NEGATIVE ALLOSTERIC MODULATOR",,early-stage or stopped for other reasons
+CNR2,neutral,PHASE_2,Crohn,OLORINAB,AGONIST,,early-stage or stopped for other reasons
+COXFA4,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+COXFA4L2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+CSF3R,neutral,PHASE_1_2,"Crohn,UC","FILGRASTIM, LENOGRASTIM, PEGFILGRASTIM, REGRAMOSTIM",AGONIST,,early-stage or stopped for other reasons
+CTLA4,neutral,UNKNOWN,Crohn,TREMELIMUMAB,INHIBITOR,,early-stage or stopped for other reasons
+CX3CL1,neutral,PHASE_2,Crohn,QUETMOLIMAB,INHIBITOR,,early-stage or stopped for other reasons
+CXCL10,neutral,PHASE_2,"Crohn,UC",ELDELUMAB,INHIBITOR,,early-stage or stopped for other reasons
+CXCR1,neutral,PHASE_2,"IBD,UC","NAVARIXIN, NAVARIXIN ANHYDROUS",ANTAGONIST,,early-stage or stopped for other reasons
+CXCR2,neutral,PHASE_2,"IBD,UC","ELUBRIXIN, NAVARIXIN, NAVARIXIN ANHYDROUS",ANTAGONIST,,early-stage or stopped for other reasons
+EPCAM,neutral,PHASE_2,"Crohn,UC",ADECATUMUMAB,INHIBITOR,,early-stage or stopped for other reasons
+ESR2,neutral,PHASE_2,"Crohn,IBD",PRINABEREL,AGONIST,,early-stage or stopped for other reasons
+FAAH,neutral,PHASE_1_2,Crohn,ACETAMINOPHEN,INHIBITOR,,early-stage or stopped for other reasons
+FFAR2,neutral,PHASE_2,UC,GLPG-0974,ANTAGONIST,,early-stage or stopped for other reasons
+FGFR2,neutral,PHASE_1_2,Crohn,PALIFERMIN,AGONIST,,early-stage or stopped for other reasons
+GABRA1,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRA2,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRA3,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRA4,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRA5,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRA6,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRB1,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRB2,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRB3,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRD,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRE,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRG1,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRG2,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRG3,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRP,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GABRQ,neutral,PHASE_2,UC,TOPIRAMATE,POSITIVE MODULATOR,,early-stage or stopped for other reasons
+GHR,neutral,PHASE_2_3,Crohn,SOMATROPIN,AGONIST,,early-stage or stopped for other reasons
+GLP2R,neutral,PHASE_2,Crohn,TEDUGLUTIDE,AGONIST,,early-stage or stopped for other reasons
+GPD2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+GPR84,neutral,PHASE_2,UC,GLPG-1205,NEGATIVE ALLOSTERIC MODULATOR,,early-stage or stopped for other reasons
+GRIA1,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIA2,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIA3,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIA4,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIK1,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIK2,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIK3,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIK4,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+GRIK5,neutral,PHASE_2,UC,TOPIRAMATE,ANTAGONIST,,early-stage or stopped for other reasons
+HMGCR,neutral,PHASE_2_3,"Crohn,UC","ATORVASTATIN, PRAVASTATIN, ROSUVASTATIN",INHIBITOR,,early-stage or stopped for other reasons
+HRH1,neutral,PHASE_2,"Crohn,UC","DESLORATADINE, DIPHENHYDRAMINE, RUPATADINE",ANTAGONIST,,early-stage or stopped for other reasons
+HTR2A,neutral,PHASE_2,IBD,MIRTAZAPINE,ANTAGONIST,,early-stage or stopped for other reasons
+HTR2C,neutral,PHASE_2,IBD,MIRTAZAPINE,ANTAGONIST,,early-stage or stopped for other reasons
+IL11RA,neutral,PHASE_2,Crohn,OPRELVEKIN,AGONIST,,early-stage or stopped for other reasons
+IL18,neutral,PHASE_1_2,Crohn,GSK-1070806,INHIBITOR,,early-stage or stopped for other reasons
+IL1A,neutral,PHASE_2,"Crohn,UC",LUTIKIZUMAB,INHIBITOR,,early-stage or stopped for other reasons
+IL1B,neutral,PHASE_2,"Crohn,UC",LUTIKIZUMAB,INHIBITOR,,early-stage or stopped for other reasons
+IL1RAP,neutral,PHASE_2_3,"Crohn,UC",SPESOLIMAB,ANTAGONIST,,early-stage or stopped for other reasons
+IL21,neutral,PHASE_2,Crohn,NNC0114-0006,BINDING AGENT,,early-stage or stopped for other reasons
+IL36R,neutral,PHASE_2_3,"Crohn,UC",SPESOLIMAB,ANTAGONIST,,early-stage or stopped for other reasons
+IL4R,neutral,PHASE_2,UC,DUPILUMAB,ANTAGONIST,,early-stage or stopped for other reasons
+IL6,neutral,PHASE_2,Crohn,"CLAZAKIZUMAB, OLOKIZUMAB, PACIBEKITUG",INHIBITOR,,early-stage or stopped for other reasons
+ITGA2,neutral,PHASE_2,"IBD,UC",VATELIZUMAB,ANTAGONIST,,early-stage or stopped for other reasons
+ITK,neutral,PHASE_2,"Crohn,UC",RITLECITINIB,INHIBITOR,,early-stage or stopped for other reasons
+MAP3K8,neutral,PHASE_2,UC,TILPISERTIB,INHIBITOR,,early-stage or stopped for other reasons
+MAPK14,neutral,PHASE_2,"Crohn,IBD","DORAMAPIMOD, ITX-5061, SEMAPIMOD",INHIBITOR,,early-stage or stopped for other reasons
+MMP1,neutral,PHASE_2,"Crohn,IBD,UC",DOXYCYCLINE,INHIBITOR,,early-stage or stopped for other reasons
+MMP13,neutral,PHASE_2,"Crohn,IBD,UC",DOXYCYCLINE,INHIBITOR,,early-stage or stopped for other reasons
+MMP7,neutral,PHASE_2,"Crohn,IBD,UC",DOXYCYCLINE,INHIBITOR,,early-stage or stopped for other reasons
+MMP8,neutral,PHASE_2,"Crohn,IBD,UC",DOXYCYCLINE,INHIBITOR,,early-stage or stopped for other reasons
+MS4A1,neutral,PHASE_2_3,"Crohn,UC",RITUXIMAB,BINDING AGENT,,early-stage or stopped for other reasons
+MT-ND1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MT-ND2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MT-ND3,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MT-ND4,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MT-ND4L,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MT-ND5,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MT-ND6,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+MTNR1A,neutral,PHASE_2,UC,MELATONIN,AGONIST,,early-stage or stopped for other reasons
+MTNR1B,neutral,PHASE_2,UC,MELATONIN,AGONIST,,early-stage or stopped for other reasons
+NDUFA1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA10,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA11,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA12,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA13,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA3,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA5,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA6,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA7,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA8,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFA9,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFAB1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFAF1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFAF2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFAF3,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFAF4,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB10,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB11,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB3,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB4,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB5,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB6,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB7,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB8,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFB9,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFC1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFC2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS3,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS4,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS5,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS6,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS7,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFS8,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFV1,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFV2,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NDUFV3,neutral,PHASE_2,UC,METFORMIN,INHIBITOR,,early-stage or stopped for other reasons
+NR1H4,neutral,PHASE_2_3,"IBD,UC",URSODIOL,AGONIST,,early-stage or stopped for other reasons
+NR3C2,neutral,PHASE_1_2,"IBD,UC",VAMOROLONE,ANTAGONIST,,early-stage or stopped for other reasons
+NTSR1,neutral,PHASE_2_3,IBD,REMINERTANT,ANTAGONIST,,early-stage or stopped for other reasons
+OPRD1,neutral,PHASE_2,"Crohn,IBD",NALTREXONE,ANTAGONIST,,early-stage or stopped for other reasons
+OPRK1,neutral,PHASE_2,"Crohn,IBD",NALTREXONE,ANTAGONIST,,early-stage or stopped for other reasons
+OPRM1,neutral,PHASE_2,"Crohn,IBD",NALTREXONE,ANTAGONIST,,early-stage or stopped for other reasons
+PDCD1,neutral,PHASE_2,"Crohn,UC","CETRELIMAB, NIVOLUMAB",INHIBITOR,,early-stage or stopped for other reasons
+PDE10A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE1A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE1B,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE1C,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE2A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE3A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE3B,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE5A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE6A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE6B,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE6C,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE6D,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE6G,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE6H,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE7A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE7B,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE8A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE8B,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PDE9A,neutral,PHASE_2,"IBD,UC",PENTOXIFYLLINE,INHIBITOR,,early-stage or stopped for other reasons
+PIKFYVE,neutral,PHASE_2,Crohn,"APILIMOD, APILIMOD MESYLATE",INHIBITOR,,early-stage or stopped for other reasons
+POLA1,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLA2,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLD1,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLD2,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLD3,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLD4,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLE,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLE2,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+POLE3,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+PPARA,neutral,PHASE_2_3,UC,FENOFIBRATE,AGONIST,,early-stage or stopped for other reasons
+PPIA,neutral,PHASE_2,UC,CYCLOSPORINE,MODULATOR,,early-stage or stopped for other reasons
+PRIM1,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+PRIM2,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+PRKCA,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCB,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCD,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCE,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCG,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCH,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCI,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCQ,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKCZ,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKD1,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PRKD3,neutral,PHASE_2,UC,SOTRASTAURIN,INHIBITOR,,early-stage or stopped for other reasons
+PTAFR,neutral,PHASE_2,UC,RUPATADINE,ANTAGONIST,,early-stage or stopped for other reasons
+PTGER4,neutral,PHASE_2,UC,RIVENPROST,AGONIST,,early-stage or stopped for other reasons
+RARA,neutral,PHASE_2,Crohn,TAMIBAROTENE,AGONIST,,early-stage or stopped for other reasons
+RARB,neutral,PHASE_2,Crohn,TAMIBAROTENE,AGONIST,,early-stage or stopped for other reasons
+RIPK1,neutral,PHASE_2,UC,GSK2982772,INHIBITOR,,early-stage or stopped for other reasons
+RRM1,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+RRM2,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+RRM2B,neutral,PHASE_2,Crohn,"CLOFARABINE, FLUDARABINE PHOSPHATE",INHIBITOR,,early-stage or stopped for other reasons
+S1PR2,neutral,PHASE_2,"Crohn,IBD,UC","AMISELIMOD, AMISELIMOD HYDROCHLORIDE",MODULATOR,,early-stage or stopped for other reasons
+S1PR3,neutral,PHASE_2,"Crohn,IBD,UC","AMISELIMOD, AMISELIMOD HYDROCHLORIDE",MODULATOR,,early-stage or stopped for other reasons
+SCN10A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN11A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN1A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN2A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN3A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN4A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN5A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN7A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN8A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SCN9A,neutral,PHASE_2,"IBD,UC","ROPIVACAINE, TOPIRAMATE",BLOCKER,,early-stage or stopped for other reasons
+SELPLG,neutral,PHASE_2,UC,NEIHULIZUMAB,INHIBITOR,,early-stage or stopped for other reasons
+SIRT1,neutral,PHASE_1,UC,SRT-2104,ACTIVATOR,,early-stage or stopped for other reasons
+SLC5A2,neutral,PHASE_2_3,"Crohn,UC","DAPAGLIFLOZIN, EMPAGLIFLOZIN",INHIBITOR,,early-stage or stopped for other reasons
+SLC6A2,neutral,PHASE_2_3,"Crohn,IBD,UC","BUPROPION, DULOXETINE, PHENTERMINE","INHIBITOR,RELEASING AGENT",,early-stage or stopped for other reasons
+SLC6A3,neutral,PHASE_2_3,"Crohn,IBD","BUPROPION, MODAFINIL",INHIBITOR,,early-stage or stopped for other reasons
+SLC6A4,neutral,PHASE_2,IBD,DULOXETINE,INHIBITOR,,early-stage or stopped for other reasons
+TEC,neutral,PHASE_2,"Crohn,UC",RITLECITINIB,INHIBITOR,,early-stage or stopped for other reasons
+TLR2,neutral,PHASE_2,UC,VB-201,INHIBITOR,,early-stage or stopped for other reasons
+TLR7,neutral,PHASE_2,"Crohn,UC",HYDROXYCHLOROQUINE,ANTAGONIST,,early-stage or stopped for other reasons
+TNFRSF4,neutral,PHASE_2,UC,ROCATINLIMAB,ANTAGONIST,,early-stage or stopped for other reasons
+TNFSF11,neutral,PHASE_1_2,Crohn,DENOSUMAB,INHIBITOR,,early-stage or stopped for other reasons
+TNFSF14,neutral,PHASE_1,"Crohn,UC",QUISOVALIMAB,INHIBITOR,,early-stage or stopped for other reasons
+TPH1,neutral,PHASE_2,UC,TELOTRISTAT,INHIBITOR,,early-stage or stopped for other reasons
+TPH2,neutral,PHASE_2,UC,TELOTRISTAT,INHIBITOR,,early-stage or stopped for other reasons
+TRPV1,neutral,PHASE_1_2,Crohn,ACETAMINOPHEN,OPENER,,early-stage or stopped for other reasons
+TXK,neutral,PHASE_2,"Crohn,UC",RITLECITINIB,INHIBITOR,,early-stage or stopped for other reasons
+ALOX5,caution_broad,APPROVAL,"Crohn,IBD,UC","BALSALAZIDE, BALSALAZIDE DISODIUM, MESALAMINE, OLSALAZINE, OLSALAZINE SODIUM, SULFASALAZINE",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+CRBN,caution_broad,PHASE_3,"Crohn,IBD,UC","LENALIDOMIDE, THALIDOMIDE","INHIBITOR,MODULATOR",,"target of a broad or supportive drug, not IBD-specific biology"
+CUL4A,caution_broad,PHASE_3,"Crohn,IBD,UC","LENALIDOMIDE, THALIDOMIDE","INHIBITOR,MODULATOR",,"target of a broad or supportive drug, not IBD-specific biology"
+DDB1,caution_broad,PHASE_3,"Crohn,IBD,UC","LENALIDOMIDE, THALIDOMIDE","INHIBITOR,MODULATOR",,"target of a broad or supportive drug, not IBD-specific biology"
+DHFR,caution_broad,PHASE_3,"Crohn,IBD,UC",METHOTREXATE,INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+FDPS,caution_broad,PHASE_3,Crohn,ZOLEDRONIC ACID,INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+FKBP1A,caution_broad,PHASE_3,"Crohn,UC","SIROLIMUS, TACROLIMUS, TACROLIMUS ANHYDROUS",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+GIPR,caution_broad,PHASE_3,"Crohn,UC",TIRZEPATIDE,AGONIST,,"target of a broad or supportive drug, not IBD-specific biology"
+GLP1R,caution_broad,PHASE_3,"Crohn,UC",TIRZEPATIDE,AGONIST,,"target of a broad or supportive drug, not IBD-specific biology"
+GUCY2C,caution_broad,PHASE_3,"Crohn,UC","DOLCANATIDE, PLECANATIDE",AGONIST,,"target of a broad or supportive drug, not IBD-specific biology"
+IMPDH1,caution_broad,APPROVAL,Crohn,"MYCOPHENOLATE MOFETIL, MYCOPHENOLIC ACID, THIOGUANINE",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+IMPDH2,caution_broad,APPROVAL,Crohn,"MYCOPHENOLATE MOFETIL, MYCOPHENOLIC ACID, THIOGUANINE",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+MC2R,caution_broad,APPROVAL,UC,CORTICOTROPIN ZINC HYDROXIDE,AGONIST,,"target of a broad or supportive drug, not IBD-specific biology"
+NCBP1,caution_broad,PHASE_3,"Crohn,UC",OBEFAZIMOD,MODULATOR,,"target of a broad or supportive drug, not IBD-specific biology"
+NCBP2,caution_broad,PHASE_3,"Crohn,UC",OBEFAZIMOD,MODULATOR,,"target of a broad or supportive drug, not IBD-specific biology"
+PPARG,caution_broad,APPROVAL,"Crohn,IBD,UC","BALSALAZIDE, BALSALAZIDE DISODIUM, MESALAMINE, OLSALAZINE, OLSALAZINE SODIUM, ROSIGLITAZONE",AGONIST,,"target of a broad or supportive drug, not IBD-specific biology"
+PPAT,caution_broad,APPROVAL,"Crohn,IBD,UC","AZATHIOPRINE, MERCAPTOPURINE",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+PTGS1,caution_broad,APPROVAL,"Crohn,IBD,UC","ACETAMINOPHEN, BALSALAZIDE, BALSALAZIDE DISODIUM, MESALAMINE, OLSALAZINE, OLSALAZINE SODIUM, SULFASALAZINE",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+PTGS2,caution_broad,APPROVAL,"Crohn,IBD,UC","ACETAMINOPHEN, BALSALAZIDE, BALSALAZIDE DISODIUM, CELECOXIB, MESALAMINE, OLSALAZINE, OLSALAZINE SODIUM, SULFASALAZINE",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+RBX1,caution_broad,PHASE_3,"Crohn,IBD,UC","LENALIDOMIDE, THALIDOMIDE","INHIBITOR,MODULATOR",,"target of a broad or supportive drug, not IBD-specific biology"
+VDR,caution_broad,PHASE_3,"Crohn,IBD,UC","CALCITRIOL, CHOLECALCIFEROL, ERGOCALCIFEROL",AGONIST,,"target of a broad or supportive drug, not IBD-specific biology"
+XDH,caution_broad,PHASE_3,"IBD,UC","ALLOPURINOL, FEBUXOSTAT",INHIBITOR,,"target of a broad or supportive drug, not IBD-specific biology"
+CCR9,lower,PHASE_3,"Crohn,UC",VERCIRNON,ANTAGONIST,,vercirnon phase 3 in Crohn's failed
+CD3E,lower,PHASE_3,"Crohn,UC","FORALUMAB, MUROMONAB-CD3, VISILIZUMAB",INHIBITOR,VISILIZUMAB,trial(s) stopped for efficacy or safety: VISILIZUMAB
+CD80,lower,PHASE_3,"Crohn,UC",ABATACEPT,INHIBITOR,,abatacept showed no benefit in Crohn's or UC
+CD86,lower,PHASE_3,"Crohn,UC",ABATACEPT,INHIBITOR,,abatacept showed no benefit in Crohn's or UC
+CSF2RA,lower,PHASE_3,"Crohn,UC",SARGRAMOSTIM,AGONIST,,sargramostim missed its primary endpoint in Crohn's
+CSF2RB,lower,PHASE_3,"Crohn,UC",SARGRAMOSTIM,AGONIST,,sargramostim missed its primary endpoint in Crohn's
+DHODH,lower,PHASE_2,"Crohn,IBD,UC",VIDOFLUDIMUS,INHIBITOR,VIDOFLUDIMUS,trial(s) stopped for efficacy or safety: VIDOFLUDIMUS
+F13A1,lower,PHASE_2,UC,CATRIDECACOG,EXOGENOUS PROTEIN,CATRIDECACOG,trial(s) stopped for efficacy or safety: CATRIDECACOG
+HDAC1,lower,PHASE_1_2,Crohn,"GIVINOSTAT, VORINOSTAT",INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC10,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC11,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC2,lower,PHASE_1_2,Crohn,"GIVINOSTAT, VORINOSTAT",INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC3,lower,PHASE_1_2,Crohn,"GIVINOSTAT, VORINOSTAT",INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC4,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC5,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC6,lower,PHASE_1_2,Crohn,"GIVINOSTAT, VORINOSTAT",INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC7,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC8,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+HDAC9,lower,PHASE_1_2,Crohn,GIVINOSTAT,INHIBITOR,GIVINOSTAT,trial(s) stopped for efficacy or safety: GIVINOSTAT
+ICAM1,lower,PHASE_3,"Crohn,UC",ALICAFORSEN,ANTISENSE INHIBITOR,,alicaforsen phase 3 in Crohn's failed
+IFNAR1,lower,PHASE_2,"Crohn,UC",INTERFERON BETA-1A,AGONIST,INTERFERON BETA-1A,trial(s) stopped for efficacy or safety: INTERFERON BETA-1A
+IFNAR2,lower,PHASE_2,"Crohn,UC",INTERFERON BETA-1A,AGONIST,INTERFERON BETA-1A,trial(s) stopped for efficacy or safety: INTERFERON BETA-1A
+IFNG,lower,PHASE_2,IBD,FONTOLIZUMAB,INHIBITOR,,fontolizumab showed no clear benefit in Crohn's
+IL13,lower,PHASE_3,"Crohn,UC","ANRUKINZUMAB, QAX-576, TRALOKINUMAB",INHIBITOR,,tralokinumab and anrukinzumab showed no clear benefit in UC
+IL2RA,lower,PHASE_2,"Crohn,UC","ALDESLEUKIN, BASILIXIMAB, DACLIZUMAB","AGONIST,INHIBITOR",BASILIXIMAB,trial(s) stopped for efficacy or safety: BASILIXIMAB
+IL2RB,lower,PHASE_2,"Crohn,UC","ALDESLEUKIN, BASILIXIMAB, DACLIZUMAB","AGONIST,INHIBITOR",BASILIXIMAB,trial(s) stopped for efficacy or safety: BASILIXIMAB
+IL2RG,lower,PHASE_2,"Crohn,UC","ALDESLEUKIN, BASILIXIMAB, DACLIZUMAB","AGONIST,INHIBITOR",BASILIXIMAB,trial(s) stopped for efficacy or safety: BASILIXIMAB
+MMP9,lower,PHASE_3,"Crohn,UC",ANDECALIXIMAB,INHIBITOR,,andecaliximab showed no benefit in UC
+OSMR,lower,PHASE_2,UC,VIXARELIMAB,INHIBITOR,VIXARELIMAB,trial(s) stopped for efficacy or safety: VIXARELIMAB
+PDE4A,lower,PHASE_3,"Crohn,IBD,UC","APREMILAST, PENTOXIFYLLINE, TETOMILAST",INHIBITOR,TETOMILAST,trial(s) stopped for efficacy or safety: TETOMILAST
+PDE4B,lower,PHASE_3,"Crohn,IBD,UC","APREMILAST, PENTOXIFYLLINE, TETOMILAST",INHIBITOR,TETOMILAST,trial(s) stopped for efficacy or safety: TETOMILAST
+PDE4C,lower,PHASE_3,"Crohn,IBD,UC","APREMILAST, PENTOXIFYLLINE, TETOMILAST",INHIBITOR,TETOMILAST,trial(s) stopped for efficacy or safety: TETOMILAST
+PDE4D,lower,PHASE_3,"Crohn,IBD,UC","APREMILAST, PENTOXIFYLLINE, TETOMILAST",INHIBITOR,TETOMILAST,trial(s) stopped for efficacy or safety: TETOMILAST
+REN,lower,PHASE_2,UC,SITOKIREN,INHIBITOR,SITOKIREN,trial(s) stopped for efficacy or safety: SITOKIREN
+SMAD7,lower,PHASE_3,"Crohn,UC",MONGERSEN SODIUM,ANTISENSE INHIBITOR,MONGERSEN SODIUM,trial(s) stopped for efficacy or safety: MONGERSEN SODIUM
+TLR9,lower,PHASE_3,"Crohn,UC","COBITOLIMOD, HYDROXYCHLOROQUINE","AGONIST,ANTAGONIST",COBITOLIMOD,trial(s) stopped for efficacy or safety: COBITOLIMOD
+IL17A,remove,PHASE_2,Crohn,SECUKINUMAB,INHIBITOR,SECUKINUMAB,"Secukinumab worsened Crohn's disease (Hueber et al., Gut 2012)"
+IL17RA,remove,PHASE_2,Crohn,BRODALUMAB,ANTAGONIST,BRODALUMAB,Brodalumab trial in Crohn's stopped for disease worsening
