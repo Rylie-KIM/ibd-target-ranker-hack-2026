@@ -1,0 +1,25 @@
+{
+  "set": "batuhan",
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "ensembl",
+  "files": [
+    {
+      "name": "s3_batuhan_1",
+      "file": "results/s3_geneformer/embeddings/screen/s3_batuhan_1.h5ad",
+      "cells": 74967,
+      "genes": 1416,
+      "bytes": 739925162
+    },
+    {
+      "name": "s3_batuhan_2",
+      "file": "results/s3_geneformer/embeddings/screen/s3_batuhan_2.h5ad",
+      "cells": 64559,
+      "genes": 1242,
+      "bytes": 636747520
+    }
+  ],
+  "total_cells": 139526,
+  "total_bytes": 1376672682
+}
