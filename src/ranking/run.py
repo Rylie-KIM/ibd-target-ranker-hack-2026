@@ -30,7 +30,10 @@ def s1_fallback() -> pd.DataFrame:
     d = pd.read_csv(common.DE_FIRST_PASS / "de_summary.csv")
     d = d[d["exclude_reason"].isna() & d["ensembl_id"].notna()].set_index("gene")
     sc = d[[f"de_score_{s}" for s in S1_SUBTYPES]]
-    best = sc.abs().idxmax(axis=1, skipna=True).str.replace("de_score_", "", regex=False)
+    # Rows where every subtype score is NA (528 genes) make idxmax raise under pandas >= 3; they get no
+    # best subtype (NaN) and no score, and are dropped below, as pandas 2 did.
+    best = (sc.abs().dropna(how="all").idxmax(axis=1).reindex(sc.index)
+            .str.replace("de_score_", "", regex=False))
     score = sc.abs().max(axis=1)
     agree = pd.Series(True, index=d.index)
     for s in S1_SUBTYPES:
