@@ -208,6 +208,39 @@ Most columns are stored as categoricals: a list of unique values (`categories`) 
 - Donors: 232 healthy and 111 Crohn's disease (64 inflamed, 47 uninflamed).
 - **No ulcerative colitis patients.** This is Crohn's disease, terminal ileum only.
 
+### 3.3a The original authors' code: our baseline reference
+
+**Repository:** [github.com/andersonlab/sc_ti_atlas](https://github.com/andersonlab/sc_ti_atlas) (Anderson lab, Wellcome Sanger Institute). It holds the code behind the IBDverse paper (Krzak, Alegbe, Taylor, Jones et al.; preprint 2024, *Nature Genetics* 2026), i.e. the team that **made our dataset**. Our `cohort`, `condition` and `label` columns come from their work.
+
+```
+sc_ti_atlas
+├── configs/dge/                          ← their DE settings                     ★ basis of our baseline (P1a)
+│     params__TI-fr005-case-control.yml      (CD vs Healthy per cell type)
+│     params__TI-fr005-cds_only.yml          (within CD: inflamed vs uninflamed)
+│     params__TI-fr005-healthy_only.yml
+├── configs/qc_cluster/                   ← QC and clustering settings
+├── data/data-variable_gene_filter.tsv    ← 619 genes they exclude                ★ reuse in section 9
+├── scripts/differential_abundance.R      ← cell-type proportion test (edgeR)     → P2
+├── scripts/run_CELLEX.py                 ← cell-type-specific genes              → P11
+├── scripts/train_celltypist.py           ← cell-type classifier
+└── submodules: sc_nextflow (QC pipeline), sc_nf_diffexpression (DE pipeline), CELLECT/LDSC (GWAS heritability)
+```
+
+**What they did, and what we reuse**
+
+| Their analysis | Their settings | We reuse it in |
+|---|---|---|
+| **Differential expression** | ① `deseq::pseudobulk::glmGamPoi`: pseudobulk per sample (`sanger_sample_id`), formula `~ n_genes_by_counts + disease_status + sex + age_binned`. ② `mast::singlecell::glmer`: cell-level mixed model, formula `~ n_genes_by_counts + disease_status + sex + age_binned + pct_mito + (1 \| sanger_sample_id)`. Target `disease_status` (Healthy vs CD), run per cell type. Genes kept if mean CP10k ≥ 1. "Inflamed vs healthy" = drop the uninflamed CD donors, and vice versa. Run separately on Discovery, Replication and Full cohorts | **P1a** (baseline replica), P1b, P12 |
+| **Pathway enrichment** | fGSEA on Reactome (`c2.cp.reactome`) using the DE statistics | P9, functional-score check |
+| **Gene filter** | 619 genes: 459 immunoglobulin, 147 ribosomal, 13 mitochondrial | Section 9 |
+| **Differential abundance** | Cell counts per sample × cell type, edgeR + variancePartition | P2 |
+| **Heritability** | CELLEX cell-type-specific genes + CELLECT/LDSC with IBD, CD and UC GWAS (de Lange et al. 2017) | P11 |
+| **Data** | Full annotated h5ad files, an organoid dataset and the software containers on [Zenodo 14276773](https://zenodo.org/records/14276773) | Not needed now (we have the 300k subset) |
+
+**Do not run their whole pipeline.** It needs Nextflow, Singularity containers and an LSF compute cluster. Copy the **settings and logic** into our own scripts.
+
+**Why it matters:** the leaderboard's "simple DE baseline" is probably close to the authors' own DE (inferred; ask on site). So a replica of their DE (P1a) is our **local estimate of the baseline**: anything we submit must beat it, and running it ourselves shows what "plain DE" ranks high.
+
 ### 3.4 Code to open it
 
 ```python
@@ -744,6 +777,8 @@ These are general rules for the brief's "avoiding certain genes"; the exact list
 
 ⚠️ **Careful with name patterns:** removing everything that starts with `RPS` also removes **RPS6KA1**, a druggable kinase. Use an exact pattern (e.g. `^RP[LS]\d+[AXY]?\d*$`) and check the result by eye.
 
+**Ready-made list from the atlas authors:** [`data/data-variable_gene_filter.tsv`](https://github.com/andersonlab/sc_ti_atlas/blob/main/data/data-variable_gene_filter.tsv) lists 619 genes they excluded (459 immunoglobulin, 147 ribosomal, 13 mitochondrial), with Ensembl IDs. Start from it, then add the other families above. In the rationale: "we used the atlas authors' gene filter, extended with …".
+
 **No cell labels need excluding** (see 4.2).
 
 ---
@@ -845,6 +880,8 @@ The base model behind Helical's own pipeline is **not disclosed**; the website o
 | Tissue distribution | GTEx, Human Protein Atlas | Side-effect risk from expression in other organs |
 | Experimental evidence | MGI/IMPC mouse knockout phenotypes | Whether knockouts changed colitis in mouse models |
 | Networks | STRING | Expand candidates through protein interactions |
+| **Atlas authors' code** | [andersonlab/sc_ti_atlas](https://github.com/andersonlab/sc_ti_atlas) | DE settings (baseline replica), 619-gene filter, abundance test, GWAS heritability set-up (section 3.3a) |
+| IBD GWAS summary statistics | de Lange et al. 2017 (GWAS Catalog GCST004131 IBD, GCST004132 CD, GCST004133 UC) | Genetic evidence used by the atlas authors; input for P11 |
 
 ---
 
@@ -886,10 +923,10 @@ Every option plugs into the same frame: prepare the data once, run several **evi
 | Step | What | Method / tool |
 |---|---|---|
 | Load | Open in backed mode; load only the cells needed | `anndata.read_h5ad(..., backed="r")` |
-| QC check | Data is already QC'd by the organisers; just confirm genes per cell, UMIs, % mitochondrial | `scanpy.pp.calculate_qc_metrics` |
+| QC metrics | Compute genes per cell (`n_genes_by_counts`), UMIs and % mitochondrial. **Needed as covariates for the baseline (P1a)**; they are not in `obs`. Also flag suspicious cells: very high % mito, or epithelial genes (TFF3, CLCA1) in fibroblasts | `sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"])` |
 | Normalise | For cell-level analyses: scale to 10,000 counts per cell, then log1p | `sc.pp.normalize_total`, `sc.pp.log1p` |
-| Pseudobulk | Sum raw counts per donor × cell type; keep donor × cell type groups with ≥ 20 cells | `decoupler.get_pseudobulk` (decoupler-py) |
-| Gene universe | Protein-coding genes detected in ≥ 5% of at least one focus cell type; drop section 9 families | pandas filter on detection rates |
+| Pseudobulk | Sum raw counts per donor × cell type; keep donor × cell type groups with ≥ 20 cells. (`sanger_sample_id` = `individual_id` here: one biopsy per donor) | `decoupler.get_pseudobulk` (decoupler-py) |
+| Gene universe | Authors' rule: mean CP10k ≥ 1 in the cell type. Then drop the section 9 families (start from the authors' 619-gene filter) and keep protein-coding genes | pandas filter |
 | Groupings | Fibroblasts; "macrophages" (4 labels); "inflammatory myeloid" (Monocytes S100A8/9+, SOD2+, CXCL9/10+ macrophages) | `obs["label"]` mapping |
 
 **Contrasts to use everywhere:** `CD_inflamed vs Healthy` (main); `CD_uninflamed vs Healthy` (disease without active inflammation); trend `Healthy → uninflamed → inflamed`.
@@ -898,26 +935,54 @@ Every option plugs into the same frame: prepare the data once, run several **evi
 
 #### A. Expression-change pipelines
 
-**P1. Pseudobulk differential expression (our own, stronger DE baseline)**
+**P1. Pseudobulk differential expression: our baseline**
+
+P1 has two versions. **P1a** copies the atlas authors' DE (section 3.3a) and is our local stand-in for the leaderboard baseline. **P1b** is our improved DE and feeds the fusion.
 
 ```
-cells ─▶ sum per donor × cell type ─▶ DESeq2 model: ~ condition + sex + age + chip_version ─▶ log2FC, adjusted p ─▶ rank
+                     ┌─▶ P1a  BASELINE REPLICA (authors' settings)  ──▶ "what plain DE ranks high"  ──▶ benchmark only
+cells ─▶ pseudobulk ─┤
+ per donor ×         └─▶ P1b  OUR DE (P1a + fixes below)            ──▶ ranking A                    ──▶ fusion
+ cell type
 ```
+
+**P1a. Baseline replica (authors' settings)**
 
 | | |
 |---|---|
-| Question | Which genes change in disease, per cell type, counting donors (not cells) as samples? |
-| Methods | PyDESeq2 (Python DESeq2) or edgeR; covariates sex, age band, `chip_version`; per cell type. Score = sign(log2FC) × −log10(adj p). Combine cell types by best rank, or with a weighted mean |
-| Extras | Trend across the three conditions (genes rising Healthy → uninflamed → inflamed) |
-| Credits / time | 0 credits; about 1 hour |
-| Value | Safety net. Shows we beat the leaderboard's plain DE through better statistics. **Must have** |
+| Question | What does "simple DE" put in the top 100? This is the bar to beat |
+| Cells | Each focus `label` separately (as the authors ran per cell type) |
+| Contrast | `CD_inflamed` vs `Healthy` (drop `CD_uninflamed` donors, as the authors did) |
+| Pseudobulk | Sum counts per `sanger_sample_id` × label; ≥ 20 cells per group |
+| Genes | Mean CP10k ≥ 1 in that cell type |
+| Model | DESeq2 (PyDESeq2; the authors used R DESeq2 with glmGamPoi) with design `~ n_genes_mean + sex + age_binned_10 + condition`, where `n_genes_mean` = mean genes detected per cell in that sample (we compute it) |
+| Ranking | Genes up in disease, by adjusted p-value then log2FC; cell types merged by best rank → top 100 |
+| Output | `results/p1a_baseline_top100.csv`. **Never submit it as is**; use it to (1) see what plain DE picks, (2) check that our final list differs meaningfully, (3) compare ranks of the positive controls |
+
+**P1b. Our DE (P1a + fixes)**
+
+| Fix | Why |
+|---|---|
+| Remove section 9 genes (authors' 619 + other families) **before** ranking | Plain DE often ranks stress, ribosomal or mitochondrial genes high; these lose points |
+| Compare **inflammatory myeloid states** (Monocytes S100A8/9+, SOD2+, Macrophages CXCL9/10+) **against healthy resident macrophages** (CD163-hi/lo) | These states have only 3–5 healthy donors, so within-label DE is weak (section 4.2) |
+| Add batch covariate `chip_version` (fill `NA` as its own level) | Reagent differences; authors used `experiment_id`, which we do not have |
+| Add the trend **Healthy → CD_uninflamed → CD_inflamed** | Genes linked to the disease, not only to active inflammation |
+| Score = log2FC × −log10(adj p), **up-regulated genes first** | Most drugs inhibit, so "rising" genes are natural targets |
+| Run on Discovery and Replication separately (P12) and keep genes that replicate | The authors did the same; replication makes the rationale stronger |
+| Merge cell types with rank fusion (section 10), not just best rank | One cell type should not fill the whole list |
+
+| | |
+|---|---|
+| Tools | `decoupler-py` (`get_pseudobulk`, `filter_by_expr`), `pydeseq2` (`DeseqDataSet`, `DeseqStats`) |
+| Credits / time | 0 credits; about 1 hour for P1a, 1–2 hours for P1b |
+| Value | P1a: the bar to beat. P1b: safety net and ranking A in the fusion. **Must have** |
 
 **P2. Disease-expanded cell states (myeloid)**
 
 | | |
 |---|---|
 | Question | What marks the inflammatory monocytes and CXCL9/10+ macrophages, which barely exist in healthy tissue? |
-| Methods | (a) Differential abundance per donor: cell-type proportions by condition (focus cells only; the others are capped). (b) Pseudobulk DE of the disease-expanded states vs healthy resident macrophages (CD163-hi/lo). (c) Optional neighbourhood-level abundance with Milo (`pertpy.tl.Milo`) |
+| Methods | (a) Differential abundance per donor: cell-type proportions by condition (focus cells only; the others are capped), following the authors' `scripts/differential_abundance.R` (edgeR on counts per sample × cell type, with variancePartition). (b) Pseudobulk DE of the disease-expanded states vs healthy resident macrophages (CD163-hi/lo); this overlaps with P1b. (c) Optional neighbourhood-level abundance with Milo (`pertpy.tl.Milo`) |
 | Credits / time | 0 credits; 1–2 hours |
 | Value | Finds genes such as IL1B, OSM and TREM1 that within-label DE misses |
 
@@ -1067,6 +1132,7 @@ When asking on site, keep the two kinds separate.
 | Question | Which upstream regulators and pathways drive the disease programme? |
 | Methods | `decoupler-py`: TF activity with the CollecTRI network, pathway activity with PROGENy (TNFα, NFκB, JAK-STAT, TGFβ …), on pseudobulk; differential activity by condition. Optional: SCENIC/pySCENIC (slow) |
 | Use | TFs are hard to drug, so translate an active pathway into its druggable nodes (e.g. JAK-STAT → JAK1, JAK2, TYK2; TNFα → TNF, TNFRSF1A) |
+| Also | Pathway enrichment on the P1b statistics with fGSEA/`decoupler` on Reactome, as the atlas authors did; compare our pathways with theirs |
 | Credits / time | 0 credits; 1–2 hours |
 | Value | Mechanism for the rationale; adds kinases and pathway hubs; helps the functional score |
 
@@ -1086,7 +1152,7 @@ When asking on site, keep the two kinds separate.
 | | |
 |---|---|
 | Question | How strong is the existing evidence linking each gene to Crohn's disease / IBD? |
-| Methods | Open Targets association scores for Crohn's disease and IBD (GraphQL API or downloads); GWAS and IIBDGC genes; ChEMBL/ClinicalTrials.gov drug targets for IBD; druggability tier from Pharos (Tclin > Tchem > Tbio > Tdark) |
+| Methods | Open Targets association scores for Crohn's disease and IBD (GraphQL API or downloads); GWAS and IIBDGC genes; ChEMBL/ClinicalTrials.gov drug targets for IBD; druggability tier from Pharos (Tclin > Tchem > Tbio > Tdark). Genetics option the atlas authors used: de Lange 2017 IBD/CD GWAS with CELLEX + CELLECT (which cell types carry IBD genetic risk); a lighter version is to flag genes near GWAS loci |
 | Use | (a) A small fusion weight, or (b) only as a druggability and safety filter, or (c) only as a sanity check. State which in the rationale |
 | Credits / time | 0 credits; 1 hour |
 | Value | Probably the biggest gain in hit recovery, but closest to the answer key; be transparent about it |
@@ -1101,9 +1167,9 @@ When asking on site, keep the two kinds separate.
 | Filter | Safety | Drop DepMap common essentials |
 | Fusion | Combine modules | Weighted RRF (section 10). Start equal; give P4 and P8 more weight if they pass their checks |
 | Fusion | Diversity | Ensure pathway coverage for the functional score: cluster the top 300 by Reactome/Hallmark pathway and take the top genes from each cluster in turn (round-robin), or use maximal marginal relevance |
-| Check | Replication (**P12**) | Rebuild the ranking on Discovery donors only; measure overlap and rank correlation with the Replication donors. Bootstrap donors for rank stability |
-| Check | Positive controls | Where do known Crohn's targets land (TNF, IL23A/IL12B, ITGA4/ITGB7, JAK1, TNFSF15, S1PR1, OSM/OSMR)? If they all sit below 500, a weight is wrong |
-| Check | Beat the baseline | Our list should differ from plain DE in a meaningful way, not just reorder it |
+| Check | Replication (**P12**) | Rebuild the ranking on Discovery donors only; measure overlap and rank correlation with the Replication donors (the atlas authors also ran Discovery, Replication and Full separately). Bootstrap donors for rank stability |
+| Check | Positive controls | Where do known Crohn's targets land (TNF, IL23A/IL12B, ITGA4/ITGB7, JAK1, TNFSF15, S1PR1, OSM/OSMR)? If they all sit below 500, a weight is wrong. Compare their ranks in P1a (baseline) vs our fused list: they should move **up** |
+| Check | Beat the baseline | Compare our top 100 with **P1a**: overlap, and how many filtered-out genes P1a had. Our list should differ meaningfully, not just reorder P1a |
 
 ### 13.5 Choosing a plan
 
@@ -1111,7 +1177,8 @@ When asking on site, keep the two kinds separate.
 
 | Pipeline | Credits | Time | Hit recovery | Functional | Rationale | Priority |
 |---|---|---|---|---|---|---|
-| P1 Pseudobulk DE | 0 | 1 h | ●● | ● | ●● | **Must** |
+| P1a Baseline replica (authors' DE) | 0 | 1 h | — (benchmark only) | — | ● | **Must (first)** |
+| P1b Our pseudobulk DE | 0 | 1–2 h | ●● | ● | ●● | **Must** |
 | P2 Disease-expanded myeloid states | 0 | 1–2 h | ●● | ●● | ●● | High |
 | P3 Inflammatory fibroblasts | 0 | 1–2 h | ● | ●● | ●●● | High |
 | P4 In silico knockout | ~4 | 2–4 h | ●● | ●● | ●●● | **Must** |
@@ -1130,13 +1197,14 @@ When asking on site, keep the two kinds separate.
 ```
  Saturday afternoon              Saturday evening                    Sunday morning            12:00
  ──────────────────              ────────────────                    ──────────────            ─────
- Stage 0 prep                    P4 knockout (Geneformer + scGPT)    fusion v2 + P12 checks
- P1 + P2 + P3 + P8 + P9          P10 network propagation             ▶ SUBMISSION 2 (model-heavy)
+ Stage 0 prep + P1a baseline     P4 knockout (Geneformer + scGPT)    fusion v2 + P12 checks
+ P1b + P2 + P3 + P8 + P9         P10 network propagation             ▶ SUBMISSION 2 (model-heavy)
  filters + fusion v1             (P6 / P7 if credits allow)
  ▶ SUBMISSION 1 (safe)           read leaderboard score of v1        write rationale
 ```
 
-- **Submission 1 (safe):** P1 + P2 + P3 + P8 + P9, filtered and fused. No credits needed, so it is ready early and gives a leaderboard score to learn from.
+- **First step:** build P1a (baseline replica) and keep it as the benchmark for every later version.
+- **Submission 1 (safe):** P1b + P2 + P3 + P8 + P9, filtered and fused. No credits needed, so it is ready early and gives a leaderboard score to learn from. Check that it differs from P1a before submitting.
 - **Submission 2 (model-heavy):** submission 1 + P4 (+ P5/P10, + P6/P7 if credits allow), with weights adjusted using the positive controls and the cohort check.
 - **Split the work across teammates:** one on P1–P3 (expression), one on P8–P9 (communication and pathways), one on P4 (model runs and upload), one on filters, fusion and the rationale.
 
@@ -1177,6 +1245,8 @@ When asking on site, keep the two kinds separate.
 - [ ] Whether external data may be used, asked separately for (a) general L–R pair lists (CellPhoneDB/OmniPath) and (b) disease-association scores (Open Targets)
 - [ ] How hackathon credits are given, and the coupon amount
 - [ ] When leaderboard scores appear (matters with only two submissions)
+- [ ] How the leaderboard's DE baseline was built: the atlas authors' DE (pseudobulk DESeq2, CD vs Healthy per cell type), or a simpler cell-level test? Which cell types and contrast?
+- [ ] Where the leaderboard is (BuilderBase? a link from Helical?)
 - [ ] What `perturbgen` is for exactly, and its cost
 
 ---
