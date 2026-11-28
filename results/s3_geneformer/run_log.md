@@ -27,3 +27,16 @@ Files built by `src/s3_geneformer/knockout.py` (Ensembl `var_names`), uploaded a
 | pat_4 | `ibd_s3_screen_pat_4` / `e64568c1-3488-43e1-ae83-c1e9120e5b1a` | 31,053 | 0.5795 | 19:57:08 | 20:07:24 | run `mcp-2026-11-28T19-57-08-292Z-tkvta8` |
 
 Balance: 31.67 before the screen; 28.59 after the shared run and Pat's block (3.08 credits).
+
+### Dae's third (28 Nov, Dae's account)
+
+Built with `knockout.py --person dae` (default `--max-cells 45000`); written with `anndata.settings.allow_write_nullable_strings = False` because pandas 3 otherwise stores obs/var names as `nullable-string-array`, which Helical cannot read ("Index of obs must match index of X"). Uploaded 4 files in parallel (1.61 GB, ~134 s).
+
+| Run | Dataset (Helical name / id) | Cells | Quote (max credits) | Approved | Succeeded | Embedding artifact |
+|---|---|---|---|---|---|---|
+| dae_1 | `ibd_s3_dae_shared_1` / `adbcecd2-c66f-43f4-9ef8-dd01f8838bf0` | 44,954 | 0.7046 | 23:18:36 | 23:30:52 | run `mcp-2026-11-28T23-18-36-499Z-a24q0e` |
+| dae_2 | `ibd_s3_dae_shared_2` / `09b2cf87-678e-4922-805d-f50367993b09` | 44,981 | 0.7049 | 23:18:37 | 23:30:52 | run `mcp-2026-11-28T23-18-37-432Z-30gng2` |
+| dae_3 | `ibd_s3_dae_shared_3` / `2201154b-f8a0-4807-ba68-07855735f272` | 44,960 | 0.7047 | 23:18:38 | 23:37:30 | run `mcp-2026-11-28T23-18-38-335Z-9al7w4` |
+| dae_4 | `ibd_s3_dae_shared_4` / `e26f8b90-13df-448b-8e0c-50c4b2520361` | 28,511 | 0.5566 | 23:18:39 | 23:33:37 | run `mcp-2026-11-28T23-18-39-150Z-lg7hpy` |
+
+Balance: 29.27 before; 26.59 after (2.67 credits). Anchors match the shared job exactly (max |diff| 0 in all 4 files).
