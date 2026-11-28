@@ -1,0 +1,10 @@
+event,file,utc
+start_upload,all,2026-11-28T18:18:22Z
+uploaded,all,2026-11-28T18:21:13Z
+approved,pilot_A mcp-2026-11-28T18-22-48-261Z-uuqpxi,2026-11-28T18:22:56Z
+approved,pilot_B mcp-2026-11-28T18-22-49-174Z-g8ygjm,2026-11-28T18:22:56Z
+approved,pilot_C mcp-2026-11-28T18-22-50-072Z-ilizav,2026-11-28T18:22:56Z
+succeeded,pilot_B,2026-11-28T18:26:09Z
+succeeded,pilot_A,2026-11-28T18:27:52Z
+succeeded,pilot_C,2026-11-28T18:29:04Z
+succeeded,pilot_V,2026-11-28T18:46:36Z

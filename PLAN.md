@@ -139,13 +139,18 @@ Every source writes its main file `results/<stage>/<stage>.csv` with `common.wri
 
 **S3 Geneformer knockout · Pat (set-up, merge) + Dae, Pat, Batuhan (screen) · Should.** A fifth evidence source with a score for **every gene in U**, used as an input to the evidence ranking (§6.1) and the learned model (§6.3). Delete one gene (set its counts to 0) in copies of inflamed fibroblasts, embed with Geneformer `gf-12L-38M-i4096` on Helical, and measure the shift toward healthy fibroblasts versus null genes.
 - **Shift:** Δ(g) = (z∖g − z) · (h − d)/‖h − d‖, where z is a cell's embedding, z∖g the same cell with g deleted, and h, d the healthy and inflamed centroids (mean of per-donor means). Gene score = mean Δ over the cells that express g, as a z-score against null genes in the same expression and DE-size bin.
-- **Pilot (Should, first):** 20 genes = 16 genes expressed in fibroblasts + 2 positive controls (OSMR, IL1R1) + 2 marker-only controls (top DE genes with no other support). ~300 healthy reference + ~150 inflamed control cells, ≤ 10 per donor, all conditions in **one file** so one job embeds everything. Gives the gate result and the credit cost per gene.
-- **Full screen (Should, after the pilot passes):** every gene in the atlas (33,538, which covers U). The split is **only to share out the runs**: `src/s3_geneformer/split_genes.py` cuts the atlas genes into three consecutive blocks in atlas order (Pat 1–11,180, Dae 11,181–22,359, Batuhan 22,360–33,538; lists in `results/s3_geneformer/split/`). Everyone uses the **same cells, reference, null pool and settings**, then `--merge` joins the three results back into one table, which becomes `s3_geneformer.csv`. Genes detected in < 10% of inflamed fibroblasts cannot be knocked out meaningfully: `tested = 0`, no score (percentile 0, as for any source without a score).
-- **Nulls:** one shared pool of 150 random genes from U, deleted once, binned by expression **and** DE size (otherwise any DE gene looks like a hit).
-- **Gates:** donor-grouped AUROC inflamed vs healthy on the unedited embeddings ≥ 0.65; ≥ 95% of edited cells keep their cell type. **If a gate fails, or the screen does not cover all of U by Sunday 08:30, S3 is dropped as a source** (a partial screen would favour whichever genes happened to be tested) and reported as annotation only.
+- **Pilot (done, 28 Nov 18:22–18:47; `results/s3_geneformer/README.md`):** fibroblasts, 300 healthy reference + 300 inflamed control cells (≤ 10 per donor), 60 knockout cells per gene, three jobs at once (190 genes: top fibroblast DE genes incl. OSMR, IL1R1, plus random expressed genes) and one fix-test job. Code: `src/s3_geneformer/pilot_build.py`, `pilot_score.py`. Findings:
+  - **Gate 1 passes:** donor-grouped AUROC inflamed vs healthy on unedited cells = 0.717 (0.713 with Ensembl names). **Identity gate passes:** 98–100% of edited cells stay closer to the fibroblast than to the macrophage centroid.
+  - **Cost and time:** 0.3 credits per job + 9e-6 per cell; jobs run in parallel; ~3 min overhead + 50–100 cells/s per job; identical cells embed identically across jobs, so the three blocks can share one reference. Upload (~1.4 MB/s on venue wifi, ~9.6 KB per cell) is the slowest step. Only genes in Geneformer's vocabulary and detected in ≥ 10% of inflamed fibroblasts can be tested (8,949 of the 33,538: Pat 3,126, Dae 3,121, Batuhan 2,702 per `split/genes_<person>.csv`): at 60 cells each ~180k cells ≈ 1.7 GB and ~1.6 credits + 0.3 per job per person (~30 min upload each), ~5 credits in total.
+  - **Helical reads gene symbols** from `var_names` and maps them itself; the atlas's outdated symbols (WARS, CYR61, WISP1, C16orf72, ...) map to nothing and silently drop out of every cell. Verified fix: with Ensembl IDs as `var_names` those genes move normally and out-of-vocabulary genes stay exactly 0. The knockout itself can still be located by `atlas_position`.
+  - **Random nulls cannot match DE genes:** none of 95 random genes had |Wald| > 5, so 91 of 95 top-DE genes had no matched null. Fix in the Nulls rule below.
+- **Full screen (Should, after the pilot passes):** every gene in the atlas (33,538, which covers U). The split is **only to share out the runs**: `src/s3_geneformer/split_genes.py` cuts the atlas genes into three consecutive blocks in atlas order (Pat 1–11,180, Dae 11,181–22,359, Batuhan 22,360–33,538; lists in `results/s3_geneformer/split/`). Everyone uses the **same cells, reference, null pool and settings**, then `--merge` joins the three results back into one table, which becomes `s3_geneformer.csv`. Genes detected in < 10% of inflamed fibroblasts cannot be knocked out meaningfully, and genes outside Geneformer's vocabulary (`external/s3_geneformer/token_dictionary_gc104M.pkl`, 20,271 genes) are invisible to it: both are `tested = 0`, no score (percentile 0, as for any source without a score), and need no Helical run.
+- **Gene names:** every uploaded file uses **Ensembl IDs as `var_names`** (symbols kept in `var['symbol']`), so Helical does not map symbols and no gene drops out silently.
+- **Nulls:** one shared pool of 150 genes from U, deleted once, **drawn evenly across DE-size bins** (|Wald| < 2, 2–5, > 5 in fibroblasts; 50 each, spread over detection 10–25 / 25–50 / > 50%), binned by expression **and** DE size (otherwise any DE gene looks like a hit; plain random draws leave the high-DE bins empty). Each gene is compared with the nulls in its own bin (≥ 5 nulls, else the nearest DE bin).
+- **Gates:** donor-grouped AUROC inflamed vs healthy on the unedited embeddings ≥ 0.65; ≥ 95% of edited cells keep their cell type (closer to the fibroblast than to the macrophage centroid; each file carries 300 unedited macrophages for this). **If a gate fails, or the screen does not cover all of U by Sunday 08:30, S3 is dropped as a source** (a partial screen would favour whichever genes happened to be tested) and reported as annotation only.
 - **Main file:** `s3_geneformer.csv`, one row per atlas gene (the joined table); percentiles are taken over U as for every source. Direct score = `z`; `passed` = z ≥ 2 and donor-bootstrap lower bound of mean Δ > 0. **Seeds:** not used; S3 enters the ranking by its direct percentile only (no network walk, so the §10 network contract is unchanged).
 - **PCA control (Could):** same Δ in a PCA space of log-normalised expression. If PCA ranks genes the same way, say Geneformer adds little beyond expression.
-- Run order: 100-row round trip → pilot → full screen in three parts → second context (ITGA4+) only if time and credits remain. Use full knockouts (Geneformer reads gene rank, so partial knockdowns may not change its input). **Get the credit quote for all of U and agree in chat before every paid run.**
+- Run order: pilot (done; it served as the round trip) → full screen in three parts → second context (ITGA4+) only if time and credits remain. Use full knockouts (Geneformer reads gene rank, so partial knockdowns may not change its input). **Get the credit quote for all of U and agree in chat before every paid run.**
 - Say "Geneformer-predicted shift toward a healthy-like state", not "simulated treatment".
 ---
 
@@ -260,7 +265,7 @@ Applied before ranking, each with a reason in `results/filters/exclusions.csv`. 
 | **Dae** | S1 (Submission 1 from existing run, rerun for Submission 2), DE baseline replica, S2 myeloid states; one third of the S3 screen |
 | **Batuhan** | Drug status: labels (done), clinical block; S5 genetics; gene universe + ID mapping, merge into the gene table, evidence ranking, §7 test, checks, export; learned model if time; one third of the S3 screen |
 | **Seoyeon** | STRING network + per-source RWR with null (§5); S4; filters/exclusions, mechanism tags + diversity cap, rationale |
-| **Pat** | Helical: S3 round trip → pilot → shared set-up (cells, reference, null pool, gates) → one third of the screen → merge; second context if time |
+| **Pat** | Helical: S3 pilot (done) → shared set-up (cells, reference, null pool, gates) → one third of the screen → merge; second context if time |
 
 ### Code layout: `src/`, `external/`, `results/`
 
@@ -413,7 +418,7 @@ Intermediate files inside a stage folder are free-form: only the owner reads the
 
 **Saturday**
 - [ ] **17:30** Agree this plan. Ask staff the §12 questions. Everyone merges `origin/main`.
-- [ ] **17:30–19:00** S1 scores from existing run (Dae) · universe, S5, merge and ranking script (Batuhan) · STRING download and RWR, S4, filters (Seoyeon) · Helical round trip (Pat).
+- [ ] **17:30–19:00** S1 scores from existing run (Dae) · universe, S5, merge and ranking script (Batuhan) · STRING download and RWR, S4, filters (Seoyeon) · Helical round trip (Pat; done as the S3 pilot).
 - [ ] **19:00** First ranking (direct scores, + network if ready); checks; rationale draft.
 - [ ] **19:45** Export check. **20:00 Submission 1.**
 - [ ] **Evening (stop by midnight):** network for all sources (Seoyeon), S2 and S1 rerun (Dae), diversity cap (Seoyeon), §7 test and ranking C (Batuhan); S3 pilot (Pat), then the full S3 screen split three ways (Dae, Pat, Batuhan) as soon as the pilot passes. Could tier only after these.
@@ -443,7 +448,7 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 - [ ] Exact CSV header; symbols or Ensembl IDs?
 - [ ] What exactly is the DE baseline?
 - [ ] Is a rationale needed with each submission?
-- [ ] Coupon amount and where to redeem it (we have 5 Helical credits).
+- [ ] Coupon amount and where to redeem it (Pat's Helical account: 33 credits before the S3 pilot, ~31.7 after; the full screen needs ~5–6 in total).
 
 **If things break:** Helical fails → submit without S3 · Geneformer AUROC < 0.65, or the screen cannot cover all of U → S3 dropped as a source, annotation only · STRING/RWR not ready → direct scores only (s_k = direct percentile) · PyDESeq2 rerun breaks → keep the first-pass DE · running late → drop from the bottom of the tier table; never drop filters or the export check.
 
