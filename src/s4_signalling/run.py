@@ -20,6 +20,10 @@ Steps
   2. Cell-type pairs: sender = any of 57 labels -> receiver = a focus label, and the reverse.
   3. Expression filter: ligand detected in >= MIN_DETECT of sender cells and receptor in
      >= MIN_DETECT of receiver cells, in Healthy or in CD_inflamed. Complexes: every subunit.
+     Ambient rule: the 66 genes flagged `ambient` in results/de/de_summary.csv are >= 20x higher in
+     another lineage than in the focus cells, so their signal INSIDE a focus label is contamination.
+     A complex containing one of them cannot pass the filter in a focus label; in every other label
+     (where these genes are really expressed) it is tested as usual.
   4. Donors: >= MIN_CELLS cells of both the sender and receiver type; >= MIN_DONORS per arm.
   5. Signal per donor = sqrt(ligand x receptor) on the pseudobulk log-CP10k scale; a complex takes
      its lowest subunit.
@@ -158,9 +162,16 @@ def _complex_min(mat: np.ndarray, sub: np.ndarray) -> np.ndarray:
     return vals
 
 
+def ambient_genes() -> set[str]:
+    """Symbols flagged `ambient` by the first-pass DE (contamination when measured in focus cells)."""
+    de = pd.read_csv(common.DE_FIRST_PASS / "de_summary.csv", usecols=["gene", "exclude_reason"])
+    return set(de.loc[de.exclude_reason.fillna("").str.contains("ambient"), "gene"])
+
+
 def run_tests(agg: dict, pairs: pd.DataFrame, cohort: str | None) -> tuple[pd.DataFrame, dict]:
     present = list(agg["present"])
     gidx = {g: i for i, g in enumerate(present)}
+    amb_idx = [gidx[g] for g in ambient_genes() if g in gidx]
     meta = pd.DataFrame({k: agg[k] for k in ("donor", "label", "condition", "cohort")})
     meta["ncell"] = agg["ncell"]
     use = meta.condition.isin(ARMS) & ((meta.cohort == cohort) if cohort else True)
@@ -171,6 +182,7 @@ def run_tests(agg: dict, pairs: pd.DataFrame, cohort: str | None) -> tuple[pd.Da
     lig_s, lig_i = np.unique(pairs.ligand.values.astype(str), return_inverse=True)
     rec_s, rec_i = np.unique(pairs.receptor.values.astype(str), return_inverse=True)
     lig_sub, rec_sub = _subunit_index(lig_s, gidx), _subunit_index(rec_s, gidx)
+    lig_amb, rec_amb = np.isin(lig_sub, amb_idx).any(axis=1), np.isin(rec_sub, amb_idx).any(axis=1)
 
     labels = sorted(meta.label.unique())
     per = {}
@@ -181,11 +193,12 @@ def run_tests(agg: dict, pairs: pd.DataFrame, cohort: str | None) -> tuple[pd.Da
         frac = np.vstack([dets[m][(sub.condition == a).values].sum(0) /
                           max(sub.ncell[(sub.condition == a).values].sum(), 1) for a in ARMS]).max(0)
         ok = (sub.ncell >= MIN_CELLS).values
+        focus = lab in FOCUS
         per[lab] = dict(
             donors=sub.donor.values[ok], arm=sub.condition.values[ok],
             lig=_complex_min(means[m][ok], lig_sub), rec=_complex_min(means[m][ok], rec_sub),
-            lig_pass=np.nan_to_num(_complex_min(frac[None, :], lig_sub)[0]) >= MIN_DETECT,
-            rec_pass=np.nan_to_num(_complex_min(frac[None, :], rec_sub)[0]) >= MIN_DETECT,
+            lig_pass=(np.nan_to_num(_complex_min(frac[None, :], lig_sub)[0]) >= MIN_DETECT) & ~(focus & lig_amb),
+            rec_pass=(np.nan_to_num(_complex_min(frac[None, :], rec_sub)[0]) >= MIN_DETECT) & ~(focus & rec_amb),
         )
 
     cell_pairs = sorted({(s, r) for s in labels for r in FOCUS if r in per} |
