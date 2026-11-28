@@ -13,3 +13,17 @@ Every paid run was quoted and approved in chat first. Times are UTC.
 Balance: 33.00 before the pilot; 31.99 after A–C; ~31.67 after V.
 
 Uploads: A–C uploaded together 18:18–18:21 (123 MB in 112 s, ~1.4 MB/s total); V 17 MB in 21 s.
+
+## Full screen (28 Nov evening)
+
+Files built by `src/s3_geneformer/knockout.py` (Ensembl `var_names`), uploaded as one part each. Pat's upload line: ~15.8 Mbit/s up, so the 1.63 GB block took 31 min (4 files in parallel, ~1.4 MB/s total).
+
+| Run | Dataset (Helical name / id) | Cells | Quote (max credits) | Approved | Succeeded | Embedding artifact |
+|---|---|---|---|---|---|---|
+| shared | `ibd_s3_screen_shared_ref_ctrl_nulls` / `7182ea60-6e42-44fc-ac70-5969678be026` | 9,527 | 0.3858 | 19:24:05 | 19:28:21 | run `mcp-2026-11-28T19-24-04-991Z-anpbxr` |
+| pat_1 | `ibd_s3_screen_pat_1` / `5797861c-0de8-42db-b63d-b1357f20cfca` | 44,955 | 0.7046 | 19:57:05 | 20:10:29 | run `mcp-2026-11-28T19-57-05-011Z-ekrkmo` |
+| pat_2 | `ibd_s3_screen_pat_2` / `f4039d83-6686-4ca3-979e-3507ce1d5374` | 44,965 | 0.7047 | 19:57:06 | 20:19:52 | run `mcp-2026-11-28T19-57-06-344Z-m1i0wj` |
+| pat_3 | `ibd_s3_screen_pat_3` / `425b21cf-cff0-4ec8-8466-4447f6420cd1` | 44,957 | 0.7047 | 19:57:07 | 20:17:46 | run `mcp-2026-11-28T19-57-07-366Z-vh3lb9` |
+| pat_4 | `ibd_s3_screen_pat_4` / `e64568c1-3488-43e1-ae83-c1e9120e5b1a` | 31,053 | 0.5795 | 19:57:08 | 20:07:24 | run `mcp-2026-11-28T19-57-08-292Z-tkvta8` |
+
+Balance: 31.67 before the screen; 28.59 after the shared run and Pat's block (3.08 credits).

@@ -1,17 +1,70 @@
-"""Stage `s3_geneformer` (PLAN §4 S3). Owner: Pat.
+"""Stage `s3_geneformer` (PLAN §4 S3). Owner: Pat. Merge the three screen blocks into the main file.
 
-Reads   atlas (data/), results/ranking/gene_table.csv (shortlist), Helical
-Writes  results/s3_geneformer/s3_geneformer.csv
+Pipeline (each step has its own module in this folder):
+  1. sample_cells.py   fixed cells, testable genes, null pool            (shared, run once)
+  2. knockout.py       --shared, then --person <name>: Helical input files
+  3. Helical           embed every file with gf-12L-38M-i4096 (run ids in run_log.md)
+  4. score.py          --shared, then --person <name>: split/results_<name>.csv
+  5. run.py (this)     join split/results_{pat,dae,batuhan}.csv -> s3_geneformer.csv
+
+Reads   results/s3_geneformer/testable_genes.csv, split/results_<person>.csv, screen/gates.json
+Writes  results/s3_geneformer/s3_geneformer.csv  one row per atlas gene (33,538):
+          ensembl_id, symbol, tested, delta, z, ci_low, passed, then extras (owner, n_cells,
+          identity, det_infl_fibro, de_score_fibro, det_bin, de_bin, is_null, untested_reason)
+        Blocks without a results file yet are written as tested = 0, untested_reason = not_run,
+        and the coverage line says S3 is incomplete (PLAN: an incomplete screen is dropped as a
+        source by Sunday 08:30).
 
 Run from the repo root:  .venv/bin/python -m src.s3_geneformer.run
-Put helper modules for this stage in this folder; no other stage imports them.
-Write the main file with common.write_result(df, "s3_geneformer") so it is checked against PLAN §10.
 """
+import json
+
+import pandas as pd
+
 from src import common
+
+S3 = common.results_dir("s3_geneformer")
+PEOPLE = ["pat", "dae", "batuhan"]
+EXTRA = ["owner", "atlas_position", "n_cells", "n_donors", "delta_sd", "identity", "self_cos_median",
+         "det_infl_fibro", "de_score_fibro", "det_bin", "de_bin", "is_null", "null_n", "untested_reason"]
 
 
 def main() -> None:
-    raise NotImplementedError("stage s3_geneformer is not written yet (owner Pat); see PLAN §4 S3")
+    tg = pd.read_csv(S3 / "testable_genes.csv", dtype={"ensembl_id": str})
+    frames, have = [], []
+    for p in PEOPLE:
+        f = S3 / "split" / f"results_{p}.csv"
+        if f.exists():
+            r = pd.read_csv(f, dtype={"ensembl_id": str})
+            assert set(r["ensembl_id"]) == set(tg.loc[tg["owner"] == p, "ensembl_id"]), f"{f} != {p}'s gene list"
+            frames.append(r)
+            have.append(p)
+        else:
+            r = tg[tg["owner"] == p].copy()
+            r["tested"], r["passed"] = 0, 0
+            r["untested_reason"] = r["testable"].map({1: "not_run", 0: ""})
+            r.loc[(r["testable"] == 0) & ~r["in_vocab"].astype(bool), "untested_reason"] = "not_in_vocab"
+            r.loc[(r["testable"] == 0) & r["in_vocab"].astype(bool), "untested_reason"] = "detection_lt_10pct"
+            frames.append(r)
+    df = pd.concat(frames, ignore_index=True)
+    df["symbol"] = common.ensembl_to_symbol(df["ensembl_id"]).fillna(df["symbol"]).values
+    for c in ("delta", "z", "ci_low"):
+        if c not in df:
+            df[c] = pd.NA
+    df["tested"] = df["tested"].fillna(0).astype(int)
+    df["passed"] = df["passed"].fillna(0).astype(int)
+    df = df.sort_values("atlas_position")
+    cols = ["ensembl_id", "symbol", "tested", "delta", "z", "ci_low", "passed"] + [c for c in EXTRA if c in df]
+    common.write_result(df[cols], "s3_geneformer")
+    n_testable, n_tested = int(tg["testable"].sum()), int(df["tested"].sum())
+    gates = json.loads((S3 / "screen" / "gates.json").read_text()) if (S3 / "screen" / "gates.json").exists() else {}
+    complete = n_tested == n_testable
+    print(f"blocks merged: {have or 'none'}; tested {n_tested:,} of {n_testable:,} testable genes "
+          f"({'COMPLETE' if complete else 'INCOMPLETE: S3 cannot be used as a source yet'}); "
+          f"passed {int(df['passed'].sum()):,}")
+    if gates:
+        print(f"gates: AUROC {gates['auroc_donor_grouped']} (pass {gates['auroc_pass']}), "
+              f"null identity median {gates['identity_median_null']}")
 
 
 if __name__ == "__main__":

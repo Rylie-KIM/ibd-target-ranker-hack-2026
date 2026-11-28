@@ -1,56 +1,68 @@
-# S3 Geneformer: pilot (28 Nov 2026)
+# S3 Geneformer knockout screen
 
-Owner Pat · PLAN §4 S3 · model `gf-12L-38M-i4096` on Helical. The main file `s3_geneformer.csv` is header-only until the full screen of every atlas gene (three blocks in `split/`, PLAN §4 S3) is merged by `src/s3_geneformer/run.py` (still a stub).
+Owner Pat · PLAN §4 S3 · model `gf-12L-38M-i4096` (Geneformer V2, 512-dim) on Helical. Pilot (28 Nov 18:22–18:47) in `pilot/`, see the end of this file. Full screen from 19:17 UTC.
 
-## Commands
+## Commands (from the repo root)
 
 ```
-.venv/bin/python -m src.s3_geneformer.pilot_build --set abc   # timing files A, B, C (as run)
-.venv/bin/python -m src.s3_geneformer.pilot_build --set v     # fix-test file V
-# upload, register, embed on Helical (job ids in run_log.md); download to embeddings/pilot/emb_<X>.npy
-.venv/bin/python -m src.s3_geneformer.pilot_score results/s3_geneformer/embeddings/pilot/emb_{A,B,C,V}.npy
+.venv/bin/python -m src.s3_geneformer.sample_cells          # cells, testable genes, null pool (shared, once)
+.venv/bin/python -m src.s3_geneformer.knockout --shared     # s3_shared.h5ad (Pat runs it once)
+.venv/bin/python -m src.s3_geneformer.knockout --person <pat|dae|batuhan>   # s3_<person>_<k>.h5ad
+#   upload + register + embed each file on Helical (run_log.md); download each embedding to
+#   results/s3_geneformer/embeddings/screen/emb_<file>.npy
+.venv/bin/python -m src.s3_geneformer.score --shared results/s3_geneformer/embeddings/screen/emb_s3_shared.npy
+.venv/bin/python -m src.s3_geneformer.score --person <person> results/s3_geneformer/embeddings/screen/emb_s3_<person>_*.npy
+.venv/bin/python -m src.s3_geneformer.run                   # merge split/results_*.csv -> s3_geneformer.csv
+.venv/bin/python -m src.s3_geneformer.pca_control           # PCA control (local, all testable genes)
 ```
 
-Inputs: atlas (`data/`), `results/de/de_summary.csv` (gene choice, DE bins), `external/s3_geneformer/token_dictionary_gc104M.pkl` (vocabulary).
+**Dae / Batuhan:** you need only the atlas and this branch. `knockout --person <you>` rebuilds your files with the same cells and per-gene seeds. The shared embeddings you score against are committed (`screen/shared_base.npz`, `null_scores.csv`), so you do **not** rerun the shared file. Use Ensembl `var_names` as the files already do. Commit `split/results_<you>.csv`, then `run.py` merges.
+
+## Design
+
+| Piece | What |
+|---|---|
+| Cells (`cells_sampled.csv`) | 300 healthy fibroblasts (reference), 300 inflamed fibroblasts (control), 300 CD163-hi/lo macrophages (identity gate), ≤ 10 per donor. Same cells as the pilot |
+| Testable genes (`testable_genes.csv`) | Ensembl ID in Geneformer's gc104M vocabulary **and** detected in ≥ 10% of all 1,980 inflamed fibroblasts: 8,949 of 33,538 (Pat 3,126 · Dae 3,121 · Batuhan 2,702). The rest are `tested = 0` and are never run: knocking out a gene that is already 0 changes nothing |
+| Knockout | Copies of the control cells **that express the gene** (up to 60; median 60, min 15), with that gene set to 0. Per-gene seed = 20261128 + atlas position |
+| Null pool (`null_genes.csv`) | 150 testable genes, 50 per fibroblast \|Wald\| bin (< 2, 2–5, ≥ 5), spread over detection 10–25 / 25–50 / ≥ 50%. Protein-coding by symbol, not ambient/junk, not OSMR/IL1R1. No S6 labels used |
+| Shared file | reference + control + macrophages + the 150 null knockouts, embedded once. It fixes the healthy–inflamed axis, the unedited embedding of every control cell, and the nulls |
+| Block files | Knockouts only, ≤ 45k cells per file, plus 30 unedited control `anchor` cells. These check that each job embeds them exactly as the shared job did |
+
+**Scores** (`score.py`): Δ = mean over knockout cells of (z_ko − z_base)·(h − d)/‖h − d‖, where h and d are the means of per-donor means of the reference and control cells (> 0 = toward healthy). `ci_low` is the 2.5th percentile over 1,000 donor bootstraps. `z` is computed against the nulls in the gene's own detection × DE bin (self excluded). `passed` = z ≥ 2 and ci_low > 0. `identity` = share of knockout cells closer to the fibroblast centroid than to the macrophage centroid.
 
 ## Files
 
 | File | What |
 |---|---|
-| `run_log.md` | Helical dataset ids, run ids, quotes, times, balance |
-| `pilot/pilot_<X>_genes.csv` | knocked-out genes per file: Ensembl ID, `in_vocab`, detection in control cells, cells used |
-| `pilot/pilot_scores.csv` | per gene: delta, cos_shift, self_cos, identity, DE bin, `z_null` (all random genes), `z_matched` (same detection × DE bin) |
-| `pilot/manifest_<set>.json`, `pilot/timing.csv` | build parameters, file sizes; upload/run timestamps |
-| `embeddings/pilot/` | knockout `.h5ad` and embedding `.npy` (git-ignored) |
-
-## Design
-
-300 healthy reference + 300 inflamed control fibroblasts (≤ 10 per donor); per gene, 60 copies of control cells that express it with the gene set to 0. File V also holds 300 unedited macrophages (CD163-hi/lo) for the identity gate.
-
-| File | Cells | Genes | var_names |
-|---|---|---|---|
-| A | 1,800 | 20 top replicating fibroblast DE genes (incl. OSMR, IL1R1) | symbols |
-| B | 1,677 | 20 random expressed genes (det ≥ 10%) | symbols |
-| C | 9,240 | 75 top DE + 75 random | symbols |
-| V | 1,790 | 11 genes that did not move in A–C + 5 that did | **Ensembl IDs** |
+| `s3_geneformer.csv` | **Main file**, one row per atlas gene (33,538): `ensembl_id, symbol, tested, delta, z, ci_low, passed` + extras (`owner, n_cells, identity, det_bin, de_bin, is_null, untested_reason`, ...) |
+| `split/results_<person>.csv` | One block's scored genes (all genes on that person's list) |
+| `testable_genes.csv`, `null_genes.csv`, `null_scores.csv`, `cells_sampled.csv` | Shared set-up |
+| `screen/gates.json`, `screen/shared_base.npz` | Gate results; shared base embeddings (control, reference, macrophages, axis) |
+| `screen/s3_<file>_genes.csv`, `screen/manifest_*.json`, `screen/anchors_<person>.json` | What is in each Helical file; anchor check per file |
+| `pca_control.csv` | PCA control Δ and z for all 8,949 testable genes |
+| `run_log.md` | Helical dataset ids, run ids, quotes, times |
+| `embeddings/` | h5ad and `.npy` (git-ignored) |
 
 ## Results
 
-**Speed and cost** (A, B, C submitted together):
-- Jobs run in parallel; ~3 min fixed overhead + ~50–100 cells/s per job (B 1.7k cells 3:20, A 1.8k 5:04, C 9.2k 6:14, V 1.8k 2:56).
-- 0.3 credits per job + 9e-6 per cell; the whole pilot cost ~1.3 credits (33.00 → 31.67).
-- Upload ~1.4 MB/s total on the venue wifi; files ~9.6 KB per cell (gzip). The full screen has 8,949 testable genes (in the vocabulary and detected in ≥ 10% of inflamed fibroblasts; Pat 3,126, Dae 3,121, Batuhan 2,702 of the `split/` blocks). At 60 cells each that is ~180k cells ≈ 1.7 GB, ~1.6 credits + 0.3 per job and ~30 min upload per person; jobs can run in parallel.
-- Output is a bare `n_cells × 512` float32 `.npy` in file row order (row count checked).
-- Deterministic: identical cells give identical embeddings across jobs (max |diff| 1e-6).
+**Status 28 Nov 20:25 UTC: shared run and Pat's block are done (3,126 of 8,949 testable genes). Dae (3,121) and Batuhan (2,702) are still to run.** Until all three are in, `run.py` writes their genes as `untested_reason = not_run`. Per PLAN, S3 cannot be used as a source until coverage is complete.
 
-**Gates:**
-- Gate 1 (donor-grouped AUROC, inflamed vs healthy, unedited cells): **0.717** with symbol names, **0.713** with Ensembl names. Passes (≥ 0.65).
-- Identity (V): 98.3–100% of edited cells per gene stay closer to the fibroblast than to the macrophage centroid. Passes (≥ 95%).
+**Gates (shared run):**
+- Donor-grouped AUROC, inflamed vs healthy, unedited cells: **0.713** (≥ 0.65, pass).
+- Identity: every null gene ≥ 95% (median 100%). In Pat's block, 3,119 of 3,126 genes are ≥ 95%; the minimum is 87.8%.
+- Reproducibility: in all 4 block jobs the anchor cells are **identical** to the shared job (max |diff| = 0), so every block can be scored against one shared base.
 
-**Signal (A–C, symbol names):** random genes Δ mean −0.0003, sd 0.0029 (n = 95). Against all random genes, 22 of 95 top-DE genes have z ≥ 2 (4 of 95 random). OSMR z = 4.9, IL1R1 z = 3.6; GBP1, STAT1, LAP3 strongest. **Not evidence yet:** these genes were chosen for being up in inflamed fibroblasts, and only 4 of 95 had a DE-matched null (none of those reached z ≥ 2). See fix 3.
+**Pat's block (atlas positions 1–11,180):**
+- 11,180 genes: 3,126 tested; 4,571 not in Geneformer's vocabulary; 3,483 detected in < 10% of inflamed fibroblasts (2,334 of those are 0 in every one).
+- **92 passed** (z ≥ 2 and ci_low > 0) = 2.9% of tested genes. By fibroblast DE bin: |Wald| < 2: 78 / 2,437; 2–5: 13 / 642; ≥ 5: 1 / 47 (GBP1).
+- Top by z: RPS8, ISG15, IFI44L, CSF1, NUP35, REG1A, IFRD2, EEF1A1. Interferon genes stand out (ISG15, IFI44L, HERC5, GBP1). Ribosomal hits (RPS8, RPS3A) are removed later by the PLAN §8 filters, not here.
+- **Honest reading:** the signal is modest. By chance, about 2.3% of genes would reach z ≥ 2, against 2.9% observed. Because nulls are matched on DE, the high-DE bin is compared with other strongly DE inflammatory genes (STAT1, CXCL1, CXCL6, PDPN are nulls there). So OSMR moves toward healthy (Δ = 0.0072, ci_low > 0) but its z is only 0.39, and IL1R1's is 0.80. Neither passes, as the plan intends: S3 should not just repeat DE.
 
-## Fixes found by the pilot (now in PLAN §4 S3)
+**PCA control** (`pca_control.csv`, all 8,949 testable genes): Spearman ρ(z, z_pca) = **0.17** over Pat's 3,126 genes, and the two top-100 lists share 10 genes. So Geneformer ranks genes differently from a linear expression model, i.e. it is not just restating expression.
 
-1. **Ensembl IDs as `var_names`.** With symbols, Helical maps names itself and the atlas's outdated symbols (WARS, CYR61, WISP1, C16orf72, also HLA-B, LSM2, B3GALT4) map to nothing: their knockouts changed nothing (Δ sd < 0.0013 vs ~0.02), and they were missing from every cell's input. In V, with Ensembl names, all seven move normally (Δ sd 0.016–0.027). This also changes the unedited embeddings slightly (cosine ≥ 0.986 vs symbol runs), so all screen files must use Ensembl names.
-2. **Vocabulary filter.** Genes not in Geneformer's dictionary (20,271 genes; 19,671 of the atlas's 33,538 IDs) have Δ exactly 0 in V (AC104806.2, MEF2C-AS1, TP53TG1, PVT1): mark them `tested = 0`. The filter is slightly conservative: SOD2's atlas ID (ENSG00000112096, since retired) is not in the dictionary, yet it still moved, so Helical resolves some retired IDs itself.
-3. **DE-stratified nulls.** None of 95 random genes had |Wald| > 5 in fibroblasts, so plain random nulls cannot match high-DE screened genes. The screen draws its 150 nulls evenly across |Wald| < 2 / 2–5 / > 5.
+**Cost:** shared 0.3858 + Pat's block 2.6935 = **3.08 credits** (balance 31.67 → 28.59). Upload of 1.63 GB on a ~16 Mbit/s uplink took 31 min; each embedding job took 10–23 min, all running in parallel.
+
+## Pilot (28 Nov 18:22–18:47)
+
+Four files (A, B, C with symbol names; V with Ensembl names). It found: gate AUROC 0.717; identity 98–100%; 0.3 credits per job + 9e-6 per cell; deterministic embeddings across jobs. It also found three fixes, now built into the screen: (1) Ensembl IDs as `var_names`, because Helical maps outdated atlas symbols such as WARS, CYR61 and WISP1 to nothing; (2) skip genes outside the vocabulary (their Δ is exactly 0); (3) DE-stratified nulls, because random genes never reach |Wald| > 5. Details: `pilot/`, `pilot_build.py`, `pilot_score.py`.
