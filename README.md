@@ -33,3 +33,4 @@ Commit the aligned documentation and .gitignore together. Keep raw data, environ
 - [Ranking methodology](shared-docs/dae.methodology.md) (Word copy: `IBD_Target_Ranking_Methodology.docx`): five RWR seed sets including Geneformer, a degree-matched null against hub bias, and a PATH-style learned ranker only when known targets support it.
 - [Pipeline flowchart](shared-docs/dae.pipeline.pdf) ([HTML source](shared-docs/dae.pipeline.html)): shared evidence stages, then a decision on known-target count that splits into Route A (no reliable targets: RWR fusion, stability checks) and Route B (enough targets: learned ranker benchmarked on withheld targets).
 - [External databases by stage](shared-docs/dae.databases.md).
+- [Features and databases to find](shared-docs/dae.features.md): every gene-table feature with its source, status and owner, and the databases still to obtain in priority order.

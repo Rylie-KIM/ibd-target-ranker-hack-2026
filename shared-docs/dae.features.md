@@ -1,0 +1,43 @@
+# Features and databases to find
+
+Checked against `main` on 28 Nov 2026. Module names follow PLAN.md (S1–S7); column names follow the shared gene table (PLAN §6.2), with extra columns for the RWR route in `dae.methodology.md`.
+
+Status: **Have** = in the repo; **Partial** = in the repo but needs rerunning or cleaning; **To find** = not yet obtained.
+
+## 1. Features (one row per gene)
+
+| Module | Feature columns | Built from | Status | Owner |
+| --- | --- | --- | --- | --- |
+| IDs and filters | `ensembl_id`, `symbol`, `protein_coding`, `exclude_reason`, `downweight_reason` | Atlas `var["gene_ids"]`, HGNC, Ensembl biotypes, curated lists, DepMap | Partial: `junk_gene` and ambient flags exist in `results/de/de_summary.csv`; biotypes, DepMap and stress/cell-cycle lists to find | Seoyeon |
+| S1 DE | `de_score_<context>`, `de_lfc_*`, `de_padj_*`, `de_direction`, `de_replicates` | Atlas, PyDESeq2 | Partial: first pass in `results/de/`; rerun with PLAN S1 settings | Batuhan |
+| S2 expansion | `s2_score`, `s2_state` | Atlas (per-donor state proportions, state markers) | To build | Batuhan |
+| S3 Geneformer | `s3_z`, `s3_context`, `s3_pass`, `s3_status` (tested / untested) | Atlas + Helical Geneformer | To build | Pat |
+| S4 ligand–receptor | `lr_score`, `lr_best_pair`, `lr_role` | Atlas + LIANA consensus resource | To build; resource to find | Seoyeon |
+| S5 genetics | `gen_score` (max of IBD and CD `genetic_association`), `gen_gwas_finemapped`, `gen_coloc` (optional), `gen_animal_model` (separate, optional) | Open Targets 26.09, GWAS Catalog, IIBDGC fine-mapping, IBDverse colocalisation | Partial: Open Targets per-datatype scores in `results/opentargets/ibd_gene_evidence.csv`; GWAS fine-mapping and coloc to find | Dae |
+| S6 clinical | `clin_score`, `clin_best_drug`, `clin_stage`, `label_positive`, `mechanism_group` | Open Targets `drugAndClinicalCandidates` | Have: `results/labels/ibd_target_labels.csv` (92 positives, 63 mechanism groups). Evaluation and labels only, never a ranking input in Route B | Dae |
+| S7 network | `net_degree`, `net_frac_disease_nbrs`, `net_dist_mean`, `net_dist_min`, `net_pagerank`, `net_unmapped` | STRING v12 | To find (download) and build | Dae |
+| RWR route | `rwr_raw_<S>`, `rwr_z_<S>` per seed set (degree-matched null), `rwr_fused` | STRING v12 + seed sets S1, S2, S3, S4, S5 | To build after S7 network | Dae |
+| Review only | `essential_depmap`, `tractability`, `tdl`, `loeuf`, `location`, `mechanism` | DepMap, Open Targets tractability, Pharos/TCRD, gnomAD, HPA, Reactome/Hallmark | To find | Seoyeon / Dae |
+| Output | `learned_score`, `final_score`, `rank` | Route A fusion or Route B learned ranker | To build | Dae |
+
+Route check: 92 positive genes across 63 mechanism groups is likely enough for mechanism-grouped 5-fold testing, so Route B looks viable. Confirm the fold sizes before committing to it.
+
+## 2. Databases to find, in priority order
+
+| # | Database | File or access | Feeds | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | STRING v12, human (9606) | `9606.protein.links.detailed.v12.0.txt.gz`, `9606.protein.aliases.v12.0.txt.gz`, `9606.protein.info.v12.0.txt.gz` from string-db.org | S7, RWR | Exclude ribosomal and respiratory-chain hubs before scoring. Record the checksum |
+| 2 | HGNC complete set + Ensembl biotypes | HGNC `hgnc_complete_set.txt`; Ensembl BioMart (pin the release) | IDs, filters | Locus group, gene families (ribosomal, Ig, TCR, histone), previous symbols for the `-1` duplicates |
+| 3 | LIANA consensus resource | `pip install liana`; `liana.resource.select_resource("consensus")` | S4 | Pin the liana version; complexes need every subunit |
+| 4 | IBD GWAS fine-mapping | IIBDGC fine-mapping (Huang et al. 2017) credible sets; GWAS Catalog GCST004131 (IBD), GCST004132 (CD), GCST004133 (UC) | S5 | Gene mapping by credible-set membership or nearest gene; keep provenance |
+| 5 | DepMap common essentials | `CRISPRInferredCommonEssentials.csv` (current DepMap release) | Filter (×0.3) | Unless S5/S6 evidence |
+| 6 | Curated artefact lists | Dissociation stress (van den Brink et al. 2017); cell cycle (Tirosh et al. 2016); housekeeping (Eisenberg and Levanon 2013) | Filter (×0.5) | Store as small CSVs with source |
+| 7 | IBDverse colocalisation | BioStudies S-BSST2922: `base_coloc.zip`, `IBDverse_multitissue_annotation.csv` | S5 (optional) | Only if external priors are allowed; discloses cohort overlap |
+| 8 | Mechanism gene sets | MSigDB Hallmark; Reactome | Diversity pass, review | Freeze before evaluating rankings |
+| 9 | Review annotations | Open Targets tractability (same API), Pharos/TCRD target development level, gnomAD LOEUF, Human Protein Atlas location | Review only | Never ranking inputs |
+| 10 | Published IBDverse DE | BioStudies S-BSST2944: `DGE.zip` | Comparator | After the local baseline |
+| 11 | Kong et al. 2023 terminal ileum | On Batuhan's laptop | External validation | Optional |
+
+Already have: Open Targets 26.09 IBD/CD/UC evidence and cleaned drug-target labels (`results/opentargets/`, `results/labels/`); first-pass DE (`results/de/`).
+
+Open question for the organisers (PLAN §11): are disease-association and clinical priors allowed? If not, S6 weight is 0 and S5 uses GWAS fine-mapping only.
