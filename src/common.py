@@ -152,6 +152,11 @@ MAIN_FILES = {
     "ranking": ("gene_table.csv", ["ensembl_id", "symbol"]),
 }
 
+DIRECTIONS = ("up", "down", "none")
+SEED_VALUES = (0, 1)
+ACTIONS = ("remove", "demote")
+SUBMISSION_COLS = ["rank", "gene"]
+# Written with plain hyphens; PLAN §6.2 may use en dashes (JAK–STAT), the sync check treats them alike.
 MECHANISMS = (
     "TNF", "IL-23/Th17", "JAK-STAT/cytokine receptors", "IL-1/inflammasome", "OSM/stromal",
     "leukocyte and monocyte trafficking", "microbe sensing/autophagy", "epithelial barrier",
@@ -167,13 +172,13 @@ def _check_values(df: pd.DataFrame, stage: str) -> None:
     if MAIN_FILES[stage][1] is SOURCE_COLS:
         if not pd.api.types.is_numeric_dtype(df["score"]) or df["score"].isna().any():
             _fail(stage, "`score` must be numeric with no blanks (leave out genes without a score)")
-        bad = set(df["direction"].astype(str)) - {"up", "down", "none"}
+        bad = set(df["direction"].astype(str)) - set(DIRECTIONS)
         if bad:
             _fail(stage, f"`direction` must be up/down/none, got {sorted(bad)[:5]}")
-        if not set(df["seed"].unique()) <= {0, 1}:
+        if not set(df["seed"].unique()) <= set(SEED_VALUES):
             _fail(stage, "`seed` must be 0 or 1")
     elif stage == "filters":
-        bad = set(df["action"].astype(str)) - {"remove", "demote"}
+        bad = set(df["action"].astype(str)) - set(ACTIONS)
         if bad:
             _fail(stage, f"`action` must be remove/demote, got {sorted(bad)}")
         if df["reason"].isna().any():
@@ -240,6 +245,6 @@ def write_submission(genes: Iterable[str], n: int) -> Path:
     if g.str.match(r".+-1$").any():
         print("warning: genes ending in '-1' — check they are real symbols, not atlas duplicates")
     path = results_dir("submissions") / f"submission_{n}.csv"
-    pd.DataFrame({"rank": range(1, 101), "gene": g}).to_csv(path, index=False)
+    pd.DataFrame(dict(zip(SUBMISSION_COLS, [range(1, 101), g]))).to_csv(path, index=False)
     print(f"[submissions] wrote {path.relative_to(ROOT)}")
     return path

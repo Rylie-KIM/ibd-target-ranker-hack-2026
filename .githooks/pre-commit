@@ -1,0 +1,12 @@
+#!/bin/sh
+# Contract sync check (PLAN §10): PLAN.md table and src/common.py must agree.
+# One-time setup per clone:  git config core.hooksPath .githooks
+# Runs only when PLAN.md or src/common.py is part of the commit.
+if git diff --cached --name-only | grep -qE '^(PLAN\.md|src/common\.py)$'; then
+  PY=.venv/bin/python
+  [ -x "$PY" ] || PY=python3
+  "$PY" -m src.check_contracts || {
+    echo "pre-commit: commit blocked. Fix the mismatch above (bypass only in an emergency: git commit --no-verify)."
+    exit 1
+  }
+fi

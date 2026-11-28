@@ -1,0 +1,17 @@
+name: contracts
+# PLAN §10: the main-file contract table in PLAN.md and src/common.py must agree.
+on:
+  push:
+    paths: ["PLAN.md", "src/common.py", "src/check_contracts.py", ".github/workflows/contracts.yml"]
+  pull_request:
+    paths: ["PLAN.md", "src/common.py", "src/check_contracts.py", ".github/workflows/contracts.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy
+      - run: python -m src.check_contracts

@@ -86,6 +86,7 @@ S4 and the network step carry most of the new signal and are new code: get them 
 | `results/de/` | PyDESeq2 pseudobulk, 7 subtypes × 3 contrasts × cohorts; `de_summary.csv` with signed Wald scores, replication flags, 246 `exclude_reason` genes (180 junk, 57 ambient, 9 both) | First pass. Design `~ sex + cohort + condition`, ≥ 20 cells. Good enough for Submission 1; rerun with §4 settings for Submission 2 |
 | `results/opentargets/` | Open Targets 26.09: per-datatype association scores for 10,778 genes, drug × target × trial table, `clinical_flag` | Final |
 | `results/labels/` | `ibd_target_labels.csv`: 299 genes with an IBD trial, **92 positives in 63 mechanism groups** (14 approved, 21 phase 3, 45 phase 2, 12 phase 1; 12 of them failed for efficacy), `clin_score`, `mechanism_group`, `expressed_in_focus` | Final. Symptom drugs dropped, broad immunosuppressants not positive, IL17A/IL17RA removed. Its README's "restrict positives to focus-expressed genes" is superseded: we use all 92 (scoring is cell-type agnostic) |
+| `src/`, `external/`, `results/<stage>/` | Pipeline skeleton (§10): `src/common.py` (paths, gene key, percentiles over U, `write_result()` contract checks, tested on the atlas), a `run.py` stub per stage, `external/<stage>/SOURCE.md` templates, empty result folders; `src/check_contracts.py` + `.githooks/pre-commit` + GitHub Actions keep the §10 contract table and `common.py` in sync | Done. Stubs raise `NotImplementedError` until owners fill them. **Everyone: merge `origin/main`, then `git config core.hooksPath .githooks` once** |
 
 Replication so far (inflamed vs healthy): 114 fibroblast genes and 806 macrophage genes replicate in both cohorts. Early signals: OSMR up in fibroblasts (replicates); OSM up in S100A8/9+ monocytes; IL1B, CXCL9, FCGR1A, FCGR3A up in macrophages; CXCL1, CXCL6, PDPN, STAT1 up in fibroblasts; IL1R1 on inflamed fibroblasts.
 
@@ -343,6 +344,28 @@ write_result(df, "s4_signalling")   # → results/s4_signalling/s4_signalling.cs
 
 **Who changes it:** **nobody edits `common.py` on their own branch.** It is not frozen for ever: it changes when the contract changes (a new column, a new stage, a new check). Then (1) the contract table above is edited first and the team is told, (2) Batuhan makes the matching change in `common.py`, (3) everyone merges `origin/main`. If you need a helper only your stage uses, put it in your own stage folder instead. If `write_result` rejects your file, fix the file, not the check.
 
+**When `common.py` must change with this table:** a required column is added, removed or renamed; an allowed value changes (`direction`, `seed`, `action`, the 12 mechanisms in §6.2); a stage or main file is added or renamed. **No change needed** for extra columns you append to your own main file (kept after the required ones) or for intermediate files in your stage folder.
+
+**Sync check (automatic).** `src/check_contracts.py` reads the contract table above and the §6.2 mechanism panel, and compares them with `common.MAIN_FILES`, `SUBMISSION_COLS`, `DIRECTIONS`, `SEED_VALUES`, `ACTIONS` and `MECHANISMS` (en dashes and hyphens treated alike). It runs:
+- **before each commit** that touches `PLAN.md` or `src/common.py`, via `.githooks/pre-commit`. **One-time setup per clone:** `git config core.hooksPath .githooks`. A mismatch blocks the commit; `--no-verify` only in an emergency;
+- **on GitHub** for every push or pull request touching those files (`.github/workflows/contracts.yml`), so a clone without the hook is still caught;
+- by hand: `.venv/bin/python -m src.check_contracts`.
+
+So a contract change is one commit with both files: edit this table, edit `common.py`, run the check, commit, tell the team to merge `origin/main`.
+
+#### Working rules and cautions (summary)
+
+1. **Start of every block:** `git merge origin/main`. First time only: `git config core.hooksPath .githooks`.
+2. **Write only in your own stage folders** (`src/<stage>/`, `external/<stage>/`, `results/<stage>/`). Read other stages only through their main file, via `common.read_result()`.
+3. **Always save the main file with `common.write_result(df, stage)`**, never `df.to_csv` directly: the check is the point.
+4. **Gene key is `ensembl_id` without version.** Map symbols with `common.symbol_to_ensembl()`; atlas `-1` names (RGS5-1) are duplicates, not genes.
+5. **Never overwrite `results/de/`, `results/opentargets/`, `results/labels/`** (finished inputs from `scripts/`). The Sub 2 DE rerun goes to `results/s1_de/pseudobulk/`.
+6. **Every external file gets a row in `external/<stage>/SOURCE.md`** (URL, version, date, SHA-256) before use. Files over 50 MB stay out of git (`.gitignore` covers STRING downloads and `*.h5ad`).
+7. **Commit a header-correct main file early**, even with a few rows, so ranking can be wired up.
+8. **Contract changes:** PLAN table first, then `common.py` (Batuhan), in one commit; the sync check must pass.
+9. **Keep `results/<stage>/README.md` current:** command, inputs, date, row counts.
+10. **`run.py` files are stubs** that raise `NotImplementedError` until their owner writes them; `src/ranking/run.py` must treat a missing main file as "source not available", not as an error.
+
 
 **Main-file contracts** (key = `ensembl_id` without version; `symbol` always alongside; one row per gene):
 
@@ -355,6 +378,7 @@ write_result(df, "s4_signalling")   # → results/s4_signalling/s4_signalling.cs
 | `exclusions.csv` | `ensembl_id, symbol, action, reason` (`action` ∈ remove/demote) |
 | `mechanisms.csv` | `ensembl_id, symbol, mechanism` (one of the 12 in §6.2) |
 | `s3_geneformer.csv` | `ensembl_id, symbol, tested, delta, z, ci_low, passed` |
+| `gene_table.csv` | `ensembl_id, symbol`, then any columns `src/ranking/run.py` adds (all s_k, n(g), RRF, block, final rank) |
 | `submission_<n>.csv` | `rank, gene` |
 
 Intermediate files inside a stage folder are free-form: only the owner reads them.
