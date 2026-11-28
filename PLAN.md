@@ -117,17 +117,17 @@ Every source writes `results/sX_*.csv` with `ensembl_id, symbol, score, directio
 
 **Gene universe U:** protein-coding genes with an Ensembl ID, detected (≥ 1 UMI) in ≥ 5% of cells of at least one of the 57 labels. Percentiles are always taken over U; a gene with no score in a source gets percentile 0.
 
-**S1 DE · Batuhan · Must.**
+**S1 DE · Dae · Must.**
 - *Submission 1:* existing `results/de/de_summary.csv`. Score = largest |Wald statistic| (`de_score_*`, CD_inflamed vs Healthy, all donors) over fibroblasts, the four macrophage subtypes and S100A8/9+ monocytes; ×0.5 if Discovery and Replication disagree in direction. Drop the 246 `exclude_reason` genes.
 - *Submission 2 rerun:* pseudobulk per donor × label, ≥ 10 cells, ≥ 10 donors per arm; design `~ n_genes_mean + sex + age_binned_10 + chip_version + condition`; score = `|shrunken log2FC| × min(10, −log10 padj)`, same direction rule.
 - Up and down genes both count; store direction.
 - **Seeds:** the 200 highest-scoring genes among those that replicate (padj < 0.05 in both cohorts, same direction).
 
-**S2 myeloid states · Batuhan · Should.** Per donor, share of S100A8/9+ monocytes, SOD2+ monocytes and CXCL9/10+ macrophages among all macrophages + monocytes; inflamed vs healthy, Wilcoxon. Markers: pseudobulk DE of each state vs CD163-hi/lo macrophages in the same donors. Score = expansion effect × marker log2FC (best state). **Seeds:** top 50 markers. Brings in IL1B, OSM, TREM1-type genes.
+**S2 myeloid states · Dae · Should.** Per donor, share of S100A8/9+ monocytes, SOD2+ monocytes and CXCL9/10+ macrophages among all macrophages + monocytes; inflamed vs healthy, Wilcoxon. Markers: pseudobulk DE of each state vs CD163-hi/lo macrophages in the same donors. Score = expansion effect × marker log2FC (best state). **Seeds:** top 50 markers. Brings in IL1B, OSM, TREM1-type genes.
 
 **S4 ligand–receptor · Seoyeon · Must.** Senders all 57 labels → receivers the focus labels, and the reverse. Per donor: `sqrt(ligand mean log-CP10k × receptor mean log-CP10k)`; complexes use the lowest subunit. Inflamed minus healthy across donors (≥ 10 per arm), Wilcoxon, BH. Each gene takes its best pair: score = −log10 p of that pair, direction = sign, context = pair and role (ligand/receptor). **Seeds:** genes of pairs with BH < 0.1, top 100. This is how TNF, TNFSF15, MADCAM1 and OSM→OSMR enter.
 
-**S5 genetics · Dae · Must.** Score = max of `IBD_genetic_association` and `Crohn_genetic_association` from `results/opentargets/ibd_gene_evidence.csv`. Genetic evidence only. **Seeds:** top 150 genes. *Fallback if Open Targets is not allowed:* GWAS Catalog de Lange 2017 mapped genes, score = −log10 p of the best lead SNP.
+**S5 genetics · Batuhan · Must.** Score = max of `IBD_genetic_association` and `Crohn_genetic_association` from `results/opentargets/ibd_gene_evidence.csv`. Genetic evidence only. **Seeds:** top 150 genes. *Fallback if Open Targets is not allowed:* GWAS Catalog de Lange 2017 mapped genes, score = −log10 p of the best lead SNP.
 
 **S6 clinical labels · Batuhan · done.** `results/labels/ibd_target_labels.csv`. Used in exactly three places and **never as an input to the evidence ranking**:
 1. the clinical block of the final list (§6.2);
@@ -147,7 +147,7 @@ Every source writes `results/sX_*.csv` with `ensembl_id, symbol, score, directio
 
 ---
 
-## 5. Network propagation · Pat (while Helical jobs run) · Should
+## 5. Network propagation · Seoyeon · Should
 
 One random walk with restart (RWR) **per source** (S1, S2, S4, S5), each spreading that source's evidence over the protein network.
 
@@ -158,7 +158,7 @@ One random walk with restart (RWR) **per source** (S1, S2, S4, S5), each spreadi
 
 ---
 
-## 6. Ranking · Dae
+## 6. Ranking · Batuhan
 
 ### 6.1 Evidence ranking (no weights)
 
@@ -192,7 +192,7 @@ PATH-style (Baltušytė et al., *Commun Chem* 2026): learn from known targets wh
 
 ---
 
-## 7. Held-out test · Dae · Should
+## 7. Held-out test · Batuhan · Should
 
 Run once the evidence ranking exists, before Submission 2. It answers "is our evidence ranking better than simpler alternatives?" using known targets the ranking never saw.
 
@@ -218,7 +218,7 @@ Applied before ranking, each with a reason in `results/exclusions.csv`. Resolve 
 
 ---
 
-## 9. Checks before each submission · Dae
+## 9. Checks before each submission · Batuhan
 
 - 100 unique genes, ranks 1–100, header `rank,gene`, no blanks; 0 genes the filters remove.
 - Clinical block: contains TNF, IL23A, IL12B, ITGA4, ITGB7, JAK1, TYK2, S1PR1, TNFSF15 (if not, the label join is broken).
@@ -236,17 +236,17 @@ Applied before ranking, each with a reason in `results/exclusions.csv`. Resolve 
 
 | Person | Owns |
 |---|---|
-| **Batuhan** | S1 (Submission 1 from existing run, rerun for Submission 2), DE baseline replica, S2; labels (done) |
-| **Seoyeon** | S4, filters/exclusions, mechanism tags + diversity cap, rationale |
-| **Dae** | Gene universe + ID mapping, S5, merge into the gene table, evidence ranking, clinical block, §7 test, checks, export; learned model if time |
-| **Pat** | Helical: S3 round trip → pilot → second context; STRING network + per-source RWR with null (§5) while jobs run |
+| **Dae** | S1 (Submission 1 from existing run, rerun for Submission 2), DE baseline replica, S2 myeloid states |
+| **Batuhan** | Drug status: labels (done), clinical block; S5 genetics; gene universe + ID mapping, merge into the gene table, evidence ranking, §7 test, checks, export; learned model if time |
+| **Seoyeon** | STRING network + per-source RWR with null (§5); S4; filters/exclusions, mechanism tags + diversity cap, rationale |
+| **Pat** | Helical: S3 round trip → pilot → second context |
 
 **Saturday**
 - [ ] **17:30** Agree this plan. Ask staff the §12 questions. Everyone merges `origin/main`.
-- [ ] **17:30–19:00** S1 scores from existing run (Batuhan) · S4, filters (Seoyeon) · universe, S5, merge and ranking script (Dae) · Helical round trip, STRING download and RWR (Pat).
+- [ ] **17:30–19:00** S1 scores from existing run (Dae) · universe, S5, merge and ranking script (Batuhan) · STRING download and RWR, S4, filters (Seoyeon) · Helical round trip (Pat).
 - [ ] **19:00** First ranking (direct scores, + network if ready); checks; rationale draft.
 - [ ] **19:45** Export check. **20:00 Submission 1.**
-- [ ] **Evening (stop by midnight):** network for all sources, S2, S1 rerun, diversity cap, §7 test, ranking C; S3 pilot run and scoring (Pat). Could tier only after these.
+- [ ] **Evening (stop by midnight):** network for all sources (Seoyeon), S2 and S1 rerun (Dae), diversity cap (Seoyeon), §7 test and ranking C (Batuhan); S3 pilot run and scoring (Pat). Could tier only after these.
 
 **Sunday**
 - [ ] **08:30** Hard cut-off: anything not working is dropped. Apply S3 passes; learned-model decision from §7 if built; rerun checks.
