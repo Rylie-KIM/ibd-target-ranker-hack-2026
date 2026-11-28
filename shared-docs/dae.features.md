@@ -41,3 +41,26 @@ Route check: 92 positive genes across 63 mechanism groups is likely enough for m
 Already have: Open Targets 26.09 IBD/CD/UC evidence and cleaned drug-target labels (`results/opentargets/`, `results/labels/`); first-pass DE (`results/de/`).
 
 Open question for the organisers (PLAN §11): are disease-association and clinical priors allowed? If not, S6 weight is 0 and S5 uses GWAS fine-mapping only.
+
+## 3. Learned-model features (minimal set, agreed 28 Nov)
+
+One row per Ensembl gene ID. Ten features. Genes not in STRING are dropped when the network is built, so every row has a network score.
+
+| Section | Feature | What it is |
+| --- | --- | --- |
+| DE | `de_lfc_fibro` | Shrunken log2 fold change in fibroblasts, inflamed vs healthy |
+| DE | `de_p_fibro` | −log10 adjusted P in fibroblasts, capped at 10 |
+| DE | `de_lfc_myeloid` | Shrunken log2FC in the macrophage or monocyte subtype with the strongest change |
+| DE | `de_p_myeloid` | −log10 adjusted P for that same subtype, capped at 10 |
+| Expression | `expr_max` | log(1 + CPM), highest across the focus cell types |
+| Expansion states | `s2_score` | Best marker score in an expanding inflammatory state |
+| Signalling | `lr_score` | −log10 P of the gene's best ligand–receptor pair (0 if in no pair) |
+| Genetics | `gen_score` | Open Targets genetic-association score (max of IBD and Crohn's) |
+| Network | `rwr_score` | Mean degree-corrected RWR percentile across the four sources, rebuilt inside each fold |
+| Network | `net_degree` | log(1 + STRING connections) |
+
+`de_lfc_myeloid` and `de_p_myeloid` come from the same subtype.
+
+**Kept in the table, never features:** `label`, `mechanism_group` (fold grouping), Geneformer shift and pass flag (information only), druggability, essentiality, clinical stage, exclusion reason.
+
+**Normalisation** (fitted on training folds only, inside a scikit-learn `Pipeline`): clip fold changes to ±5; cap −log10 P at 10; log-transform CPM and degree; then z-score every column with the training fold's mean and SD.
