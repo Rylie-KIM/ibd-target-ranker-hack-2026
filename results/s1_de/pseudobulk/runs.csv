@@ -1,0 +1,16 @@
+subtype,cohort,n_infl,n_healthy,status,design,dropped,genes_tested,padj_lt_0.05
+fibro,all,48,104,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,12825.0,601.0
+fibro,Discovery,22,50,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,10957.0,87.0
+fibro,Replication,26,54,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,11428.0,165.0
+macro_CD163lo,all,60,177,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,8319.0,586.0
+macro_CD163lo,Discovery,25,90,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,6680.0,169.0
+macro_CD163lo,Replication,35,87,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,7410.0,211.0
+macro_CD163hi,all,57,148,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,13667.0,2819.0
+macro_CD163hi,Discovery,25,72,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,12402.0,923.0
+macro_CD163hi,Replication,32,76,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,12907.0,1247.0
+macro_ITGA4,all,60,93,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,14187.0,1645.0
+macro_ITGA4,Discovery,26,43,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,12473.0,353.0
+macro_ITGA4,Replication,34,50,ok,~ n_genes_mean + sex + age_binned_10 + chip_version + condition,,13113.0,370.0
+macro_CXCL9,all,26,6,skipped: < 10 donors in an arm,,,,
+mono_S100A8,all,43,9,skipped: < 10 donors in an arm,,,,
+mono_SOD2,all,19,4,skipped: < 10 donors in an arm,,,,
