@@ -1,0 +1,35 @@
+{
+  "set": "abc",
+  "label": "Fibroblasts",
+  "n_reference": 300,
+  "n_control": 300,
+  "cells_per_gene": 60,
+  "min_detection": 0.1,
+  "seed": 20261128,
+  "files": [
+    {
+      "name": "pilot_A",
+      "file": "results/s3_geneformer/embeddings/pilot/pilot_A.h5ad",
+      "cells": 1800,
+      "genes": 20,
+      "bytes": 17363725,
+      "var_names": "symbol"
+    },
+    {
+      "name": "pilot_B",
+      "file": "results/s3_geneformer/embeddings/pilot/pilot_B.h5ad",
+      "cells": 1677,
+      "genes": 20,
+      "bytes": 17044001,
+      "var_names": "symbol"
+    },
+    {
+      "name": "pilot_C",
+      "file": "results/s3_geneformer/embeddings/pilot/pilot_C.h5ad",
+      "cells": 9240,
+      "genes": 150,
+      "bytes": 88509496,
+      "var_names": "symbol"
+    }
+  ]
+}
