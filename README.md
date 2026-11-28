@@ -14,4 +14,5 @@ Ranked top-100 target list (CSV) is scored on hit recovery, coverage of IBD biol
 | `shared-docs/sy.plan.md` | Team concept guide and plan (English, diagrams): task and scoring, how counts arise, h5ad structure, all 57 cell types, foundation models, in-silico perturbation, ligand–receptor, gene filters, rank fusion, MCP, external databases, pipeline options P1–P12 with methods and a two-submission plan |
 | `shared-docs/dae.methodology.md` | Dae's seven-step ranking methodology (markdown copy of `IBD_Target_Ranking_Methodology.docx`): five RWR seed sets including Geneformer, degree-matched null against hub bias, conditional PATH-style learned ranker |
 | `shared-docs/dae.pipeline.html` / `.pdf` | Stage-by-stage flowchart of that pipeline with settings, equations and revisions marked |
+| `shared-docs/dae.databases.md` | Planned external databases by pipeline stage (identifiers, ligand–receptor, genetics, STRING, held-out drug targets, review annotations, artefact lists) |
 | `scripts/show_data.py` | Quick look: list `data/`, print the AnnData summary, `obs`/`var`/`uns` samples and a raw-count table for a few cells (`--label Fibroblasts --n 8`) |
