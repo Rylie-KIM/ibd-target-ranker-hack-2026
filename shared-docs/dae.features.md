@@ -9,16 +9,16 @@ Status: **Have** = in the repo; **Partial** = in the repo but needs rerunning or
 | Module | Feature columns | Built from | Status | Owner |
 | --- | --- | --- | --- | --- |
 | IDs and filters | `ensembl_id`, `symbol`, `protein_coding`, `exclude_reason`, `downweight_reason` | Atlas `var["gene_ids"]`, HGNC, Ensembl biotypes, curated lists, DepMap | Partial: `junk_gene` and ambient flags exist in `results/de/de_summary.csv`; biotypes, DepMap and stress/cell-cycle lists to find | Seoyeon |
-| S1 DE | `de_score_<context>`, `de_lfc_*`, `de_padj_*`, `de_direction`, `de_replicates` | Atlas, PyDESeq2 | Partial: first pass in `results/de/`; rerun with PLAN S1 settings | Batuhan |
-| S2 expansion | `s2_score`, `s2_state` | Atlas (per-donor state proportions, state markers) | To build | Batuhan |
-| S3 Geneformer | `s3_z`, `s3_context`, `s3_pass`, `s3_status` (tested / untested) | Atlas + Helical Geneformer | To build | Pat |
+| S1 DE | `de_score_<context>`, `de_lfc_*`, `de_padj_*`, `de_direction`, `de_replicates` | Atlas, PyDESeq2 | Partial: first pass in `results/de/`; rerun with PLAN S1 settings | Dae |
+| S2 expansion | `s2_score`, `s2_state` | Atlas (per-donor state proportions, state markers) | To build | Dae |
+| S3 Geneformer | `tested`, `delta`, `z`, `ci_low`, `passed` for every gene in the top N (300) of the ranked list | Atlas + Helical Geneformer, run after the ranking | To build. Not a ranking source or feature: only the bounded refinement of ranks 51–300 (PLAN §4 S3) | Pat |
 | S4 ligand–receptor | `lr_score`, `lr_best_pair`, `lr_role` | Atlas + LIANA consensus resource | To build; resource to find | Seoyeon |
-| S5 genetics | `gen_score` (max of IBD and CD `genetic_association`), `gen_gwas_finemapped`, `gen_coloc` (optional), `gen_animal_model` (separate, optional) | Open Targets 26.09, GWAS Catalog, IIBDGC fine-mapping, IBDverse colocalisation | Partial: Open Targets per-datatype scores in `results/opentargets/ibd_gene_evidence.csv`; GWAS fine-mapping and coloc to find | Dae |
-| S6 clinical | `clin_score`, `clin_best_drug`, `clin_stage`, `label_positive`, `mechanism_group` | Open Targets `drugAndClinicalCandidates` | Have: `results/labels/ibd_target_labels.csv` (92 positives, 63 mechanism groups). Evaluation and labels only, never a ranking input in Route B | Dae |
-| S7 network | `net_degree`, `net_frac_disease_nbrs`, `net_dist_mean`, `net_dist_min`, `net_pagerank`, `net_unmapped` | STRING v12 | To find (download) and build | Dae |
-| RWR route | `rwr_raw_<S>`, `rwr_z_<S>` per seed set (degree-matched null), `rwr_fused` | STRING v12 + seed sets S1, S2, S3, S4, S5 | To build after S7 network | Dae |
+| S5 genetics | `gen_score` (max of IBD and CD `genetic_association`), `gen_gwas_finemapped`, `gen_coloc` (optional), `gen_animal_model` (separate, optional) | Open Targets 26.09, GWAS Catalog, IIBDGC fine-mapping, IBDverse colocalisation | Partial: Open Targets per-datatype scores in `results/opentargets/ibd_gene_evidence.csv`; GWAS fine-mapping and coloc to find | Batuhan |
+| S6 clinical | `clin_score`, `clin_best_drug`, `clin_stage`, `label_positive`, `mechanism_group` | Open Targets `drugAndClinicalCandidates` | Have: `results/labels/ibd_target_labels.csv` (92 positives, 63 mechanism groups). Evaluation and labels only, never a ranking input in Route B | Batuhan |
+| S7 network | `net_degree`, `net_frac_disease_nbrs`, `net_dist_mean`, `net_dist_min`, `net_pagerank`, `net_unmapped` | STRING v12 | To find (download) and build | Seoyeon |
+| RWR route | `rwr_raw_<S>`, `rwr_z_<S>` per seed set (degree-matched null), `rwr_fused` | STRING v12 + seed sets S1, S2, S4, S5 | To build after S7 network | Seoyeon |
 | Review only | `essential_depmap`, `tractability`, `tdl`, `loeuf`, `location`, `mechanism` | DepMap, Open Targets tractability, Pharos/TCRD, gnomAD, HPA, Reactome/Hallmark | To find | Seoyeon / Dae |
-| Output | `learned_score`, `final_score`, `rank` | Route A fusion or Route B learned ranker | To build | Dae |
+| Output | `learned_score`, `final_score`, `rank` | Route A fusion or Route B learned ranker, then S3 refinement | To build | Batuhan |
 
 Route check: 92 positive genes across 63 mechanism groups is likely enough for mechanism-grouped 5-fold testing, so Route B looks viable. Confirm the fold sizes before committing to it.
 
@@ -61,6 +61,6 @@ One row per Ensembl gene ID. Ten features. Genes not in STRING are dropped when 
 
 `de_lfc_myeloid` and `de_p_myeloid` come from the same subtype.
 
-**Kept in the table, never features:** `label`, `mechanism_group` (fold grouping), Geneformer shift and pass flag (information only), druggability, essentiality, clinical stage, exclusion reason.
+**Kept in the table, never features:** `label`, `mechanism_group` (fold grouping), Geneformer shift and pass flag (used only for the bounded refinement after ranking), druggability, essentiality, clinical stage, exclusion reason.
 
 **Normalisation** (fitted on training folds only, inside a scikit-learn `Pipeline`): clip fold changes to ±5; cap −log10 P at 10; log-transform CPM and degree; then z-score every column with the training fold's mean and SD.

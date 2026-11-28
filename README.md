@@ -33,7 +33,7 @@ Commit the aligned documentation and .gitignore together. Keep raw data, environ
 
 ## Dae's proposal (shared-docs)
 
-- [Ranking methodology](shared-docs/dae.methodology.md) (Word copy: `IBD_Target_Ranking_Methodology.docx`): five RWR seed sets including Geneformer, a degree-matched null against hub bias, and a PATH-style learned ranker only when known targets support it.
-- [Pipeline flowchart](shared-docs/dae.pipeline.pdf) ([HTML source](shared-docs/dae.pipeline.html)): shared evidence stages, then a decision on known-target count that splits into Route A (no reliable targets: RWR fusion, stability checks) and Route B (enough targets: learned ranker benchmarked on withheld targets).
+- [Ranking methodology](shared-docs/dae.methodology.md) (Word copy: `IBD_Target_Ranking_Methodology.docx`): four RWR seed sets, a degree-matched null against hub bias, Geneformer run after ranking on the whole top 300 with bounded moves, and a PATH-style learned ranker only when known targets support it.
+- [Pipeline flowchart](shared-docs/dae.pipeline.pdf) ([HTML source](shared-docs/dae.pipeline.html)): matches PLAN.md: four evidence sources with per-source RWR, evidence-count ranking, a split on whether drug-target labels may be used (Route A: stability checks only; Route B: held-out test and clinical block), then Geneformer on every gene in the top 300 with a bounded ±50-place refinement.
 - [External databases by stage](shared-docs/dae.databases.md).
 - [Features and databases to find](shared-docs/dae.features.md): every gene-table feature with its source, status and owner, and the databases still to obtain in priority order.
