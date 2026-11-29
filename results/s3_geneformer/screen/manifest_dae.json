@@ -1,0 +1,39 @@
+{
+  "set": "dae",
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "ensembl",
+  "files": [
+    {
+      "name": "s3_dae_1",
+      "file": "results/s3_geneformer/embeddings/screen/s3_dae_1.h5ad",
+      "cells": 44954,
+      "genes": 845,
+      "bytes": 441985068
+    },
+    {
+      "name": "s3_dae_2",
+      "file": "results/s3_geneformer/embeddings/screen/s3_dae_2.h5ad",
+      "cells": 44981,
+      "genes": 850,
+      "bytes": 441579103
+    },
+    {
+      "name": "s3_dae_3",
+      "file": "results/s3_geneformer/embeddings/screen/s3_dae_3.h5ad",
+      "cells": 44960,
+      "genes": 841,
+      "bytes": 442693518
+    },
+    {
+      "name": "s3_dae_4",
+      "file": "results/s3_geneformer/embeddings/screen/s3_dae_4.h5ad",
+      "cells": 28511,
+      "genes": 531,
+      "bytes": 280039254
+    }
+  ],
+  "total_cells": 163406,
+  "total_bytes": 1606296943
+}

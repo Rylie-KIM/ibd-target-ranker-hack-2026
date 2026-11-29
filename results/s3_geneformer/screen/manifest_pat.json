@@ -1,0 +1,39 @@
+{
+  "set": "pat",
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "ensembl",
+  "files": [
+    {
+      "name": "s3_pat_1",
+      "file": "results/s3_geneformer/embeddings/screen/s3_pat_1.h5ad",
+      "cells": 44955,
+      "genes": 844,
+      "bytes": 443219112
+    },
+    {
+      "name": "s3_pat_2",
+      "file": "results/s3_geneformer/embeddings/screen/s3_pat_2.h5ad",
+      "cells": 44965,
+      "genes": 830,
+      "bytes": 441155045
+    },
+    {
+      "name": "s3_pat_3",
+      "file": "results/s3_geneformer/embeddings/screen/s3_pat_3.h5ad",
+      "cells": 44957,
+      "genes": 824,
+      "bytes": 439657103
+    },
+    {
+      "name": "s3_pat_4",
+      "file": "results/s3_geneformer/embeddings/screen/s3_pat_4.h5ad",
+      "cells": 31053,
+      "genes": 576,
+      "bytes": 306599755
+    }
+  ],
+  "total_cells": 165930,
+  "total_bytes": 1630631015
+}

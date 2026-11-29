@@ -1,0 +1,18 @@
+{
+  "set": "shared",
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "ensembl",
+  "files": [
+    {
+      "name": "s3_shared",
+      "file": "results/s3_geneformer/embeddings/screen/s3_shared.h5ad",
+      "cells": 9527,
+      "genes": 150,
+      "bytes": 90090804
+    }
+  ],
+  "total_cells": 9527,
+  "total_bytes": 90090804
+}

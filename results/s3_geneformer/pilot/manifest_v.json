@@ -1,0 +1,19 @@
+{
+  "set": "v",
+  "label": "Fibroblasts",
+  "n_reference": 300,
+  "n_control": 300,
+  "cells_per_gene": 60,
+  "min_detection": 0.1,
+  "seed": 20261128,
+  "files": [
+    {
+      "name": "pilot_V",
+      "file": "results/s3_geneformer/embeddings/pilot/pilot_V.h5ad",
+      "cells": 1790,
+      "genes": 16,
+      "bytes": 17459954,
+      "var_names": "ensembl"
+    }
+  ]
+}

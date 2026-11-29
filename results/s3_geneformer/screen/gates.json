@@ -1,0 +1,22 @@
+{
+  "auroc_donor_grouped": 0.713,
+  "auroc_pass": true,
+  "identity_min_null": 0.95,
+  "identity_median_null": 1.0,
+  "identity_pass_nulls": true,
+  "axis_gap": 0.86825,
+  "ref_minus_ctrl_on_axis": 0.7165,
+  "null_delta_mean": 0.002208715033561768,
+  "null_delta_sd": 0.005126426031439681,
+  "null_per_bin": {
+    "det0.0_de0": 17,
+    "det0.0_de1": 17,
+    "det0.0_de2": 7,
+    "det1.0_de0": 17,
+    "det1.0_de1": 17,
+    "det1.0_de2": 22,
+    "det2.0_de0": 16,
+    "det2.0_de1": 16,
+    "det2.0_de2": 21
+  }
+}
