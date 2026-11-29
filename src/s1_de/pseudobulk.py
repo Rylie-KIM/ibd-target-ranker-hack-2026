@@ -24,7 +24,17 @@ Writes results/s1_de/pseudobulk/:
                                        strength = |shrunk LFC| x min(10, -log10 padj) (the S1
                                        score); ties (e.g. all 0) go to the largest |LFC|
      de_myeloid_subtype                which subtype that was
+     expr_max, expr_max_subtype        log(1 + CPM) in the focus subtype where the gene is highest,
+                                       and which subtype that was (see "expr_max" below)
      de_tested_<subtype>, replicates_<subtype>, direction_agrees_<subtype>
+
+expr_max (PLAN §6.3, built from the all-donor DE runs): per subtype, CPM = baseMean / sum of baseMean
+over that run's tested genes x 1e6. baseMean (DESeq2 mean normalised count) scales with how many cells
+a pseudobulk sample has, so the raw values are not comparable across subtypes; dividing by the run's
+total makes them so. expr_max = log(1 + the highest CPM over the subtypes that ran). Genes not tested
+in any subtype (below the >= 5 counts in >= 10 donors filter, i.e. barely expressed) and ambient genes
+get 0. Subtypes skipped for too few donors (CXCL9/10+ macrophages, both monocyte states) are not in it.
+The value is already log-transformed: do not log it again in the model pipeline.
 
 Ambient rule (28 Nov, Seoyeon's review): the 66 genes flagged `ambient` in results/de/de_summary.csv
 are >= 20x higher in another lineage than in the focus cells, so their DE inside these focus labels is
@@ -172,6 +182,8 @@ def features(results, genes):
         tested = lfc.notna() & ~amb
         per[st] = pd.DataFrame({"lfc": lfc.fillna(0.0).where(~amb, 0.0), "p": p.fillna(0.0).where(~amb, 0.0)})
         per[st]["score"] = per[st]["lfc"].abs() * per[st]["p"]
+        cpm = r["baseMean"] / r["baseMean"].sum() * 1e6
+        per[st]["cpm"] = cpm.reindex(f.index).fillna(0.0).where(~amb, 0.0)
         f[f"de_tested_{st}"] = tested.astype(int)
         d, rr = results.get((st, "Discovery")), results.get((st, "Replication"))
         if d is not None and rr is not None:
@@ -196,7 +208,12 @@ def features(results, genes):
     f["de_lfc_myeloid"] = lfc_m.values[rows, col]
     f["de_p_myeloid"] = p_m.values[rows, col]
     f["de_myeloid_subtype"] = best.where(f[[f"de_tested_{s}" for s in mye]].sum(1) > 0, "")
-    lead = ["symbol", "de_lfc_fibro", "de_p_fibro", "de_lfc_myeloid", "de_p_myeloid", "de_myeloid_subtype"]
+    cpm = pd.concat({s: per[s]["cpm"] for s in per}, axis=1)
+    top = cpm.max(axis=1)
+    f["expr_max"] = np.log1p(top)
+    f["expr_max_subtype"] = cpm.idxmax(axis=1).where(top > 0, "")
+    lead = ["symbol", "de_lfc_fibro", "de_p_fibro", "de_lfc_myeloid", "de_p_myeloid", "de_myeloid_subtype",
+            "expr_max", "expr_max_subtype"]
     return f[lead + [c for c in f.columns if c not in lead]].reset_index()
 
 

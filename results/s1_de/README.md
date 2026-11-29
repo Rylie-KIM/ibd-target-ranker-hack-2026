@@ -23,6 +23,23 @@ capped at 10); `de_lfc_myeloid`, `de_p_myeloid` from the macrophage subtype with
 |shrunk LFC| × min(10, −log10 padj), named in `de_myeloid_subtype`. Untested genes have LFC 0 and
 p 0 (`de_tested_<subtype>` = 0). Also `replicates_<subtype>` and `direction_agrees_<subtype>`.
 
+`expr_max` (added 28 Nov, Dae): log(1 + CPM) in the focus subtype where the gene is highest, named in
+`expr_max_subtype`. CPM comes from the all-donor runs' `baseMean`, divided by that run's total
+`baseMean` × 1e6, because raw `baseMean` scales with pseudobulk depth (77k in CD163-lo vs 510k in
+ITGA4+ summed over genes) and would just pick the deepest subtype. Untested and ambient genes get 0;
+the three skipped subtypes are not in it. Already log-transformed. Rebuilt with `--features-only`; all
+other columns unchanged. 15,830 genes > 0; e.g. COL1A1 6.9 (fibro), CD163 5.8 (CD163-lo), ALB 0.
+
+Datasets for the learned ranker (PLAN §6.3), built by `python -m src.ranking.datasets` (column list in
+that module's docstring; tests in `tests/test_datasets.py`):
+- `results/ranking/dataset_ml.csv`: all 15,129 universe genes, 8 features (DE ×4, expr_max, s2_score,
+  lr_score, s3_z). Target `target_ibd_genetic_score` (last column) = Open Targets
+  `IBD_genetic_association` (1,695 genes > 0). No clinical data in either dataset (no known-target labels, verdicts or clinical
+  scores), to keep clinical-trial bias out of the model.
+- `results/ranking/dataset_rwr.csv`: the 9,664 universe genes in STRING, the 8 plus rwr_score and
+  net_degree; no target (not trained) and no Open Targets data (no gen_score; rwr_score averages only
+  the S1, S2 and S4 walks, leaving out the S5 Open Targets genetics walk).
+
 ## Ambient rule in `de_features.csv` (28 Nov, Seoyeon's review)
 
 The 66 genes flagged `ambient` in `results/de/de_summary.csv` are ≥ 20× higher in another lineage
