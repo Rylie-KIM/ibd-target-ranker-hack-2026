@@ -1,0 +1,11 @@
+{
+  "context": "macro",
+  "cells": 9782,
+  "cells_by_block": {
+    "inflamed": 6684,
+    "healthy": 3098
+  },
+  "split_half_cos_new_axis": 0.9693,
+  "axis_gap": 0.88607,
+  "axis_gate_pass": true
+}
