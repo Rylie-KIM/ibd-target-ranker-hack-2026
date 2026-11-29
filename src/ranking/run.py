@@ -7,10 +7,14 @@ Writes  results/ranking/gene_table.csv, results/submissions/submission_<n>.csv
 Evidence ranking (§6.1): per source k, s_k = percentile over U (network z not used yet); k supports g
 if s_k >= 0.95; primary key n(g) = number of supporting sources (demoted genes lose one); tie-break
 RRF = sum_k 1/(60 + rank_k); then Ensembl ID. Missing sources are skipped, never an error.
-Final list L (§6.2): clinical block (S6 positives, not removed by filters, by clin_score, n, RRF; cap 40)
-then the evidence block. S3 refinement and the diversity cap are not applied yet.
+Final list L (§6.2, decision 28 Nov): the evidence ranking after filters, then the diversity cap
+(at most 25 genes per mechanism in the top 100, from results/mechanisms/mechanisms.csv; skipped while
+that file does not exist). No clinical block: S6 labels are never read here (only src/eval/run.py
+reads them, for the held-out test). S3 enters like any source through its `score` column (blank for
+every gene since S3c: annotation only).
 
-Run from the repo root:  .venv/bin/python -m src.ranking.run [submission number, default 1]
+Run from the repo root:  .venv/bin/python -m src.ranking.run [submission number, default 2]
+(submission_1.csv was submitted on Saturday and is not rewritten by default.)
 """
 import sys
 import numpy as np
@@ -21,7 +25,7 @@ from src import common
 SOURCES = ["s1_de", "s2_states", "s3_geneformer", "s4_signalling", "s5_genetics"]
 SUPPORT = 0.95
 RRF_K = 60
-CLIN_CAP = 40
+MECH_CAP, TOP_N = 25, 100
 S1_SUBTYPES = ["fibro", "macro_CD163lo", "macro_CD163hi", "macro_ITGA4", "mono_S100A8"]
 
 
@@ -83,25 +87,31 @@ def evidence_table(sources=None) -> pd.DataFrame:
 
 
 def build_list(t: pd.DataFrame) -> pd.DataFrame:
-    lab = pd.read_csv(common.LABELS / "ibd_target_labels.csv")
-    lab = lab[lab["label_positive"] == True].copy()
-    lab["ensembl_id"] = common.symbol_to_ensembl(lab["symbol"]).values
-    ex = common.read_result("filters")
-    removed = set(ex.loc[ex.action == "remove", "ensembl_id"]) if ex is not None else set()
-    lab = lab[lab["ensembl_id"].notna() & ~lab["ensembl_id"].isin(removed)]
-    clin = lab[["ensembl_id", "symbol", "clin_score", "mechanism_group"]].merge(
-        t[["ensembl_id", "n_support", "rrf"]], on="ensembl_id", how="left").fillna({"n_support": 0, "rrf": 0})
-    clin = clin.sort_values(["clin_score", "n_support", "rrf"], ascending=False).head(CLIN_CAP)
-    clin["block"] = "clinical"
-    ev = t[~t["ensembl_id"].isin(clin["ensembl_id"])].copy()
-    ev["block"] = "evidence"
-    L = pd.concat([clin[["ensembl_id", "symbol", "block"]], ev[["ensembl_id", "symbol", "block"]]], ignore_index=True)
+    """Evidence ranking (already filtered) with the §6.2 diversity cap on the top 100."""
+    L = t[["ensembl_id", "symbol"]].copy()
+    mech = common.read_result("mechanisms")
+    if mech is not None:
+        m = mech.drop_duplicates("ensembl_id").set_index("ensembl_id")["mechanism"]
+        L["mechanism"] = L["ensembl_id"].map(m)
+        counts, top, rest = {}, [], []
+        for r in L.itertuples():
+            if len(top) < TOP_N and (pd.isna(r.mechanism) or counts.get(r.mechanism, 0) < MECH_CAP):
+                top.append(r.Index)
+                if not pd.isna(r.mechanism):
+                    counts[r.mechanism] = counts.get(r.mechanism, 0) + 1
+            else:
+                rest.append(r.Index)
+        L = L.loc[top + rest]
+        print(f"diversity cap applied: {len(L) - len(rest)} in top {TOP_N}, mechanism counts {counts}")
+    else:
+        print("diversity cap skipped: results/mechanisms/mechanisms.csv not written yet")
+    L["block"] = "evidence"
     L["rank_L"] = np.arange(1, len(L) + 1)
-    return L
+    return L.reset_index(drop=True)
 
 
 def main() -> None:
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     t = evidence_table()
     print("sources used:", ", ".join(t.attrs["sources"]))
     L = build_list(t)

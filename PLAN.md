@@ -559,7 +559,7 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 
 | # | Task | Owner | Grade | Status |
 |---|---|---|---|---|
-| 1 | Remove the clinical block in `src/ranking/run.py`: top 100 = evidence ranking + diversity cap; S6 read only by `src/eval/run.py` | Batuhan (or Seoyeon) | Must | ⬜ |
+| 1 | Remove the clinical block in `src/ranking/run.py`: top 100 = evidence ranking + diversity cap; S6 read only by `src/eval/run.py` | Batuhan (or Seoyeon) | Must | ✅ Seoyeon 29 Nov: no S6 in `run.py`; `submission_2.csv` = evidence ranking after filters, S3 annotation only; diversity cap coded, applied once task 9 writes `mechanisms.csv`. S6 positives in top 100: 15 (Submission 1 with the clinical block: 43) |
 | 2 | Filters: drop the S6 part of the essential-gene exemption (genetics only); rerun | Seoyeon | Must | ✅ this change |
 | 3 | §7 test on the final list (now testable): S6 hits@100 and median rank against the DE baseline and degree-only rankings; §9 checks incl. ρ(final score, degree) | Batuhan | Must | ⬜ |
 | 4 | S3 Geneformer: Dae's third → merge → review (blank the 66 ambient genes' S3 scores, coverage, gates) | Dae, then Seoyeon | Must | ✅ merged 29 Nov (8,949 tested, 168 passed); review found S3 support is mostly noise → task 5 |
