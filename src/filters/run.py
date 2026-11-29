@@ -9,7 +9,7 @@ Reads   atlas gene list (common.atlas_genes(): 33,538 genes)
         external/filters/regev_lab_cell_cycle_genes.txt     (Tirosh et al. 2016, 97 genes)
         external/filters/CRISPRInferredCommonEssentials.csv  DepMap 26Q3 common essentials (2,263 genes)
         external/filters/hart_CEGv2.txt                      Hart CEGv2, fallback if the DepMap file is missing
-        results/labels/ibd_target_labels.csv                 S6 positives (essential-gene exemption)
+        results/labels/ibd_target_labels.csv                 S6 positives: REPORT ONLY (never used to decide; 28 Nov)
         results/s5_genetics/s5_genetics.csv if present, else results/opentargets/ibd_gene_evidence.csv
 Writes  results/filters/exclusions.csv   ensembl_id, symbol, action (remove/demote), reason, rule
         results/filters/README.md        run summary
@@ -21,7 +21,8 @@ NOT removed: the 66 "ambient" genes of the first-pass DE (decision 28 Nov, Seoye
 would drop real targets of other cell types (CD3D, CD6, CDH1, BACH2), which the organisers score.
 Demote (only if not removed; at most one demote row per gene, reasons joined): dissociation stress
 (van den Brink 2017); cell cycle (Tirosh 2016, + MKI67); histones (HGNC H1/H2A/H2B/H3/H4 groups);
-housekeeping list from PLAN; core essential genes, unless S6 positive or genetics-supported.
+housekeeping list from PLAN; common essential genes, unless genetics-supported (top 5% of U in S5).
+S6 clinical labels are never used to decide (no tailored priors, 28 Nov); they are only reported.
 
 Run from the repo root:  .venv/bin/python -m src.filters.run
 """
@@ -151,7 +152,9 @@ def main() -> None:
     s6 = set(common.symbol_to_ensembl(labels.loc[labels.label_positive, "symbol"]).dropna())
     gen_ok, gen_src = genetics_supported(g, ~removed)
     essential = g.ensembl_id.isin(core_essentials())
-    exempt = g.ensembl_id.isin(s6 | gen_ok)
+    # Decision 28 Nov: no tailored priors. Only genetic evidence exempts an essential gene; S6 labels
+    # (known drug targets) are read below only to report which positives a filter touches.
+    exempt = g.ensembl_id.isin(gen_ok)
     demote_rules = [
         ("dissociation_stress", "dissociation-induced stress gene (van den Brink 2017)",
          sym.isin(read_list("van_den_brink_2017_dissociation_genes.txt"))),

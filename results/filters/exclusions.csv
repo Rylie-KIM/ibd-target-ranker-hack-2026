@@ -624,6 +624,7 @@ ENSG00000128191,DGCR8,demote,common essential gene (DepMap 26Q3 CRISPRInferredCo
 ENSG00000117682,DHDDS,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000228716,DHFR,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000178700,DHFR2,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
+ENSG00000102967,DHODH,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000095059,DHPS,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000109606,DHX15,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000204560,DHX16,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
@@ -885,6 +886,7 @@ ENSG00000147874,HAUS6,demote,common essential gene (DepMap 26Q3 CRISPRInferredCo
 ENSG00000213397,HAUS7,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000131351,HAUS8,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000172534,HCFC1,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
+ENSG00000171720,HDAC3,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000119285,HEATR1,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000185359,HGS,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000172273,HINFP,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
@@ -1232,6 +1234,8 @@ ENSG00000109805,NCAPG,demote,common essential gene (DepMap 26Q3 CRISPRInferredCo
 ENSG00000146918,NCAPG2,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000121152,NCAPH,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000025770,NCAPH2,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
+ENSG00000136937,NCBP1,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
+ENSG00000114503,NCBP2,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000115053,NCL,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000266412,NCOA4,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl
 ENSG00000162736,NCSTN,demote,common essential gene (DepMap 26Q3 CRISPRInferredCommonEssentials),essential,ensembl

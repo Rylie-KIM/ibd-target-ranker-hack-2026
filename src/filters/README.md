@@ -40,6 +40,8 @@ Every atlas gene (33,538) is checked against fixed rules. Genes that match are w
 
 ## Decisions
 
+0. **No tailored priors (28 Nov, after the organisers' feedback).** S6 clinical labels no longer exempt essential genes. Only genetic evidence does: S5 in the top 5% of U. DHODH, HDAC3, NCBP1 and NCBP2 are now demoted as essential like any other gene, and the leakage point below no longer applies. S6 is read only to report which positives a filter touches. Demoted: 2,357.
+
 1. **Ambient genes are not removed** (28 Nov, Seoyeon; PLAN §8 updated).
    - The 66 genes flagged `ambient` in `results/de/de_summary.csv` are at least 20× higher in another lineage than in the focus cells. Their focus-cell DE is therefore probably contamination, and S1 already drops that DE.
    - Removing the genes themselves would also drop real targets of other cell types, which the organisers score: CD3D (anti-CD3, a clinical positive), CD6 (itolizumab), CDH1 and BACH2 (IBD GWAS), CCL5 and others.
