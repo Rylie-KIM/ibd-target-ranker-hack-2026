@@ -1,0 +1,18 @@
+{
+  "set": "shared",
+  "model": "scgpt",
+  "max_genes": 1199,
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "hgnc_symbol",
+  "n_vars": 24081,
+  "file": {
+    "name": "s3b_shared",
+    "file": "results/s3_scgpt/embeddings/s3b_shared.h5ad",
+    "cells": 18184,
+    "genes": 150,
+    "bytes": 58935989
+  },
+  "quote_credits": 0.5455
+}

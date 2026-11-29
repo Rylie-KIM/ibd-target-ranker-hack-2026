@@ -11,3 +11,7 @@ external/network/*.gz
 external/network/*.txt
 *.h5ad
 results/s3_geneformer/embeddings/
+
+# S3b scGPT: Helical input files and HGNC table (see external/s3_scgpt/SOURCE.md)
+results/s3_scgpt/embeddings/
+external/s3_scgpt/hgnc_complete_set.txt
