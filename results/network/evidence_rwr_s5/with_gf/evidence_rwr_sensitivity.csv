@@ -1,0 +1,6 @@
+run,restart,seed_fraction,n_seeds,iterations,spearman_vs_primary,top100_overlap
+primary,0.5,0.05,476,26,1.0,100
+restart_03,0.3,0.05,476,51,0.9662202113156343,82
+restart_07,0.7,0.05,476,15,0.9491355426340264,80
+seeds_025,0.5,0.025,238,27,0.7900433794317039,77
+seeds_10,0.5,0.1,951,26,0.7879344125433104,80
