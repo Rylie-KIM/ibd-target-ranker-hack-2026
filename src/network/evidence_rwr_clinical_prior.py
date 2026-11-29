@@ -28,17 +28,9 @@ def clinical_targets(dataset: pd.DataFrame) -> pd.DataFrame:
             .sort_values(["clin_score", "n_support", "rrf"], ascending=False).head(40))
 
 
-def main() -> None:
-    dataset = S5.dataset_with_genetics()
-    nodes = S5.nodes_for(dataset, S5.VARIANTS["with_gf"])
-    nodes["weight_gf_combined"] = nodes[["weight_gf_fibro", "weight_gf_macrophage"]].mean(axis=1)
-    clinical = clinical_targets(dataset)
-    score = clinical.set_index("ensembl_id").clin_score
-    nodes["weight_clinical"] = EN.positive_percentile(nodes.ensembl_id.map(score).fillna(0)).to_numpy()
-    components = ["weight_de", "weight_s2", "weight_lr", "weight_genetic", "weight_gf_combined"]
+def run_variant(nodes: pd.DataFrame, edges: pd.DataFrame, clinical: pd.DataFrame,
+                components: list[str], suffix: str) -> pd.DataFrame:
     nodes["node_weight"] = nodes[components + ["weight_clinical"] * 4].mean(axis=1)
-
-    edges = pd.read_csv(OUT / "evidence_network_edges.csv", dtype={"source": str, "target": str})
     ids, W, degree = ER.graph(nodes, edges)
     indexed = nodes.set_index("ensembl_id")
     old_n_null, ER.N_NULL = ER.N_NULL, 1000
@@ -54,11 +46,27 @@ def main() -> None:
     out["rwr_seed"] = out.index.isin(ids[seed_idx]).astype(int)
     out["rwr_score"] = pd.Series(p, index=ids).reindex(out.index)
     out["rwr_z"] = pd.Series(z, index=ids).reindex(out.index)
-    out.reset_index().to_csv(OUT / "evidence_rwr_clinical_prior.csv", index=False)
+    out.reset_index().to_csv(OUT / f"evidence_rwr_clinical_prior{suffix}.csv", index=False)
     top = out.dropna(subset=["rwr_z"]).nlargest(100, "rwr_z")
     pd.DataFrame({"rank": range(1, 101), "gene": top.symbol, "rwr_z": top.rwr_z}).to_csv(
-        OUT / "evidence_rwr_clinical_prior_top100.csv", index=False)
-    print(f"iterations={iterations}; known-prior hits@100={top.index.isin(clinical.ensembl_id).sum()}")
+        OUT / f"evidence_rwr_clinical_prior{suffix}_top100.csv", index=False)
+    print(f"{suffix or '_combined_gf'}: iterations={iterations}; "
+          f"known-prior hits@100={top.index.isin(clinical.ensembl_id).sum()}")
+    return out
+
+
+def main() -> None:
+    dataset = S5.dataset_with_genetics()
+    nodes = S5.nodes_for(dataset, S5.VARIANTS["with_gf"])
+    nodes["weight_gf_combined"] = nodes[["weight_gf_fibro", "weight_gf_macrophage"]].mean(axis=1)
+    clinical = clinical_targets(dataset)
+    score = clinical.set_index("ensembl_id").clin_score
+    nodes["weight_clinical"] = EN.positive_percentile(nodes.ensembl_id.map(score).fillna(0)).to_numpy()
+    edges = pd.read_csv(OUT / "evidence_network_edges.csv", dtype={"source": str, "target": str})
+    run_variant(nodes.copy(), edges, clinical,
+                ["weight_de", "weight_s2", "weight_lr", "weight_genetic", "weight_gf_combined"], "")
+    run_variant(nodes.copy(), edges, clinical,
+                ["weight_de", "weight_s2", "weight_lr", "weight_genetic"], "_no_gf")
 
 
 if __name__ == "__main__":
