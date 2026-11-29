@@ -5,13 +5,15 @@
                    and no genetics, because genetics is the target)
                    target: target_ibd_genetic_score (last column) = Open Targets IBD genetic association
   dataset_rwr.csv  rows: genes in U that are in the STRING network (network_z.csv `in_string` = 1)
-                   features: RWR_FEATURES (ML_FEATURES + rwr_score, net_degree; the network features
-                   exist only for genes in STRING). Not trained, so no target column. No Open Targets
-                   data: no genetics input, and rwr_score leaves out the S5 (Open Targets genetics) walk.
+                   features: RWR_FEATURES (ML_FEATURES + rwr_score, net_degree, s3_macro_z; the network
+                   features exist only for genes in STRING). Not trained, so no target column. No Open
+                   Targets data: no genetics input, and rwr_score leaves out the S5 (Open Targets
+                   genetics) walk.
 
 Columns: ensembl_id, symbol, then the features (the only columns a model may see), then
   never features (flags, review fields):
     s3_tested, s3_passed                                               S3 flags (never features)
+    s3_macro_tested, s3_macro_passed                                   (dataset_rwr only) S3 macrophage flags
     filter_action, filter_reason                                       results/filters/exclusions.csv
     de_myeloid_subtype, expr_max_subtype                               which subtype the DE values come from
 
@@ -24,6 +26,9 @@ Features:
                the atlas) of the percentile over U of the degree-corrected RWR z. S5 (Open Targets
                genetics) is left out.
   net_degree   (dataset_rwr only) log(1 + STRING degree)
+  s3_macro_z   (dataset_rwr only) Geneformer knockout z in ITGA4+ macrophages (S3 second context,
+               results/s3_geneformer/macrophage/s3_macrophage.csv); 0 for untested genes. Same method
+               as s3_z with the cell type swapped; the two barely correlate (r = 0.05).
 
 Target (dataset_ml only, last column):
   target_ibd_genetic_score
@@ -62,7 +67,8 @@ DE_FEATURES = common.ROOT / "results" / "s1_de" / "pseudobulk" / "de_features.cs
 
 DE_COLS = ["de_lfc_fibro", "de_p_fibro", "de_lfc_myeloid", "de_p_myeloid", "expr_max"]
 ML_FEATURES = DE_COLS + ["s2_score", "lr_score", "s3_z"]
-RWR_FEATURES = DE_COLS + ["s2_score", "lr_score", "rwr_score", "net_degree", "s3_z"]
+RWR_FEATURES = DE_COLS + ["s2_score", "lr_score", "rwr_score", "net_degree", "s3_z", "s3_macro_z"]
+S3_MACRO = common.results_dir("s3_geneformer") / "macrophage" / "s3_macrophage.csv"
 FEATURES = {"ml": ML_FEATURES, "rwr": RWR_FEATURES}
 RWR_SOURCES = ["s1", "s2", "s4"]  # not s5: its seeds are Open Targets genetics
 TARGET = "target_ibd_genetic_score"
@@ -100,6 +106,22 @@ def geneformer(index: pd.Index) -> pd.DataFrame:
     }, index=index)
 
 
+def geneformer_macro(index: pd.Index) -> pd.DataFrame:
+    """s3_macro_z (0 for untested genes) and its two flags, from the ITGA4+ macrophage screen."""
+    if not S3_MACRO.exists():
+        raise FileNotFoundError(f"{S3_MACRO.relative_to(common.ROOT)} missing: run src.s3_geneformer.macrophage")
+    m = pd.read_csv(S3_MACRO, dtype={"ensembl_id": str}).drop_duplicates("ensembl_id").set_index("ensembl_id")
+    m = m.reindex(index)
+    tested = m["tested"].fillna(0).astype(int)
+    if m.loc[tested == 1, "z"].isna().any():
+        raise ValueError("S3 macrophage genes marked tested without a z")
+    return pd.DataFrame({
+        "s3_macro_z": m["z"].where(tested == 1, 0.0).fillna(0.0),
+        "s3_macro_tested": tested,
+        "s3_macro_passed": m["passed"].fillna(0).astype(int),
+    }, index=index)
+
+
 def full_table() -> pd.DataFrame:
     """Every gene in U with every feature; rwr_score and net_degree are blank outside STRING."""
     u = common.load_universe().drop_duplicates("ensembl_id").set_index("ensembl_id")
@@ -125,7 +147,7 @@ def full_table() -> pd.DataFrame:
     on = t["in_string"] == 1
     t["rwr_score"] = rwr_score(net, u.index).reindex(idx).where(on)
     t["net_degree"] = np.log1p(net["degree"].reindex(idx)).where(on)
-    t = t.join(geneformer(idx))
+    t = t.join(geneformer(idx)).join(geneformer_macro(idx))
 
     ex = common.read_result("filters")
     ex = ex.drop_duplicates("ensembl_id").set_index("ensembl_id") if ex is not None else pd.DataFrame()
@@ -142,7 +164,8 @@ def dataset(t: pd.DataFrame, name: str) -> pd.DataFrame:
     blank = [c for c in feats if d[c].isna().any()]
     if blank:
         raise ValueError(f"[{name}] blank feature values in {blank}")
-    drop = {"in_string", TARGET} | ({"rwr_score", "net_degree"} - set(feats))
+    rwr_only = {"rwr_score", "net_degree", "s3_macro_z", "s3_macro_tested", "s3_macro_passed"}
+    drop = {"in_string", TARGET} | (rwr_only - set(feats) if name == "ml" else set())
     meta = [c for c in d.columns if c not in set(feats) | drop | {"symbol"}]
     if name == "ml":  # genetics is the target here, not an input; last column
         meta.append(TARGET)

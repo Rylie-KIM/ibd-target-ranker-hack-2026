@@ -1,0 +1,106 @@
+{
+  "context": "Macrophages ITGA4+",
+  "other_type": [
+    "Fibroblasts"
+  ],
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "ensembl",
+  "files": [
+    {
+      "name": "s3m_shared",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_shared.h5ad",
+      "cells": 9676,
+      "genes": 150,
+      "bytes": 109823793
+    },
+    {
+      "name": "s3m_screen_1",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_1.h5ad",
+      "cells": 44977,
+      "genes": 783,
+      "bytes": 508989566
+    },
+    {
+      "name": "s3m_screen_2",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_2.h5ad",
+      "cells": 44945,
+      "genes": 779,
+      "bytes": 509007162
+    },
+    {
+      "name": "s3m_screen_3",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_3.h5ad",
+      "cells": 44997,
+      "genes": 778,
+      "bytes": 509781372
+    },
+    {
+      "name": "s3m_screen_4",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_4.h5ad",
+      "cells": 44960,
+      "genes": 777,
+      "bytes": 508381409
+    },
+    {
+      "name": "s3m_screen_5",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_5.h5ad",
+      "cells": 44971,
+      "genes": 785,
+      "bytes": 511850076
+    },
+    {
+      "name": "s3m_screen_6",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_6.h5ad",
+      "cells": 44945,
+      "genes": 781,
+      "bytes": 511087560
+    },
+    {
+      "name": "s3m_screen_7",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_7.h5ad",
+      "cells": 44949,
+      "genes": 784,
+      "bytes": 511749771
+    },
+    {
+      "name": "s3m_screen_8",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_8.h5ad",
+      "cells": 44951,
+      "genes": 788,
+      "bytes": 509340230
+    },
+    {
+      "name": "s3m_screen_9",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_9.h5ad",
+      "cells": 44991,
+      "genes": 788,
+      "bytes": 510282509
+    },
+    {
+      "name": "s3m_screen_10",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_10.h5ad",
+      "cells": 44992,
+      "genes": 777,
+      "bytes": 511453911
+    },
+    {
+      "name": "s3m_screen_11",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_11.h5ad",
+      "cells": 44942,
+      "genes": 803,
+      "bytes": 512737583
+    },
+    {
+      "name": "s3m_screen_12",
+      "file": "results/s3_geneformer/embeddings/macrophage/s3m_screen_12.h5ad",
+      "cells": 8657,
+      "genes": 149,
+      "bytes": 100487038
+    }
+  ],
+  "total_cells": 512953,
+  "total_bytes": 5824971980,
+  "quote_est": 8.5166
+}
