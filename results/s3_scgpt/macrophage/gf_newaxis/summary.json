@@ -1,0 +1,15 @@
+{
+  "context": "macro",
+  "genes_tested": 8922,
+  "passed_new_axis": 144,
+  "pass_rate_screen": 0.0156,
+  "pass_rate_nulls": 0.0467,
+  "binomial_p_screen_vs_nulls": 1.0,
+  "passed_old_axis": 148,
+  "passed_both_axes": 124,
+  "spearman_z_old_vs_new": 0.9815,
+  "cos_new_vs_old_axis": 0.9765,
+  "anchors_max": 4.76837158203125e-07,
+  "axis_gate_pass": true,
+  "screen_is_signal": false
+}
