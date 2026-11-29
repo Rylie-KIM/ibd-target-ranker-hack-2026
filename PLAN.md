@@ -2,7 +2,7 @@
 
 Imperial BioHack × Anthropic, Helical track · 28–29 November 2026 · Batuhan, Dae, Pat, Seoyeon
 
-**This is the only document we need.** It replaces every earlier plan (`shared-docs/*.plan.md`, `dae.methodology.md`, `dae.pipeline.pdf`, `dae.databases.md`, `FINAL_PLAN*.md`). It takes Dae's pipeline (one network walk per evidence source, a null matched on connection count, clinical targets held out for testing) and keeps from the earlier plan what still holds (owners, tiers, filters, diversity, Geneformer gates, timeline). If it is not in here, it is not part of the plan. Updated Saturday 28 Nov: Geneformer now scores every gene in U and is a fifth evidence source (§4 S3).
+**This is the only document we need.** It replaces every earlier plan (`shared-docs/*.plan.md`, `dae.methodology.md`, `dae.pipeline.pdf`, `dae.databases.md`, `FINAL_PLAN*.md`). It takes Dae's pipeline (one network walk per evidence source, a null matched on connection count, clinical targets held out for testing) and keeps from the earlier plan what still holds (owners, tiers, filters, diversity, Geneformer gates, timeline). If it is not in here, it is not part of the plan. Updated Saturday 28 Nov: Geneformer now scores every gene in U and is a fifth evidence source (§4 S3). **Updated Sunday 29 Nov 10:40: S3 is annotation only (S3c, §4); the submission candidates are in §10 "Submission 2 status".**
 
 ---
 
@@ -48,7 +48,7 @@ Imperial BioHack × Anthropic, Helical track · 28–29 November 2026 · Batuhan
 - **One network walk per source** (Dae). Each source counts once; genetics is no longer counted both directly and through the network. Genes that barely change in our data but sit next to disease genes (TNF, TNFSF15, MADCAM1) get reached.
 - **No clinical block (decision 28 Nov).** Placing known drug targets at the top would raise overlap, but it injects exactly the tailored prior the organisers warned about, and the list would say nothing beyond Open Targets. Known targets now have to earn their rank from the evidence like any other gene, and their recovery becomes the test of the method (§7).
 - **Clinical labels are held out** from every input. That makes our own test (§7) able to fail, which the previous positive-control check could not.
-- **Geneformer scores every gene, so it can be an input.** A screen of only some genes would favour whichever genes happened to be tested; scoring all of U (split three ways, §4 S3) removes that problem, so S3 counts as a fifth source like the others. It is all-or-nothing: if its gates fail or the screen is incomplete, it is dropped as a source.
+- **(29 Nov: S3 failed its pre-set S3c checks in both cell types and is annotation only; it moves no gene.)** **Geneformer scores every gene, so it can be an input.** A screen of only some genes would favour whichever genes happened to be tested; scoring all of U (split three ways, §4 S3) removes that problem, so S3 counts as a fifth source like the others. It is all-or-nothing: if its gates fail or the screen is incomplete, it is dropped as a source.
 
 ---
 
@@ -98,13 +98,13 @@ S4 and the network step carry most of the new signal and are new code: get them 
 | universe | Done (Batuhan) | 15,129 genes | |
 | S1 DE | **Done** (Dae; review and main file by Seoyeon) | `s1_de.csv`: 15,578 genes, 200 seeds | Design kept after a check of the confounded chip term; 66 ambient genes untested; `results/s1_de/README.md` |
 | S2 myeloid states | **Done** (Dae; reviewed and fixed by Seoyeon) | `s2_states.csv`: 2,713 genes, 50 seeds (all in U) | Ambient rule (66 list + per-state 20× rule); `src/s2_states/README.md` |
-| S3 Geneformer | **Done** (Pat, Dae, Batuhan) | `s3_geneformer.csv`: 33,538 genes, 8,949 of 8,949 testable tested, 168 passed | AUROC 0.713, identity gate passes; review and ranking rerun: "After S3 lands" in §10 |
+| S3 Geneformer | **Done, annotation only** (Pat, Dae, Batuhan; checks Seoyeon) | `s3_geneformer.csv`: 33,538 genes, 8,949 tested, 168 passed; `score` blank for every gene | AUROC 0.713; scGPT check and S3c at chance in fibroblasts and ITGA4⁺ macrophages (§4, §10 tasks 5–7b) |
 | S4 signalling | **Done** (Seoyeon) | `s4_signalling.csv`: 805 genes, 100 seeds | 3,058 pairs; neuronal pairs removed; ambient rule; `src/s4_signalling/README.md` |
 | S5 genetics | Done (Batuhan) | `s5_genetics.csv`: 1,989 genes, 150 seeds | |
 | network | **Done** (Seoyeon) | `network_z.csv`: z for S1, S2, S4, S5 | §5; `src/network/README.md`; tests in `tests/test_network.py` |
 | filters | **Done** (Seoyeon) | `exclusions.csv`: remove 14,531, demote 2,353 | DepMap 26Q3 essentials; ambient genes not removed (§8) |
-| ranking, eval | Code done (Batuhan) | `gene_table.csv`, `submission_1.csv` (draft, built before the final inputs) | `s1_fallback()` fixed for pandas 3 |
-| rationale | Draft (Seoyeon) | `results/submissions/rationale_1.md` | `[TBD]` slots wait for ranking, §7 and S3 |
+| ranking, eval | **Done** (Batuhan; clinical block removed and network z wired by Seoyeon, 29 Nov) | `submission_2.csv` (direct scores, `--direct`), `submission_3.csv` (§6.1 with network z, default); `gene_table.csv` = the default run | §7 numbers in §10 "Submission 2 status"; `results/eval/eval.md` still shows Submission 1 |
+| rationale | **Done for `submission_2.csv`** (Seoyeon) | `results/submissions/rationale_2.md` (example target CCL2) | Numbers must be updated if `submission_3.csv` is submitted instead |
 
 Replication so far (inflamed vs healthy): 114 fibroblast genes and 806 macrophage genes replicate in both cohorts. Early signals: OSMR up in fibroblasts (replicates); OSM up in S100A8/9+ monocytes; IL1B, CXCL9, FCGR1A, FCGR3A up in macrophages; CXCL1, CXCL6, PDPN, STAT1 up in fibroblasts; IL1R1 on inflamed fibroblasts.
 
@@ -291,7 +291,8 @@ One random walk with restart (RWR) **per source** (S1, S2, S4, S5), each spreadi
 ### 6.1 Evidence ranking (no weights)
 
 For each source k ∈ {S1, S2, S3, S4, S5}:
-- s_k(g) = max(percentile of direct score, percentile of z_k), both over U. Before the network is ready, s_k = direct percentile only. S3 has no network walk: s₃ = percentile of its `z`.
+- s_k(g) = max(percentile of direct score, percentile of z_k), both over U. Before the network is ready, s_k = direct percentile only. S3 has no network walk: s₃ = percentile of its `score` (blank since S3c, so S3 supports no gene).
+- **Implementation note (29 Nov):** `src/ranking/run.py` did not read `network_z.csv` until 29 Nov 10:40, so `submission_2.csv` uses direct percentiles only. It now does by default; `--direct` rebuilds `submission_2.csv` exactly.
 - Source k **supports** g if s_k(g) ≥ 0.95 (top 5%).
 
 Then:
@@ -304,7 +305,7 @@ Filters (§8) are applied before ranking. Genes in the demote list lose one supp
 ### 6.2 Final list
 
 - **Top 100 = the evidence ranking (§6.1) after filters (§8), then the diversity cap.** There is no clinical block: known drug targets are ranked by their evidence like every other gene (decision 28 Nov).
-- **Diversity cap (Should, Seoyeon):** tag the top ~300 with one mechanism; no mechanism gets more than 25 genes in the top 100 (genes over the cap are replaced by the next ones down). A cap, not a quota: we never force genes in. Panel: TNF · IL-23/Th17 · JAK–STAT/cytokine receptors · IL-1/inflammasome · OSM/stromal · leukocyte and monocyte trafficking · microbe sensing/autophagy · epithelial barrier · interferon · fibrosis/remodelling · IL-10 axis · TL1A/DR3.
+- **Diversity cap (Should, Seoyeon; not applied in Submission 2, `mechanisms.csv` was not written):** tag the top ~300 with one mechanism; no mechanism gets more than 25 genes in the top 100 (genes over the cap are replaced by the next ones down). A cap, not a quota: we never force genes in. Panel: TNF · IL-23/Th17 · JAK–STAT/cytokine receptors · IL-1/inflammasome · OSM/stromal · leukocyte and monocyte trafficking · microbe sensing/autophagy · epithelial barrier · interferon · fibrosis/remodelling · IL-10 axis · TL1A/DR3.
 
 **Ranking C, atlas only (Should):** sources S1, S2, S3, S4 only, no S5. Submit C instead if staff forbid disease databases; with GWAS allowed but Open Targets not, use the S5 fallback and keep the rest.
 
@@ -559,9 +560,9 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 
 | # | Task | Owner | Grade | Status |
 |---|---|---|---|---|
-| 1 | Remove the clinical block in `src/ranking/run.py`: top 100 = evidence ranking + diversity cap; S6 read only by `src/eval/run.py` | Batuhan (or Seoyeon) | Must | ✅ Seoyeon 29 Nov: no S6 in `run.py`; `submission_2.csv` = evidence ranking after filters, S3 annotation only; diversity cap coded, applied once task 9 writes `mechanisms.csv`. S6 positives in top 100: 15 (Submission 1 with the clinical block: 43) |
+| 1 | Remove the clinical block in `src/ranking/run.py`: top 100 = evidence ranking + diversity cap; S6 read only by `src/eval/run.py` | Batuhan (or Seoyeon) | Must | ✅ Seoyeon 29 Nov: no S6 in `run.py`; `submission_2.csv` = evidence ranking after filters, S3 annotation only; diversity cap coded, applied once task 9 writes `mechanisms.csv`. S6 positives in top 100: 15 (Submission 1 with the clinical block: 43). Network z wired 10:40 → `submission_3.csv` (see "Submission 2 status") |
 | 2 | Filters: drop the S6 part of the essential-gene exemption (genetics only); rerun | Seoyeon | Must | ✅ this change |
-| 3 | §7 test on the final list (now testable): S6 hits@100 and median rank against the DE baseline and degree-only rankings; §9 checks incl. ρ(final score, degree) | Batuhan | Must | ⬜ |
+| 3 | §7 test on the final list (now testable): S6 hits@100 and median rank against the DE baseline and degree-only rankings; §9 checks incl. ρ(final score, degree) | Batuhan | Must | ✅ Seoyeon 29 Nov (in memory, `eval.md` not rewritten): table in "Submission 2 status" |
 | 4 | S3 Geneformer: Dae's third → merge → review (blank the 66 ambient genes' S3 scores, coverage, gates) | Dae, then Seoyeon | Must | ✅ merged 29 Nov (8,949 tested, 168 passed); review found S3 support is mostly noise → task 5 |
 | 5 | **scGPT check of the 168 Geneformer hits** (§4 S3b): same cells and nulls; S3 `score` kept only for confirmed genes. ~1 credit, quote first | Seoyeon | Should | ✅ 29 Nov: 6 of 164 confirmed (3.7%) vs nulls 4.0%, chance level; CCL11, CCL2, APOE agree in all three read-outs → task 5b |
 | 5b | **Rebuild the S3 axis from all fibroblasts** (§4 S3c): one scGPT run (~0.45 credit), re-score the S3b knockouts; S3 stays a source only if hits beat nulls (binomial p < 0.05) | Seoyeon (Geneformer part: Pat, Dae, Batuhan) | Could | scGPT ✅ 29 Nov: axis stability 0.57 → 0.76 (gate 0.85 fails); hits 34.8% vs nulls 31.3% confirmed (p = 0.19) → S3 not a source. Geneformer axis ✅ stability 0.70 → 0.87 (passes); fibroblast screen re-run (7.15 credits) and re-scored: passed 2.6% vs nulls 3.3% (p = 1.0) → **S3 annotation only** |
@@ -569,10 +570,24 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 | 7 | Second cell context: knockout in inflammatory macrophages / S100A8/9⁺ cells | Pat | Could | ✅ Dae, 29 Nov: ITGA4⁺ macrophages, 148/8,922 passed (1.7%, chance level) → task 7b |
 | 7b | **Check the macrophage screen like the fibroblast one** (§4 S3c continued): scGPT check of the 148 hits, new axis from all 9,782 ITGA4⁺ macrophages (scGPT + Geneformer), Geneformer re-score on it (Dae's embeddings) | Seoyeon (re-score: Dae) | Should | ✅ scGPT: stable axis 0.95, hits 16.2% vs nulls 22.1% (p = 0.97) → not a source; Geneformer re-score (Dae): 1.6% vs nulls 4.7%, p = 1.0 → **annotation only** |
 | 8 | **Tractability and safety annotation** of the top 100 (location: surface / secreted / intracellular, protein class, broad essentiality): annotation only, never a ranking input | Seoyeon | Should | ⬜ |
-| 9 | Mechanism tags (12 panel) and diversity cap | Seoyeon | Should | ⬜ |
-| 10 | **Example target**: pick by the §11 criteria from the final list; write its story | Seoyeon | Must | ⬜ |
-| 11 | Rationale rewrite for the new framing (no tailored priors; bioFMs; filtering; example target); attach to the submission; prepare the video | Seoyeon (+ all) | Must | ⬜ |
+| 9 | Mechanism tags (12 panel) and diversity cap | Seoyeon | Should | ❌ dropped (time); the Submission 2 top 100 spans 14 S6 mechanism groups without it |
+| 10 | **Example target**: pick by the §11 criteria from the final list; write its story | Seoyeon | Must | ✅ CCL2: not an S6 positive; supported by S1, S2, S4, S5; the only top-100 gene confirmed by Geneformer, scGPT and the rebuilt axis; rank 3 (Sub 2) / 22 (Sub 3) |
+| 11 | Rationale rewrite for the new framing (no tailored priors; bioFMs; filtering; example target); attach to the submission; prepare the video | Seoyeon (+ all) | Must | ✅ `rationale_2.md` (for `submission_2.csv`); video ⬜ |
 | 12 | Fine-tuned Geneformer inflamed-vs-healthy classifier as an alternative knockout read-out | — | Could | ⬜ |
+
+**Submission 2 status (29 Nov 10:40, Seoyeon).** Two candidates, one submission left. Both: filters applied (0 removed genes), S3 annotation only, no diversity cap, no S6 input.
+
+| | `submission_2.csv` (direct scores) | `submission_3.csv` (§6.1, network z) | DE baseline | Degree only |
+|---|---|---|---|---|
+| S6 hits@100 / @300 | 15 / 23 | 16 / 32 | 4 / 10 | 1 / 7 |
+| S6 mechanism groups@100 | 14 | 14 | 4 | 1 |
+| S6 median rank | 1,610 | 738 | 7,072 | 3,763 |
+| Top-100 overlap with DE baseline | 9 | 9 | | |
+| ρ(RRF, STRING degree) | 0.11 | 0.39 (< 0.5) | | |
+| Top-100 change, leave one source out (S1/S2/S4/S5) | 46/43/36/39 | 26/41/30/32 | | |
+
+- The two lists share 44 genes. Network z brings in chemokines and their receptors (CXCL1/2/3/5/11/12, CCL5/8/11, CCR1/5, CXCR3), T cell signalling (CD28, CTLA4, PDCD1, ZAP70, IL2, IFNG), kinases (JAK3, SYK, PIK3CD, FYN, LYN) and NF-κB (NFKB1, RELA). It drops genes backed by DE and states alone (S100A8/9, LCN2, TGM2, AREG, EREG, GBP1/5) and NOD2, RIPK2, TNFSF15, PTGER4, CCR6. Watch genes: OSM 155→29, JAK1 3,326→111, TNF 1,051→551; NOD2 73→327, TNFSF15 76→333, OSMR 38→86.
+- Dae's evidence-weighted RWR (`results/network/evidence_rwr*.csv`, 29 Nov 03:29) is **not** a submission candidate: one walk on hand-weighted node scores that include the Geneformer z (annotation only since S3c), no S5, demotions not applied; 11 S6 hits@100.
 
 **Cost (Helical price list):**
 - scGPT (0.4 credits per job + 8e-6 per cell): check of the 168 Geneformer hits ~1 credit (done, 1.08); axis rebuild ~0.45 credit (§4 S3c); all testable genes would be ~9 credits (~4.5 at 30 cells per gene).

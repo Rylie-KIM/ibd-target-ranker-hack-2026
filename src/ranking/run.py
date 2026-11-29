@@ -4,8 +4,9 @@ Reads   every stage's main file via common.read_result(); results/labels/ibd_tar
         results/de/de_summary.csv (S1 Submission 1 fallback while results/s1_de/s1_de.csv is missing)
 Writes  results/ranking/gene_table.csv, results/submissions/submission_<n>.csv
 
-Evidence ranking (§6.1): per source k, s_k = percentile over U (network z not used yet); k supports g
-if s_k >= 0.95; primary key n(g) = number of supporting sources (demoted genes lose one); tie-break
+Evidence ranking (§6.1): per source k, s_k = max(percentile of the direct score, percentile of the
+network z_k from results/network/network_z.csv), both over U; S3 has no network walk (direct only).
+k supports g if s_k >= 0.95; primary key n(g) = number of supporting sources (demoted genes lose one); tie-break
 RRF = sum_k 1/(60 + rank_k); then Ensembl ID. Missing sources are skipped, never an error.
 Final list L (§6.2, decision 28 Nov): the evidence ranking after filters, then the diversity cap
 (at most 25 genes per mechanism in the top 100, from results/mechanisms/mechanisms.csv; skipped while
@@ -13,8 +14,9 @@ that file does not exist). No clinical block: S6 labels are never read here (onl
 reads them, for the held-out test). S3 enters like any source through its `score` column (blank for
 every gene since S3c: annotation only).
 
-Run from the repo root:  .venv/bin/python -m src.ranking.run [submission number, default 2]
-(submission_1.csv was submitted on Saturday and is not rewritten by default.)
+Run from the repo root:  .venv/bin/python -m src.ranking.run [submission number, default 3] [--direct]
+--direct leaves network z out (s_k = direct percentile only): this is how submission_2.csv was built.
+(submission_1.csv and submission_2.csv are not rewritten by default.)
 """
 import sys
 import numpy as np
@@ -26,6 +28,7 @@ SOURCES = ["s1_de", "s2_states", "s3_geneformer", "s4_signalling", "s5_genetics"
 SUPPORT = 0.95
 RRF_K = 60
 MECH_CAP, TOP_N = 25, 100
+NETWORK_Z = {"s1_de": "z_s1", "s2_states": "z_s2", "s4_signalling": "z_s4", "s5_genetics": "z_s5"}
 S1_SUBTYPES = ["fibro", "macro_CD163lo", "macro_CD163hi", "macro_ITGA4", "mono_S100A8"]
 
 
@@ -57,13 +60,16 @@ def s1_fallback() -> pd.DataFrame:
     return out
 
 
-def evidence_table(sources=None) -> pd.DataFrame:
+def evidence_table(sources=None, network=True) -> pd.DataFrame:
     u = common.load_universe()
+    nz = common.read_result("network") if network else None
+    if nz is not None:
+        nz = nz.drop_duplicates("ensembl_id").set_index("ensembl_id")
     ex = common.read_result("filters")
     removed = set(ex.loc[ex.action == "remove", "ensembl_id"]) if ex is not None else set()
     demoted = set(ex.loc[ex.action == "demote", "ensembl_id"]) if ex is not None else set()
     t = u[["ensembl_id", "symbol"]].set_index("ensembl_id")
-    used = []
+    used, walked = [], []
     for k in (sources or SOURCES):
         df = common.read_result(k)
         if df is None and k == "s1_de":
@@ -72,6 +78,10 @@ def evidence_table(sources=None) -> pd.DataFrame:
             continue
         s = df.drop_duplicates("ensembl_id").set_index("ensembl_id")["score"]
         t[f"s_{k}"] = common.percentile_over_universe(s, t.index)
+        zc = NETWORK_Z.get(k)
+        if nz is not None and zc in nz.columns and nz[zc].notna().any():
+            t[f"s_{k}"] = np.maximum(t[f"s_{k}"], common.percentile_over_universe(nz[zc], t.index))
+            walked.append(k)
         used.append(k)
     s_cols = [f"s_{k}" for k in used]
     t["n_support"] = (t[s_cols] >= SUPPORT).sum(axis=1)
@@ -83,6 +93,7 @@ def evidence_table(sources=None) -> pd.DataFrame:
     t = t.sort_values(["n_support", "rrf", "ensembl_id"], ascending=[False, False, True]).reset_index(drop=True)
     t["evidence_rank"] = np.arange(1, len(t) + 1)
     t.attrs["sources"] = used
+    t.attrs["network"] = walked
     return t
 
 
@@ -111,9 +122,10 @@ def build_list(t: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-    t = evidence_table()
-    print("sources used:", ", ".join(t.attrs["sources"]))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    n = int(args[0]) if args else 3
+    t = evidence_table(network="--direct" not in sys.argv)
+    print("sources used:", ", ".join(t.attrs["sources"]), "| network z for:", ", ".join(t.attrs["network"]) or "none")
     L = build_list(t)
     gt = L.merge(t.drop(columns="symbol"), on="ensembl_id", how="left")
     common.write_result(gt, "ranking")
