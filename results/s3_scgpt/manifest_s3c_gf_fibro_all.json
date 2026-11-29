@@ -1,0 +1,11 @@
+{
+  "name": "s3c_gf_fibro_all",
+  "model": "gf-12L-38M-i4096",
+  "cells": 5678,
+  "by_block": {
+    "healthy": 3698,
+    "inflamed": 1980
+  },
+  "bytes": 40133449,
+  "quote_credits": 0.3511
+}

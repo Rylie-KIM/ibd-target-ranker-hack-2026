@@ -1,0 +1,9 @@
+{
+  "cells": 5678,
+  "cross_job_max_abs_diff_600_cells": 9.5367431640625e-07,
+  "split_half_cos_new_axis": 0.8657,
+  "split_half_cos_old_600_cells": 0.6963,
+  "cos_new_vs_old_axis": 0.8567,
+  "axis_gap": 0.73056,
+  "axis_gate_pass": true
+}

@@ -1,0 +1,19 @@
+{
+  "set": "hits",
+  "context": "macro",
+  "model": "scgpt",
+  "max_genes": 1199,
+  "cells_per_gene": 60,
+  "n_anchor": 30,
+  "seed": 20261128,
+  "var_names": "hgnc_symbol",
+  "n_vars": 24081,
+  "file": {
+    "name": "s3bm_hits",
+    "file": "results/s3_scgpt/macrophage/embeddings/s3bm_hits.h5ad",
+    "cells": 16686,
+    "genes": 143,
+    "bytes": 54449241
+  },
+  "quote_credits": 0.5335
+}

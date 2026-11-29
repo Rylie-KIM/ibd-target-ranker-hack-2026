@@ -1,0 +1,16 @@
+{
+  "name": "s3cm_gf_macro_all",
+  "context": "macro",
+  "model": "gf-12L-38M-i4096",
+  "cells": 9782,
+  "by_block": {
+    "inflamed": 6684,
+    "healthy": 3098
+  },
+  "donors": {
+    "healthy": 225,
+    "inflamed": 64
+  },
+  "bytes": 94476588,
+  "quote_credits": 0.388
+}

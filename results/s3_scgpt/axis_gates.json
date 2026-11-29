@@ -1,0 +1,20 @@
+{
+  "context": "fibro",
+  "cells": 5678,
+  "cells_by_block": {
+    "healthy": 3698,
+    "inflamed": 1980
+  },
+  "cross_job_max_abs_diff_s3b_cells": 9.5367431640625e-07,
+  "split_half_cos_new_axis": 0.7605,
+  "split_half_cos_old_600_cells": 0.574,
+  "cos_new_vs_old_axis": 0.7546,
+  "axis_gap": 0.57733,
+  "axis_gate_pass": false,
+  "hits_tested": 164,
+  "hits_confirmed": 57,
+  "hits_confirm_rate": 0.3476,
+  "null_confirm_rate": 0.3133,
+  "binomial_p": 0.1939,
+  "s3_is_source": false
+}

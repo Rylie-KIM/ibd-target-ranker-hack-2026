@@ -1,0 +1,14 @@
+{
+  "name": "s3c_fibro_all",
+  "cells": 5678,
+  "by_block": {
+    "healthy": 3698,
+    "inflamed": 1980
+  },
+  "donors": {
+    "healthy": 221,
+    "inflamed": 64
+  },
+  "bytes": 18956901,
+  "quote_credits": 0.4454
+}

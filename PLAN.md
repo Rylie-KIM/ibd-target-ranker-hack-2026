@@ -183,6 +183,74 @@ Every source writes its main file `results/<stage>/<stage>.csv` with `common.wri
 - **Effect on S3's main file:** `score` = Geneformer z for confirmed genes and blank for every other gene (not passed, not confirmed, or one of the 66 ambient genes). So S3 support in the ranking = confirmed genes only (all rank in the top 5% of U). The extra columns `scgpt_z, scgpt_ci_low, scgpt_confirmed` are added to `s3_geneformer.csv`; `tested, delta, z, passed` keep the Geneformer values.
 - **Report:** gates, how many of the 168 are confirmed, the scGPT z of the null genes (is the confirmation rate above the nulls' rate of z > 0 and ci_low > 0?), and how many top-100 genes change.
 - Total ~1 credit, ~1.5 h (build and vocabulary check 45 min; ~200 MB upload; 10–20 min embedding; scoring).
+- **Change made before the runs (input length):** Helical's scGPT reads at most 1,200 tokens (`MAX_LENGTH = 1200` in `helical` 1.8.3, not settable on the platform) and samples genes at random above that; 79% of the sampled fibroblasts express more. So every cell is capped at its top 1,199 vocabulary genes, and knockouts are **paired**: `base` = top 1,198 other genes + g, `ko` = the same without g, Δ = (ko − base) · axis. A plain cap would have dropped g from most of its cells (median 16 of 60). Code: `src/s3_scgpt/`.
+- **Result (29 Nov, ~1.08 credits; `results/s3_scgpt/run_log.md`):**
+  - Gates pass: AUROC 0.73; 98% of nulls keep identity; duplicated cells embed identically within and across jobs; every knockout changes its pair's embedding.
+  - **6 of 164 tested hits confirmed (3.7%) vs 4.0% of nulls**: no better than chance (~6.6 expected, binomial p = 0.64). Spearman(Geneformer z, scGPT z) = 0.04. Not in scGPT's vocabulary: AC005154.6, AC027644.4, ZNF720, ODF3B.
+  - Confirmed: CCL11 (scGPT z 10.2), CCL2 (4.0), APOE (3.2), ACTB, C1R, RORA. **CCL11, CCL2 and APOE also have PCA-control z ≥ 4**: the only genes that all three read-outs move toward healthy.
+  - Applied with `src/s3_scgpt/apply.py`: S3 `score` is now set for those 6 genes only (was 8,949). `src/ranking/datasets.py` still uses Geneformer `s3_z` for all tested genes as a feature.
+- **Diagnosis (why chance level; no code or run error found):**
+  - *Signal is tiny:* one knockout moves cells 0.3–1.5% of the healthy–inflamed gap; cell-to-cell SD within inflamed cells is 1.2–1.5× the gap; the knockout shift is mostly off-axis (|cos| with the axis 0.10).
+  - *The axis is unstable:* axes built from two donor halves agree only at cosine 0.62 (Geneformer) / 0.53 (scGPT); from two halves of the cells of the same donors, 0.71 / 0.59. So most of the instability is the small number of cells (300 + 300, ≤ 10 per donor), not the number of donors.
+  - *Confounding:* chip-b is 20% of inflamed and 1% of healthy cells; inflamed donors are younger. Within inflamed cells, chip-b sits 40–52% of the gap further toward inflamed. The axis without chip-b cells is nearly the same (cosine 0.97–0.98).
+  - *Models disagree:* scGPT gene effects replicate across donor halves (Spearman 0.39) but not across models (0.04).
+
+**S3c Rebuild the healthy–inflamed axis from all fibroblasts · Seoyeon · Could (decided 29 Nov).** Tests whether S3 is at chance because the axis is noisy. Uses the S3b knockout embeddings as they are; only the axis changes.
+- **Why:** the knockout shift is ~90% off-axis, so a small axis error mixes in much more noise than signal. The current axis is ~26° (Geneformer) / ~30° (scGPT) from the direction the cells imply. With all fibroblasts (≈ 7× more cells) the expected error is ~10–12°, which cuts the mixed-in noise from ~4× to ~1.7× the on-axis signal. It may still not be enough.
+- **Cells:** every fibroblast in the atlas: healthy 3,698 cells (221 donors), CD inflamed 1,980 (64 donors). Now 300 (155) and 300 (62). Same 1,199-gene cap as S3b.
+- **Steps:**
+  1. One scGPT run on the ~5,700 fibroblasts (~0.45 credit; quote first).
+  2. New axis h − d from these cells (mean of per-donor means, as before).
+  3. Re-score S3b without new runs: project the saved `ko − base` pairs of the 164 hits and 150 nulls on the new axis; recompute Δ, `ci_low`, z, confirmed.
+  4. Geneformer (optional, needs the S3 owners): the same cells embedded with Geneformer (~0.35 credit), and the per-cell knockout embeddings from Pat's, Dae's and Batuhan's accounts re-scored with the new axis.
+- **Rules, fixed before the results:**
+  - The new axis is used only if axes from two halves of its cells agree at cosine ≥ 0.85.
+  - Confirmed stays z > 0 and `ci_low` > 0.
+  - S3 is a **ranking source only if the hits' confirmation rate is above the nulls' (one-sided binomial p < 0.05)**. Otherwise S3 is annotation only (rationale: "CCL11, CCL2, APOE move toward healthy in Geneformer, scGPT and the PCA control").
+  - Results on the old and the new axis are both reported.
+- **Not doing:** making scGPT read all genes. Not possible on Helical, and since the cell embedding is the mean of its gene embeddings, chunking a cell would change only the chunk that holds g (the paired design already measures that).
+- Total ~0.45 credit (scGPT only), ~1–2 h. Code: `src/s3_scgpt/axis.py` (new), results in `results/s3_scgpt/`.
+- **What was run (29 Nov 02:25–02:35 UTC, Seoyeon's account; `results/s3_scgpt/run_log.md`):**
+  1. `python -m src.s3_scgpt.axis --build` → `s3c_fibro_all.h5ad`: all 5,678 fibroblasts (3,698 healthy from 221 donors, 1,980 CD inflamed from 64 donors), unedited, same 1,199-gene cap and HGNC `var_names` as S3b (19 MB). The 600 S3b reference/control cells are among them and have identical input.
+  2. Helical `scgpt` run `mcp-2026-11-29T02-25-24-597Z-57r11j` (quote 0.4455; 3 min).
+  3. `python -m src.s3_scgpt.axis --score <emb>`: new axis from the 5,678 cells; its stability; the saved S3b `ko − base` pairs of 164 hits + 150 nulls projected on it; Δ, `ci_low`, z (same detection × DE null bins), confirmed; decision rule. Outputs `axis_gates.json`, `s3_scgpt_newaxis.csv`.
+- **Result (scGPT):**
+
+  | | Old axis (300 + 300 cells) | New axis (5,678 cells) |
+  |---|---|---|
+  | Same cells across jobs | — | max diff 1e-6 (identical) |
+  | Axis stability (split-half cosine over cells) | 0.57 | **0.76** (gate ≥ 0.85: **fail**) |
+  | Cosine new vs old axis | — | 0.75 |
+  | Mean null Δ (toward healthy > 0) | −0.0045 | +0.0107 |
+  | Nulls with `ci_low` > 0 | 4% | 39% |
+  | Hits confirmed (z > 0, `ci_low` > 0) | 6 / 164 (3.7%) | 57 / 164 (34.8%) |
+  | Nulls confirmed | 4.0% | 31.3% |
+  | Hits vs nulls (one-sided binomial) | p = 0.64 | p = 0.19 |
+  | z ≥ 2: hits / nulls | 6.1% / 2.0% | 4.9% / 2.0% |
+  | Spearman(Geneformer z, scGPT z) | 0.04 | 0.03 |
+
+  - **Decision by the fixed rules: S3 is not a ranking source** (axis gate fails, and hits do not beat nulls on either axis).
+  - On the new axis almost every knockout, null or hit, moves cells toward healthy, so `ci_low` > 0 is common and "confirmed" no longer separates anything; the comparison with nulls is what counts. A likely cause: inflamed fibroblasts detect more genes (median 3,134 vs 2,466 healthy), so removing any gene looks slightly "healthier" (hypothesis, not tested further).
+  - scGPT's gene ranking depends strongly on the axis (Spearman between old- and new-axis z = 0.40), so the old-axis S3b result was itself fragile.
+  - Genes that stay toward healthy on both axes and in Geneformer: **APOE** (scGPT z 3.2 → 3.5), **CCL2** (4.0 → 2.3), ACTB. CCL11 drops on the new axis (not confirmed).
+- **Geneformer axis (in progress):** `python -m src.s3_scgpt.axis_geneformer --build` → `s3c_gf_fibro_all.h5ad` (same 5,678 cells, Ensembl `var_names`, no cap, 40 MB); Helical `gf-12L-38M-i4096` run `mcp-2026-11-29T02-31-16-080Z-fbk135` (quote 0.3512). Result: the same 600 S3 cells embed identically to Pat's shared job (max diff 1e-6); **axis stability 0.70 → 0.87 (gate ≥ 0.85 passes)**; cosine new vs old axis 0.86. The axis is in `results/s3_scgpt/gf_axis.npz` (commit it). Re-scoring the Geneformer knockouts needs the per-cell embeddings in Pat's, Dae's and Batuhan's accounts: Pat runs `--nulls emb_s3_shared.npy` first, then each owner runs `--person <name> <their embs>`, then `--merge` (writes `results/s3_scgpt/gf_newaxis/`; nothing in `results/s3_geneformer/` is overwritten).
+- **Still to do after this:** set S3 `score` blank for every gene in `s3_geneformer.csv` (S3 = annotation only), unless the Geneformer re-score passes the same rules; tell Dae that `src/ranking/datasets.py` uses `s3_z` as a feature.
+
+**S3c continued (29 Nov 02:35–, Seoyeon's account; decided with Seoyeon in chat).**
+- **Why the old axes were unstable:** S3 built its axis from 300 healthy + 300 inflamed cells (`N_REF = N_CTRL = 300`, `PER_DONOR = 10` in `sample_cells.py`, a pilot setting kept for the screen; no other reason recorded). The atlas has every fibroblast of the full atlas: 3,698 healthy (221 donors) + 1,980 CD inflamed (64 donors). The axis cells cost little (~0.05 credit for all of them); the knockouts are what cost. Splitting the cells of the same donors in half gave nearly the same instability as splitting donors (cosine 0.71 / 0.59 vs 0.62 / 0.53), so the number of cells, not donors, was the limit.
+- **Fibroblast Geneformer axis (done):** `gf_axis.npz`; stability 0.70 → **0.87 (passes)**; cosine with the old axis 0.86; the same 600 cells embed identically to Pat's shared job.
+- **Fibroblast Geneformer knockouts re-run on Seoyeon's account (option B, in progress).** The per-cell knockout embeddings are in Pat's, Dae's and Batuhan's Helical accounts and cannot be read from another account, so the whole screen is embedded again (~9 credits, approved in chat) instead of waiting for them:
+  1. Same input files rebuilt with `src/s3_geneformer/knockout.py` (`--shared`; `--person pat`; `--person dae`; `--person batuhan --max-cells 75000` as Batuhan did), run with `anndata.settings.allow_write_nullable_strings = False`. Cell and gene counts and every `*_genes.csv` are identical to the original screen (only gzip byte sizes differ; the original manifests were restored).
+  2. 11 files, 5.2 GB, uploaded in parallel (~15–28 MB/s from home vs ~1.4 MB/s at the venue), then 11 `gf-12L-38M-i4096` jobs. Embeddings saved as `results/s3_geneformer/embeddings/screen/emb_<file>.npy`.
+  3. `python -m src.s3_scgpt.axis_geneformer --rescore`: anchors checked against the shared job, all 8,949 genes re-scored on the new axis (nulls, z, `passed` as in `score.py`). Writes `results/s3_scgpt/gf_newaxis/{s3_geneformer_newaxis.csv, summary.json}`; nothing in `results/s3_geneformer/` is overwritten.
+  4. Rule (fixed before): the screen counts as signal only if its pass rate beats the null genes' pass rate (one-sided binomial p < 0.05) on the passing axis. If it does, the new-axis hits get the same scGPT check (S3b) before they count.
+- **Macrophage S3 (Dae's second context, merged 29 Nov 02:41):** ITGA4⁺ macrophages, 8,922 tested, **148 passed (1.7%, below the ~2.3% chance rate)**; same 300 + 300 axis design; correlation with fibroblast z 0.05; `src/ranking/datasets.py` adds `s3_macro_z` to `dataset_rwr`. The same three checks run on it:
+  1. **scGPT check** of the 148 hits + 150 nulls (S3b; 148/148 hits and 149/150 nulls in scGPT's vocabulary, C4orf3 not): `s3bm_shared` 18,362 cells (~0.55 credit), then `s3bm_hits` 16,686 cells (~0.53) after the gates pass.
+  2. **New axis** from every ITGA4⁺ macrophage: 3,098 healthy (225 donors) + 6,684 CD inflamed (64 donors) = 9,782 cells, embedded with scGPT (`s3cm_macro_all`, ~0.48) and Geneformer (`s3cm_gf_macro_all`, ~0.39).
+  3. **Geneformer knockout re-score on the new axis:** needs Dae's 13 macrophage embedding files (`results/s3_geneformer/embeddings/macrophage/emb_s3m_*.npy`, his account). Dae runs `python -m src.s3_scgpt.axis_geneformer --rescore --context macro` once `results/s3_scgpt/macrophage/gf_axis.npz` is pushed, and pushes `results/s3_scgpt/macrophage/gf_newaxis/`.
+  - Outputs: `results/s3_scgpt/macrophage/`. Same rules as fibroblasts.
+- **Code:** `src/s3_scgpt/context.py` holds both contexts (fibro: `results/s3_geneformer/`, macro: `results/s3_geneformer/macrophage/`); `build.py`, `score.py`, `axis.py` and `axis_geneformer.py` take `--context fibro|macro` (default fibro; fibroblast outputs keep their paths, checked to reproduce the earlier results). `axis_geneformer.py --rescore` replaces the per-person `--nulls/--person/--merge` steps: it reads every screen file listed in the S3 manifests.
+- **Credits (Seoyeon's account):** 33 at the start of S3b → 31.1 before the fibroblast re-run; planned: ~9 (fibroblast re-run) + ~1.9 (macrophage checks).
 ---
 
 ## 5. Network propagation · Seoyeon · Should · done (28 Nov)
@@ -480,9 +548,11 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 | 2 | Filters: drop the S6 part of the essential-gene exemption (genetics only); rerun | Seoyeon | Must | ✅ this change |
 | 3 | §7 test on the final list (now testable): S6 hits@100 and median rank against the DE baseline and degree-only rankings; §9 checks incl. ρ(final score, degree) | Batuhan | Must | ⬜ |
 | 4 | S3 Geneformer: Dae's third → merge → review (blank the 66 ambient genes' S3 scores, coverage, gates) | Dae, then Seoyeon | Must | ✅ merged 29 Nov (8,949 tested, 168 passed); review found S3 support is mostly noise → task 5 |
-| 5 | **scGPT check of the 168 Geneformer hits** (§4 S3b): same cells and nulls; S3 `score` kept only for confirmed genes. ~1 credit, quote first | Seoyeon | Should | ⬜ |
+| 5 | **scGPT check of the 168 Geneformer hits** (§4 S3b): same cells and nulls; S3 `score` kept only for confirmed genes. ~1 credit, quote first | Seoyeon | Should | ✅ 29 Nov: 6 of 164 confirmed (3.7%) vs nulls 4.0%, chance level; CCL11, CCL2, APOE agree in all three read-outs → task 5b |
+| 5b | **Rebuild the S3 axis from all fibroblasts** (§4 S3c): one scGPT run (~0.45 credit), re-score the S3b knockouts; S3 stays a source only if hits beat nulls (binomial p < 0.05) | Seoyeon (Geneformer part: Pat, Dae, Batuhan) | Could | scGPT ✅ 29 Nov: axis stability 0.57 → 0.76 (gate 0.85 fails); hits 34.8% vs nulls 31.3% confirmed (p = 0.19) → S3 not a source. Geneformer axis ✅ stability 0.70 → 0.87 (passes); knockout screen re-run on Seoyeon's account (~9 credits) for the re-score, in progress |
 | 6 | **Direction of intervention:** Geneformer *overexpression* screen for genes **down** in inflamed fibroblasts (do they move cells toward healthy?); report inhibit vs activate per top gene | Seoyeon / Pat | Should | ⬜ |
-| 7 | Second cell context: knockout in inflammatory macrophages / S100A8/9⁺ cells | Pat | Could | ⬜ |
+| 7 | Second cell context: knockout in inflammatory macrophages / S100A8/9⁺ cells | Pat | Could | ✅ Dae, 29 Nov: ITGA4⁺ macrophages, 148/8,922 passed (1.7%, chance level) → task 7b |
+| 7b | **Check the macrophage screen like the fibroblast one** (§4 S3c continued): scGPT check of the 148 hits, new axis from all 9,782 ITGA4⁺ macrophages (scGPT + Geneformer), Geneformer re-score on it (Dae's embeddings) | Seoyeon (re-score: Dae) | Should | in progress |
 | 8 | **Tractability and safety annotation** of the top 100 (location: surface / secreted / intracellular, protein class, broad essentiality): annotation only, never a ranking input | Seoyeon | Should | ⬜ |
 | 9 | Mechanism tags (12 panel) and diversity cap | Seoyeon | Should | ⬜ |
 | 10 | **Example target**: pick by the §11 criteria from the final list; write its story | Seoyeon | Must | ⬜ |
@@ -490,7 +560,7 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 | 12 | Fine-tuned Geneformer inflamed-vs-healthy classifier as an alternative knockout read-out | — | Could | ⬜ |
 
 **Cost (Helical price list):**
-- scGPT (0.4 credits per job + 8e-6 per cell): check of the 168 Geneformer hits ~1 credit (chosen); all testable genes would be ~9 credits (~4.5 at 30 cells per gene).
+- scGPT (0.4 credits per job + 8e-6 per cell): check of the 168 Geneformer hits ~1 credit (done, 1.08); axis rebuild ~0.45 credit (§4 S3c); all testable genes would be ~9 credits (~4.5 at 30 cells per gene).
 - Overexpression of about 2,000 down-regulated genes: about 1 credit.
 - A second cell context: about 5 credits.
 - The embedding runs on Helical's GPUs, so a local GPU does not speed it up. The bottlenecks are the upload (1.6 GB took 31 min) and the queue. Running scGPT ourselves on a Modal GPU is an alternative that uses no Helical credits.

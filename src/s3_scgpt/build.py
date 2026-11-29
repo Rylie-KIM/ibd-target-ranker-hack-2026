@@ -30,6 +30,7 @@ Writes  results/s3_scgpt/embeddings/<file>.h5ad      (git-ignored)
 Run from the repo root:
   .venv/bin/python -m src.s3_scgpt.build --shared
   .venv/bin/python -m src.s3_scgpt.build --hits
+  add --context macro for the ITGA4+ macrophage screen (files s3bm_*, outputs in results/s3_scgpt/macrophage/)
 """
 import argparse
 import json
@@ -40,10 +41,11 @@ import pandas as pd
 import scipy.sparse as sp
 
 from src.common import ROOT
-from src.s3_geneformer.knockout import CELLS_PER_GENE, N_ANCHOR, SEED, load_cells
+from src.s3_geneformer.knockout import CELLS_PER_GENE, N_ANCHOR, SEED
+from src.s3_scgpt import context
 from src.s3_scgpt.vocab import scgpt_genes
 
-OUT = ROOT / "results" / "s3_scgpt"
+OUT = ROOT / "results" / "s3_scgpt"          # fibroblast context; see context.py for the others
 H5 = OUT / "embeddings"
 S3 = ROOT / "results" / "s3_geneformer"
 MAX_GENES = 1199
@@ -95,7 +97,7 @@ def paired_knockout(ctrl, j, atlas_position):
     return mat(base_rows), mat(ko_rows), o
 
 
-def write_file(name, parts, var, gene_rows):
+def write_file(name, parts, var, gene_rows, ctx):
     """parts: list of (X, obs, perturbation, role)."""
     obs = pd.concat([o.assign(perturbation=p, role=r) for _, o, p, r in parts])
     obs["source_cell"] = obs.index.astype(str)
@@ -108,9 +110,9 @@ def write_file(name, parts, var, gene_rows):
     assert np.diff(X.indptr).max() <= MAX_GENES
     ad.settings.allow_write_nullable_strings = False   # Helical cannot read pandas-3 string arrays
     adata = ad.AnnData(X=X, obs=obs, var=var)
-    path = H5 / f"{name}.h5ad"
+    path = ctx.h5 / f"{name}.h5ad"
     adata.write_h5ad(path, compression="gzip")
-    pd.DataFrame(gene_rows).to_csv(OUT / f"{name}_genes.csv", index=False)
+    pd.DataFrame(gene_rows).to_csv(ctx.out / f"{name}_genes.csv", index=False)
     print(f"{name}: {adata.n_obs:,} cells, {len(gene_rows)} genes, {path.stat().st_size / 1e6:.0f} MB")
     return {"name": name, "file": str(path.relative_to(ROOT)), "cells": int(adata.n_obs),
             "genes": len(gene_rows), "bytes": path.stat().st_size}
@@ -121,10 +123,11 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--shared", action="store_true")
     g.add_argument("--hits", action="store_true")
+    ap.add_argument("--context", choices=list(context.CTX), default="fibro")
     args = ap.parse_args()
-    H5.mkdir(parents=True, exist_ok=True)
+    c = context.get(args.context)
 
-    blocks, var_atlas = load_cells()
+    blocks, var_atlas = context.load_cells(c)
     gv = scgpt_genes(var_atlas)
     used = gv[gv["used"]]
     var = pd.DataFrame({"ensembl_id": used["ensembl_id"].values, "atlas_symbol": used["symbol"].values},
@@ -135,13 +138,13 @@ def main():
     ctrl = blocks["control"]
     col = {e: j for j, e in enumerate(used["ensembl_id"])}
 
-    s3 = pd.read_csv(S3 / "s3_geneformer.csv", dtype={"ensembl_id": str})
-    nulls = pd.read_csv(S3 / "null_genes.csv", dtype={"ensembl_id": str})
+    s3 = pd.read_csv(c.s3 / c.main_csv, dtype={"ensembl_id": str})
+    nulls = pd.read_csv(c.s3 / "null_genes.csv", dtype={"ensembl_id": str})
     hits = s3[s3["passed"] == 1]
     check = pd.concat([hits.assign(set="hit")[["ensembl_id", "symbol", "atlas_position", "set"]],
                        nulls.assign(set="null")[["ensembl_id", "symbol", "atlas_position", "set"]]])
     check = check.merge(gv[["ensembl_id", "scgpt_symbol", "in_scgpt_vocab", "used"]], on="ensembl_id", how="left")
-    check.to_csv(OUT / "vocab_check.csv", index=False)
+    check.to_csv(c.out / "vocab_check.csv", index=False)
     print("vocabulary check:", check.groupby("set")["used"].agg(["size", "sum"]).to_dict("index"),
           "| not in vocabulary:", check.loc[~check["used"], "symbol"].tolist())
 
@@ -160,11 +163,11 @@ def main():
                      "n_cells": B.shape[0], "first_row": n})
         parts += [(B, o, r.ensembl_id, "base"), (K, o, r.ensembl_id, "ko")]
         n += 2 * B.shape[0]
-    f = write_file(f"s3b_{tag}", parts, var, rows)
-    manifest = {"set": tag, "model": "scgpt", "max_genes": MAX_GENES, "cells_per_gene": CELLS_PER_GENE,
+    f = write_file(f"{c.prefix}_{tag}", parts, var, rows, c)
+    manifest = {"set": tag, "context": c.name, "model": "scgpt", "max_genes": MAX_GENES, "cells_per_gene": CELLS_PER_GENE,
                 "n_anchor": N_ANCHOR, "seed": SEED, "var_names": "hgnc_symbol", "n_vars": int(len(var)),
                 "file": f, "quote_credits": round(0.4 + 8e-6 * f["cells"], 4)}
-    (OUT / f"manifest_{tag}.json").write_text(json.dumps(manifest, indent=2))
+    (c.out / f"manifest_{tag}.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
 
 
