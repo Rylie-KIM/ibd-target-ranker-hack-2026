@@ -68,7 +68,11 @@ def main() -> None:
     df["tested"] = df["tested"].fillna(0).astype(int)
     df["passed"] = df["passed"].fillna(0).astype(int)
     df = df.sort_values("atlas_position")
-    cols = ["ensembl_id", "symbol", "tested", "delta", "z", "ci_low", "passed"] + [c for c in EXTRA if c in df]
+    # S3's direct score is z (PLAN §4 S3). src/ranking/run.py reads a `score` column from every
+    # source, so give it one: score = z, blank for untested genes (percentile 0 in the ranking).
+    df["score"] = df["z"]
+    cols = (["ensembl_id", "symbol", "tested", "delta", "z", "ci_low", "passed", "score"]
+            + [c for c in EXTRA if c in df])
     common.write_result(df[cols], "s3_geneformer")
     n_testable, n_tested = int(tg["testable"].sum()), int(df["tested"].sum())
     gates = json.loads((S3 / "screen" / "gates.json").read_text()) if (S3 / "screen" / "gates.json").exists() else {}
