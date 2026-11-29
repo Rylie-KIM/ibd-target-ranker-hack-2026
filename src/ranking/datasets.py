@@ -4,7 +4,8 @@
                    features: ML_FEATURES (9; no network features, so the table is not limited to STRING,
                    and no genetics, because genetics is the target)
                    target: target_ibd_genetic_score (last column) = Open Targets IBD genetic association
-  dataset_rwr.csv  rows: genes in U that are in the STRING network (network_z.csv `in_string` = 1)
+  dataset_rwr.csv  rows: genes in U that are in the STRING network (network_z.csv `in_string` = 1),
+                   excluding every gene marked `remove` or `demote` by results/filters/exclusions.csv
                    features: RWR_FEATURES (ML_FEATURES + rwr_score, net_degree; the network features
                    exist only for genes in STRING). Not trained, so no target column. No Open Targets
                    data: no genetics input, and rwr_score leaves out the S5 (Open Targets genetics) walk.
@@ -43,10 +44,9 @@ Values are stored as measured: fold changes are not clipped and nothing is scale
 does that on the training folds only (PLAN §6.3: clip fold changes to ±5, z-score every column).
 -log10 P is already capped at 10, and expr_max and net_degree are already log(1 + x): do not log again.
 
-Filters: rows are kept whatever their filter, with filter_action / filter_reason alongside. Drop
-filter_action == "remove" before training; "demote" rows stay in. In dataset_ml that is 102 genes
-(85 ribosomal, 13 mitochondrially encoded, 2 sex markers, plus IL17A and IL17RA, whose blockade
-worsened Crohn's); in dataset_rwr only IL17A and IL17RA, since the network drops the others.
+Filters: dataset_ml retains filter metadata for downstream modelling. dataset_rwr excludes every
+gene marked `remove` or `demote` before network construction so filtered housekeeping, stress,
+essential and harmful genes cannot seed, enter, or transmit the RWR walk.
 
 Run from the repo root:  .venv/bin/python -m src.ranking.datasets
 Writes  results/ranking/dataset_ml.csv, results/ranking/dataset_rwr.csv
@@ -141,7 +141,11 @@ def full_table() -> pd.DataFrame:
 
 def dataset(t: pd.DataFrame, name: str) -> pd.DataFrame:
     """Rows and columns of one dataset."""
-    d = (t if name == "ml" else t[t["in_string"] == 1]).copy()
+    if name == "ml":
+        d = t.copy()
+    else:
+        excluded = t["filter_action"].fillna("").isin(["remove", "demote"])
+        d = t[(t["in_string"] == 1) & ~excluded].copy()
     print(f"[{name}] rows: {len(d):,} of {len(t):,} universe genes")
     feats = FEATURES[name]
     blank = [c for c in feats if d[c].isna().any()]

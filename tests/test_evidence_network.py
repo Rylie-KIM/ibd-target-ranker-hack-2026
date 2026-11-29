@@ -7,6 +7,7 @@ from src.network import evidence_network as en
 def test_evidence_network():
     nodes, edges = en.build()
     assert nodes.ensembl_id.is_unique
+    assert not nodes.filter_action.fillna("").isin(["remove", "demote"]).any()
     assert edges[["source", "target"]].duplicated().sum() == 0
     assert nodes[en.COMPONENTS + ["node_weight"]].apply(lambda x: x.between(0, 1).all()).all()
     assert np.allclose(nodes.node_weight, nodes[en.COMPONENTS].mean(axis=1))

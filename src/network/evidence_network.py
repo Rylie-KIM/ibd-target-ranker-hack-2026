@@ -37,7 +37,8 @@ def node_table(dataset: pd.DataFrame) -> pd.DataFrame:
     missing = sorted(required - set(dataset.columns))
     if missing:
         raise ValueError(f"dataset_rwr.csv missing columns: {missing}")
-    d = dataset.loc[dataset["filter_action"].fillna("") != "remove"].copy()
+    excluded = dataset["filter_action"].fillna("").isin(["remove", "demote"])
+    d = dataset.loc[~excluded].copy()
     fibro_de = (positive_percentile(d.de_lfc_fibro.abs()) + positive_percentile(d.de_p_fibro)) / 2
     myeloid_de = (positive_percentile(d.de_lfc_myeloid.abs()) + positive_percentile(d.de_p_myeloid)) / 2
     d["weight_de"] = np.maximum(fibro_de, myeloid_de)
@@ -76,7 +77,7 @@ def main() -> None:
     edges.to_csv(OUT / "evidence_network_edges.csv", index=False)
     (OUT / "evidence_network_summary.md").write_text(
         "# Evidence-weighted STRING network\n\n"
-        f"- Nodes: {len(nodes):,} genes from `dataset_rwr.csv` after `filter_action == remove`\n"
+        f"- Nodes: {len(nodes):,} genes from `dataset_rwr.csv` after excluding both `remove` and `demote`\n"
         f"- Isolated nodes: {isolated:,} genes whose qualifying STRING links are only outside this dataset\n"
         f"- Edges: {len(edges):,} STRING v12 experimental/database associations at score >= {network_run.CUTOFF}\n"
         "- Node weight: equal mean of percentile(DE), percentile(S2), percentile(LR), "

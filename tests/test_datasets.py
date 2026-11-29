@@ -72,10 +72,13 @@ def test_rows():
     u = set(common.load_universe()["ensembl_id"])
     net = common.read_result("network").set_index("ensembl_id")
     in_string = set(net.index[net["in_string"] == 1])
+    ex = common.read_result("filters")
+    excluded = set(ex.loc[ex.action.isin(["remove", "demote"]), "ensembl_id"])
     ml, rw = b["ml"], b["rwr"]
     assert not ml["ensembl_id"].duplicated().any() and not rw["ensembl_id"].duplicated().any()
     assert set(ml["ensembl_id"]) == u
-    assert set(rw["ensembl_id"]) == u & in_string
+    assert set(rw["ensembl_id"]) == (u & in_string) - excluded
+    assert not rw["filter_action"].fillna("").isin(["remove", "demote"]).any()
 
 
 def test_feature_columns():
