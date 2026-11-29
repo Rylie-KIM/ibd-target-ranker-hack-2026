@@ -29,7 +29,9 @@ except ImportError:  # plain-python runner below
     def skip(msg):
         raise _Skip(msg)
 
-NEVER_FEATURES = {"target_ibd_genetic_score", "target_score", "s3_tested", "s3_passed", "s3_macro_tested", "s3_macro_passed", "filter_action", "filter_reason", "clin_score", "in_string"}
+NEVER_FEATURES = {"target_ibd_genetic_score", "target_score", "s3_fibro_tested", "s3_fibro_passed",
+                  "s3_macrophage_tested", "s3_macrophage_passed", "filter_action", "filter_reason",
+                  "clin_score", "in_string"}
 
 
 def _de_run(base_mean: dict) -> pd.DataFrame:
@@ -84,7 +86,8 @@ def test_feature_columns():
         assert not d[feats].isna().any().any()
         assert not NEVER_FEATURES & set(feats)
     assert not {"gen_score", "rwr_score", "net_degree"} & set(b["ml"].columns)
-    assert set(ds.RWR_FEATURES) - set(ds.ML_FEATURES) == {"rwr_score", "net_degree", "s3_macro_z"}
+    assert set(ds.RWR_FEATURES) - set(ds.ML_FEATURES) == {"rwr_score", "net_degree"}
+    assert set(ds.GENEFORMER_FEATURES) == {"s3_z_fibro", "s3_z_macrophage"}
     assert "gen_score" not in b["rwr"].columns and "s5" not in ds.RWR_SOURCES
     assert ds.TARGET not in ds.ML_FEATURES and "gen_score" not in ds.ML_FEATURES
 
@@ -98,11 +101,17 @@ def test_shared_features_agree():
 
 def test_geneformer_matches_s3():
     ml = _built()["ml"].set_index("ensembl_id")
-    s3 = common.read_result("s3_geneformer").drop_duplicates("ensembl_id").set_index("ensembl_id").reindex(ml.index)
-    tested = s3["tested"].fillna(0) == 1
-    assert (ml["s3_tested"] == tested.astype(int)).all()
-    assert np.allclose(ml.loc[tested, "s3_z"], s3.loc[tested, "z"])
-    assert (ml.loc[~tested, "s3_z"] == 0).all()
+    paths = {
+        "fibro": common.results_dir("s3_geneformer") / "s3_geneformer.csv",
+        "macrophage": common.results_dir("s3_geneformer") / "macrophage" / "s3_macrophage.csv",
+    }
+    for context, path in paths.items():
+        s3 = pd.read_csv(path, dtype={"ensembl_id": str}).drop_duplicates("ensembl_id")
+        s3 = s3.set_index("ensembl_id").reindex(ml.index)
+        tested = s3["tested"].fillna(0) == 1
+        assert (ml[f"s3_{context}_tested"] == tested.astype(int)).all()
+        assert np.allclose(ml.loc[tested, f"s3_z_{context}"], s3.loc[tested, "z"])
+        assert (ml.loc[~tested, f"s3_z_{context}"] == 0).all()
 
 
 def test_target_is_genetics_only():
