@@ -103,8 +103,8 @@ S4 and the network step carry most of the new signal and are new code: get them 
 | S5 genetics | Done (Batuhan) | `s5_genetics.csv`: 1,989 genes, 150 seeds | |
 | network | **Done** (Seoyeon) | `network_z.csv`: z for S1, S2, S4, S5 | §5; `src/network/README.md`; tests in `tests/test_network.py` |
 | filters | **Done** (Seoyeon) | `exclusions.csv`: remove 14,531, demote 2,353 | DepMap 26Q3 essentials; ambient genes not removed (§8) |
-| ranking, eval | **Done** (Batuhan; clinical block removed and network z wired by Seoyeon, 29 Nov) | `submission_2.csv` (direct scores, `--direct`), `submission_3.csv` (§6.1 with network z, default); `gene_table.csv` = the default run | §7 numbers in §10 "Submission 2 status"; `results/eval/eval.md` still shows Submission 1 |
-| rationale | **Done for `submission_2.csv`** (Seoyeon) | `results/submissions/rationale_2.md` (example target CCL2) | Numbers must be updated if `submission_3.csv` is submitted instead |
+| ranking, eval | **Done** (Batuhan; clinical block removed and network z wired by Seoyeon, 29 Nov) | `submission_2.csv` (direct scores, `--direct`), `submission_3.csv` (§6.1 with network z, default); `gene_table.csv` = the default run | §7 and §9 for submissions 1–3 in `results/eval/eval.md` (`python -m src.eval.run`) |
+| rationale | **Done** (Seoyeon) | `rationale_2.md` for `submission_2.csv`, `rationale_3.md` for `submission_3.csv` (example target CCL2 in both) | Submit the pair that matches |
 
 Replication so far (inflamed vs healthy): 114 fibroblast genes and 806 macrophage genes replicate in both cohorts. Early signals: OSMR up in fibroblasts (replicates); OSM up in S100A8/9+ monocytes; IL1B, CXCL9, FCGR1A, FCGR3A up in macrophages; CXCL1, CXCL6, PDPN, STAT1 up in fibroblasts; IL1R1 on inflamed fibroblasts.
 
@@ -585,6 +585,7 @@ Submission 2 = Submission 1 + whatever Should/Could items passed their checks. I
 | Top-100 overlap with DE baseline | 9 | 9 | | |
 | ρ(RRF, STRING degree) | 0.11 | 0.39 (< 0.5) | | |
 | Top-100 change, leave one source out (S1/S2/S4/S5) | 46/43/36/39 | 26/41/30/32 | | |
+| Broad proxy hits@100 (S6 + Open Targets genetic/animal ≥ 0.5) / without genetics | 54 / 22 | 46 / 24 | 8 / 5 | 4 / 4 |
 
 - The two lists share 44 genes. Network z brings in chemokines and their receptors (CXCL1/2/3/5/11/12, CCL5/8/11, CCR1/5, CXCR3), T cell signalling (CD28, CTLA4, PDCD1, ZAP70, IL2, IFNG), kinases (JAK3, SYK, PIK3CD, FYN, LYN) and NF-κB (NFKB1, RELA). It drops genes backed by DE and states alone (S100A8/9, LCN2, TGM2, AREG, EREG, GBP1/5) and NOD2, RIPK2, TNFSF15, PTGER4, CCR6. Watch genes: OSM 155→29, JAK1 3,326→111, TNF 1,051→551; NOD2 73→327, TNFSF15 76→333, OSMR 38→86.
 - Dae's evidence-weighted RWR (`results/network/evidence_rwr*.csv`, 29 Nov 03:29) is **not** a submission candidate: one walk on hand-weighted node scores that include the Geneformer z (annotation only since S3c), no S5, demotions not applied; 11 S6 hits@100.
