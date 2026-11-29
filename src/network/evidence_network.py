@@ -33,11 +33,13 @@ def positive_percentile(values: pd.Series) -> pd.Series:
 def node_table(dataset: pd.DataFrame) -> pd.DataFrame:
     required = {"ensembl_id", "symbol", "de_lfc_fibro", "de_p_fibro", "de_lfc_myeloid",
                 "de_p_myeloid", "s2_score", "lr_score", "s3_z_fibro", "s3_z_macrophage",
-                "filter_action"}
+                "filter_action", "filter_rule"}
     missing = sorted(required - set(dataset.columns))
     if missing:
         raise ValueError(f"dataset_rwr.csv missing columns: {missing}")
-    excluded = dataset["filter_action"].fillna("").isin(["remove", "demote"])
+    hard_remove = dataset["filter_action"].fillna("").eq("remove")
+    housekeeping = dataset["filter_rule"].fillna("").str.split(";").map(lambda rules: "housekeeping" in rules)
+    excluded = hard_remove | housekeeping
     d = dataset.loc[~excluded].copy()
     fibro_de = (positive_percentile(d.de_lfc_fibro.abs()) + positive_percentile(d.de_p_fibro)) / 2
     myeloid_de = (positive_percentile(d.de_lfc_myeloid.abs()) + positive_percentile(d.de_p_myeloid)) / 2
@@ -48,7 +50,7 @@ def node_table(dataset: pd.DataFrame) -> pd.DataFrame:
     d["weight_gf_macrophage"] = positive_percentile(d.s3_z_macrophage)
     d["node_weight"] = d[COMPONENTS].mean(axis=1)
     return d[["ensembl_id", "symbol", "node_weight"] + COMPONENTS +
-             ["filter_action", "filter_reason"]].sort_values("ensembl_id")
+             ["filter_action", "filter_reason", "filter_rule"]].sort_values("ensembl_id")
 
 
 def edge_table(nodes: pd.DataFrame) -> pd.DataFrame:
@@ -77,7 +79,7 @@ def main() -> None:
     edges.to_csv(OUT / "evidence_network_edges.csv", index=False)
     (OUT / "evidence_network_summary.md").write_text(
         "# Evidence-weighted STRING network\n\n"
-        f"- Nodes: {len(nodes):,} genes from `dataset_rwr.csv` after excluding both `remove` and `demote`\n"
+        f"- Nodes: {len(nodes):,} genes after excluding hard `remove` genes and the explicit `housekeeping` rule\n"
         f"- Isolated nodes: {isolated:,} genes whose qualifying STRING links are only outside this dataset\n"
         f"- Edges: {len(edges):,} STRING v12 experimental/database associations at score >= {network_run.CUTOFF}\n"
         "- Node weight: equal mean of percentile(DE), percentile(S2), percentile(LR), "

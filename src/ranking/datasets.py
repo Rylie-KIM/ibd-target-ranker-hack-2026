@@ -5,7 +5,7 @@
                    and no genetics, because genetics is the target)
                    target: target_ibd_genetic_score (last column) = Open Targets IBD genetic association
   dataset_rwr.csv  rows: genes in U that are in the STRING network (network_z.csv `in_string` = 1),
-                   excluding every gene marked `remove` or `demote` by results/filters/exclusions.csv
+                   excluding hard `remove` genes and the seven genes carrying the `housekeeping` rule
                    features: RWR_FEATURES (ML_FEATURES + rwr_score, net_degree; the network features
                    exist only for genes in STRING). Not trained, so no target column. No Open Targets
                    data: no genetics input, and rwr_score leaves out the S5 (Open Targets genetics) walk.
@@ -44,9 +44,9 @@ Values are stored as measured: fold changes are not clipped and nothing is scale
 does that on the training folds only (PLAN §6.3: clip fold changes to ±5, z-score every column).
 -log10 P is already capped at 10, and expr_max and net_degree are already log(1 + x): do not log again.
 
-Filters: dataset_ml retains filter metadata for downstream modelling. dataset_rwr excludes every
-gene marked `remove` or `demote` before network construction so filtered housekeeping, stress,
-essential and harmful genes cannot seed, enter, or transmit the RWR walk.
+Filters: dataset_ml retains filter metadata for downstream modelling. dataset_rwr excludes hard
+`remove` genes and genes carrying the explicit `housekeeping` rule before network construction.
+Other demoted genes remain eligible so clinically relevant targets are not discarded wholesale.
 
 Run from the repo root:  .venv/bin/python -m src.ranking.datasets
 Writes  results/ranking/dataset_ml.csv, results/ranking/dataset_rwr.csv
@@ -136,6 +136,7 @@ def full_table() -> pd.DataFrame:
     ex = ex.drop_duplicates("ensembl_id").set_index("ensembl_id") if ex is not None else pd.DataFrame()
     t["filter_action"] = ex["action"].reindex(idx) if len(ex) else pd.NA
     t["filter_reason"] = ex["reason"].reindex(idx) if len(ex) else pd.NA
+    t["filter_rule"] = ex["rule"].reindex(idx) if len(ex) else pd.NA
     return t
 
 
@@ -144,7 +145,9 @@ def dataset(t: pd.DataFrame, name: str) -> pd.DataFrame:
     if name == "ml":
         d = t.copy()
     else:
-        excluded = t["filter_action"].fillna("").isin(["remove", "demote"])
+        hard_remove = t["filter_action"].fillna("").eq("remove")
+        housekeeping = t["filter_rule"].fillna("").str.split(";").map(lambda rules: "housekeeping" in rules)
+        excluded = hard_remove | housekeeping
         d = t[(t["in_string"] == 1) & ~excluded].copy()
     print(f"[{name}] rows: {len(d):,} of {len(t):,} universe genes")
     feats = FEATURES[name]

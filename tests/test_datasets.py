@@ -31,7 +31,7 @@ except ImportError:  # plain-python runner below
 
 NEVER_FEATURES = {"target_ibd_genetic_score", "target_score", "s3_fibro_tested", "s3_fibro_passed",
                   "s3_macrophage_tested", "s3_macrophage_passed", "filter_action", "filter_reason",
-                  "clin_score", "in_string"}
+                  "filter_rule", "clin_score", "in_string"}
 
 
 def _de_run(base_mean: dict) -> pd.DataFrame:
@@ -73,12 +73,14 @@ def test_rows():
     net = common.read_result("network").set_index("ensembl_id")
     in_string = set(net.index[net["in_string"] == 1])
     ex = common.read_result("filters")
-    excluded = set(ex.loc[ex.action.isin(["remove", "demote"]), "ensembl_id"])
+    excluded = set(ex.loc[ex.action.eq("remove") | ex.rule.str.split(";").map(lambda r: "housekeeping" in r),
+                          "ensembl_id"])
     ml, rw = b["ml"], b["rwr"]
     assert not ml["ensembl_id"].duplicated().any() and not rw["ensembl_id"].duplicated().any()
     assert set(ml["ensembl_id"]) == u
     assert set(rw["ensembl_id"]) == (u & in_string) - excluded
-    assert not rw["filter_action"].fillna("").isin(["remove", "demote"]).any()
+    assert not rw["filter_action"].fillna("").eq("remove").any()
+    assert not rw["filter_rule"].fillna("").str.split(";").map(lambda r: "housekeeping" in r).any()
 
 
 def test_feature_columns():
