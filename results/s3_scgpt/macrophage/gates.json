@@ -1,0 +1,10 @@
+{
+  "auroc_donor_grouped": 0.7399,
+  "auroc_pass": true,
+  "identity_share_nulls_ge_0.95": 1.0,
+  "identity_pass_nulls": true,
+  "anchor_max_abs_diff_within_job": 0.0,
+  "null_confirm_rate": 0.0671,
+  "axis_gap": 0.96702,
+  "pass": true
+}

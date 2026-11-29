@@ -30,3 +30,43 @@ Run 3 result (`axis_gates.json`): 600 shared cells identical to run 1 (max |diff
 Re-scored S3b pairs: hits confirmed 57/164 (34.8%) vs nulls 31.3%, binomial p = 0.19 -> S3 not a ranking source.
 
 Run 4 result (`gf_axis_gates.json`): 600 S3 cells identical to Pat's shared job (max |diff| 1e-6). Geneformer axis split-half cosine 0.70 (old 600 cells) -> 0.87 (new, gate 0.85 passes); cosine new vs old axis 0.86. Axis saved in `gf_axis.npz` for the owners' re-score.
+
+## Fibroblast Geneformer screen re-run on Seoyeon's account (PLAN §4 S3c continued, option B)
+
+Input files rebuilt with `src/s3_geneformer/knockout.py` (identical cells and genes to the original screen), uploaded in parallel (~15–28 MB/s).
+
+| Run | Dataset (Helical name / id) | Cells | Quote (max credits) | Approved | Succeeded | Embedding artifact |
+|---|---|---|---|---|---|---|
+| gf shared | `ibd_s3_rerun_gf_shared` / `7e3ac8cd-251b-4027-82ce-c9ee52d9308b` | 9,527 | 0.3858 | 02:54:10 | | run `mcp-2026-11-29T02-54-10-645Z-q3ozc2` |
+
+## Macrophage checks (PLAN §4 S3c continued, task 7b)
+
+| Run | Dataset (Helical name / id) | Cells | Quote (max credits) | Approved | Succeeded | Embedding artifact |
+|---|---|---|---|---|---|---|
+| m1 scGPT shared | `ibd_s3bm_scgpt_macro_shared` / `0fd6c7a3-eb2c-4518-b8fb-fae0309e3c8f` | 18,362 | 0.5469 | 02:57:51 | | run `mcp-2026-11-29T02-57-51-198Z-tl8mgo` |
+| m2 scGPT hits | `ibd_s3bm_scgpt_macro_hits` / `d71f2840-a6f8-4b90-8602-2e937d509fe6` | 16,686 | | after m1 gates | | |
+| m3 scGPT axis | `ibd_s3cm_scgpt_macro_all_axis` / `20a37ec9-a4f4-448d-b38d-0a677ba9cdb6` | 9,782 | 0.4783 | 02:57:51 | | run `mcp-2026-11-29T02-57-51-980Z-tu42t1` |
+| m4 Geneformer axis | `ibd_s3cm_gf_macro_all_axis` / `e6c106d7-be43-4622-bb32-e08fff488b8b` | 9,782 | 0.3881 | 02:58:07 | | run `mcp-2026-11-29T02-58-07-185Z-0el9nj` |
+
+## Outcome of the re-run and macrophage checks (29 Nov, written 08:30 UTC)
+
+Fibroblast Geneformer re-run, all 11 jobs succeeded (Seoyeon's account, quotes = the original screen's):
+
+| File | Run | Quote | Succeeded |
+|---|---|---|---|
+| s3_shared | `mcp-2026-11-29T02-54-10-645Z-q3ozc2` | 0.3858 | 02:59:32 |
+| s3_pat_1 | `mcp-2026-11-29T03-07-00-280Z-c2vwdm` | 0.7046 | 03:43:46 |
+| s3_pat_2 | `mcp-2026-11-29T03-07-01-263Z-rtvt7b` | 0.7047 | 03:22:26 |
+| s3_pat_3 | `mcp-2026-11-29T03-07-02-197Z-dy7ga3` | 0.7047 | 03:40:58 |
+| s3_pat_4 | `mcp-2026-11-29T03-01-40-544Z-272cnk` | 0.5795 | 03:15:06 |
+| s3_dae_1 | `mcp-2026-11-29T03-02-20-920Z-00xciq` | 0.7046 | 03:17:46 |
+| s3_dae_2 | `mcp-2026-11-29T03-07-02-916Z-apxnpr` | 0.7049 | 03:30:21 |
+| s3_dae_3 | `mcp-2026-11-29T03-07-03-802Z-xejjqr` | 0.7047 | 03:34:07 |
+| s3_dae_4 | `mcp-2026-11-29T03-01-41-300Z-8iquv4` | 0.5566 | 03:11:01 |
+| s3_batuhan_1 | `mcp-2026-11-29T03-07-15-205Z-i8358v` | 0.9748 | 03:27:45 |
+| s3_batuhan_2 | `mcp-2026-11-29T03-07-16-050Z-3zhi0w` | 0.8811 | 03:33:59 |
+
+Total ~7.15 credits. The re-run shared job's control embeddings equal Pat's original job exactly (max |diff| 0.0); every screen file's anchors match (max |diff| 0).
+
+Macrophage: m1 scGPT shared succeeded 03:03:28, m3 scGPT axis 03:01:36, m4 Geneformer axis 03:03:15; m2 scGPT hits run `mcp-2026-11-29T03-10-59-439Z-3fkoib` (quote 0.5335, approved 03:10:59) succeeded 03:29:38.
+Embedding links expire after 15 min; links fetched before a long wait returned 403 and were simply re-requested.

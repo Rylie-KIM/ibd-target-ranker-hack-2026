@@ -1,5 +1,11 @@
 # Prompt for Dae's Claude: re-score the ITGA4+ macrophage screen on the new axis (PLAN §4 S3c, task 7b)
 
+**Status 29 Nov 08:30 UTC:** optional. The scGPT check on the stable all-macrophage axis (split-half cosine
+0.95) found no signal (hits 16.2% vs nulls 22.1%, p = 0.97), and the fibroblast Geneformer screen re-scored
+on its stable axis was at chance (2.6% vs 3.3%, p = 1.0), so S3 is annotation only (PLAN §4 "S3c continued",
+"Final results"). Run this only to complete the record. The axis `results/s3_scgpt/macrophage/gf_axis.npz`
+(split-half cosine 0.97) is on main, so step 1's fallback is not needed.
+
 Paste everything below the line into Claude Code in your clone of the repo. Claude must read
 `PLAN.md` first (§4 "S3b", "S3c" and "S3c continued", tasks 5b, 7, 7b).
 

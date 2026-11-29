@@ -1,0 +1,20 @@
+{
+  "context": "macro",
+  "cells": 9782,
+  "cells_by_block": {
+    "inflamed": 6684,
+    "healthy": 3098
+  },
+  "cross_job_max_abs_diff_s3b_cells": 2.86102294921875e-06,
+  "split_half_cos_new_axis": 0.951,
+  "split_half_cos_old_600_cells": 0.7765,
+  "cos_new_vs_old_axis": 0.9674,
+  "axis_gap": 0.83663,
+  "axis_gate_pass": true,
+  "hits_tested": 148,
+  "hits_confirmed": 24,
+  "hits_confirm_rate": 0.1622,
+  "null_confirm_rate": 0.2215,
+  "binomial_p": 0.9705,
+  "s3_is_source": false
+}

@@ -1,0 +1,15 @@
+{
+  "context": "fibro",
+  "genes_tested": 8949,
+  "passed_new_axis": 230,
+  "pass_rate_screen": 0.0256,
+  "pass_rate_nulls": 0.0333,
+  "binomial_p_screen_vs_nulls": 1.0,
+  "passed_old_axis": 168,
+  "passed_both_axes": 72,
+  "spearman_z_old_vs_new": 0.6284,
+  "cos_new_vs_old_axis": 0.8567,
+  "anchors_max": 0.0,
+  "axis_gate_pass": true,
+  "screen_is_signal": false
+}

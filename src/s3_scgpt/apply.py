@@ -7,6 +7,12 @@ Writes  results/s3_geneformer/s3_geneformer.csv (through common.write_result), w
                   ambient genes. If the run-1 gates failed: score = z for Geneformer `passed` genes.
         `tested, delta, z, passed` keep the Geneformer values.
 
+S3c (PLAN §4 S3c, rules fixed before the results): S3 stays a ranking source only if the S3c checks
+pass. When results/s3_scgpt/axis_gates.json (scGPT on the all-fibroblast axis) says s3_is_source is
+false AND results/s3_scgpt/gf_newaxis/summary.json (Geneformer screen on the all-fibroblast axis) says
+screen_is_signal is false, `score` is blank for every gene (S3 = annotation only). The new-axis
+Geneformer values are added as gf_z_newaxis, gf_passed_newaxis for the rationale.
+
 Re-running src.s3_geneformer.run rewrites s3_geneformer.csv without these columns: run this again after it.
 
 Run from the repo root:  .venv/bin/python -m src.s3_scgpt.apply
@@ -37,6 +43,18 @@ def main():
     else:
         keep = (df["passed"] == 1) & ~amb
         rule = "Geneformer passed only (scGPT gates failed)"
+    df = df.drop(columns=[c for c in ("gf_z_newaxis", "gf_passed_newaxis") if c in df])
+    s3c, gfs = OUT / "axis_gates.json", OUT / "gf_newaxis" / "summary.json"
+    if s3c.exists() and gfs.exists():
+        a, g = json.loads(s3c.read_text()), json.loads(gfs.read_text())
+        new = pd.read_csv(OUT / "gf_newaxis" / "s3_geneformer_newaxis.csv", dtype={"ensembl_id": str}).set_index("ensembl_id")
+        df["gf_z_newaxis"] = df["ensembl_id"].map(new["z"])
+        df["gf_passed_newaxis"] = df["ensembl_id"].map(new["passed"]).astype("Int64")
+        if not a["s3_is_source"] and not g["screen_is_signal"]:
+            keep = pd.Series(False, index=df.index)
+            rule = (f"annotation only (S3c: scGPT hits {a['hits_confirm_rate']:.1%} vs nulls {a['null_confirm_rate']:.1%}, "
+                    f"p = {a['binomial_p']}; Geneformer screen {g['pass_rate_screen']:.1%} vs nulls "
+                    f"{g['pass_rate_nulls']:.1%}, p = {g['binomial_p_screen_vs_nulls']})")
     df["score"] = df["z"].where(keep)
     common.write_result(df, "s3_geneformer")
     print(f"S3 score now: {rule}; {int(keep.sum())} genes have a score (was {old}); "
