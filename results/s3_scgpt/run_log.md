@@ -70,3 +70,16 @@ Total ~7.15 credits. The re-run shared job's control embeddings equal Pat's orig
 
 Macrophage: m1 scGPT shared succeeded 03:03:28, m3 scGPT axis 03:01:36, m4 Geneformer axis 03:03:15; m2 scGPT hits run `mcp-2026-11-29T03-10-59-439Z-3fkoib` (quote 0.5335, approved 03:10:59) succeeded 03:29:38.
 Embedding links expire after 15 min; links fetched before a long wait returned 403 and were simply re-requested.
+
+## Known targets (S6 positives), scGPT check (29 Nov, after the ranking; a check, never a ranking input)
+
+Built by `src/s3_scgpt/known.py build --context fibro|macro`: S6 positives that are Geneformer-testable in the context, same cells, paired base/ko knockouts and 30 anchors as S3b; scored against the S3b shared base and nulls.
+
+| Run | Dataset (Helical name / id) | Cells (genes) | Quote (max credits) | Approved | Run id |
+|---|---|---|---|---|---|
+| known fibro | `ibd_s3b_scgpt_known_targets_fibro` / `89c37997-2fbc-4b60-8acb-f1a2c00011de` | 3,890 (37) | 0.4312 | 11:31:18 | `mcp-2026-11-29T11-31-18-880Z-rnzjib` |
+| known macro | `ibd_s3bm_scgpt_known_targets_macro` / `ee129a0b-3b32-444a-9cd6-9f3fc704a2d5` | 5,618 (48) | 0.4450 | 11:31:19 | `mcp-2026-11-29T11-31-19-839Z-3uzzy4` |
+
+Balance before: 21.57.
+Both succeeded 11:33:55 / 11:33:56; anchors identical to the shared jobs (max |diff| 9.5e-7). Outputs: `s3_scgpt_known.csv` (fibro), `macrophage/s3_scgpt_known.csv`; merged into `results/submissions/known_targets_geneformer_ranking.csv`.
+Result: fibro 1/37 confirmed (CCL11; null rate 4.0%, binomial p 0.78); macro 4/48 (ITGA4, HDAC6, IL1B, MAPK14; null rate 6.7%, p 0.40). Known-target scGPT z not above nulls (MWU p 0.34 / 0.81). Geneformer vs scGPT z: Spearman 0.19 (fibro, p 0.26), -0.07 (macro, p 0.66). scGPT vs clinical score: rho 0.01 (p 0.94), AUC approved 0.46; Geneformer: rho 0.27 (p 0.04), AUC 0.61.

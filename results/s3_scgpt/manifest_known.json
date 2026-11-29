@@ -1,0 +1,14 @@
+{
+  "set": "known",
+  "context": "fibro",
+  "model": "scgpt",
+  "genes": 37,
+  "file": {
+    "name": "s3b_known",
+    "file": "results/s3_scgpt/embeddings/s3b_known.h5ad",
+    "cells": 3890,
+    "genes": 37,
+    "bytes": 14829912
+  },
+  "quote_credits": 0.4311
+}

@@ -1,0 +1,14 @@
+{
+  "set": "known",
+  "context": "macro",
+  "model": "scgpt",
+  "genes": 48,
+  "file": {
+    "name": "s3bm_known",
+    "file": "results/s3_scgpt/macrophage/embeddings/s3bm_known.h5ad",
+    "cells": 5618,
+    "genes": 48,
+    "bytes": 20295594
+  },
+  "quote_credits": 0.4449
+}

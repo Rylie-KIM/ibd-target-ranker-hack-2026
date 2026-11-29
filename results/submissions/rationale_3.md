@@ -6,7 +6,12 @@
 
 **Biology covered.** The top 100 spans 14 known target mechanisms, including IL-1/inflammasome (IL1B, CASP1), JAK–STAT and OSM–OSMR (JAK2, OSM, OSMR), leukocyte trafficking (CXCR2, CCR5, ITGA4, ICAM1), T cell co-stimulation (CD28, CTLA4), NF-κB, and tissue remodelling (MMP9, PDGFRA).
 
-**Model use.** Through Helical's MCP, a Geneformer in silico deletion screen tested about 9,000 genes each in inflamed fibroblasts and ITGA4⁺ macrophages. It scored each deletion's shift toward healthy against matched null genes (AUROC 0.71 for inflamed vs healthy). We fixed the checks in advance: an scGPT re-test, an axis rebuilt from all cells, and hits beating nulls. Hits were at chance (p = 1.0), so the models annotate the list and support the example target, but do not reorder it.
+**Model use, and why the models do not rank.** Through Helical's MCP, a Geneformer in silico deletion screen tested about 9,000 genes each in inflamed fibroblasts and ITGA4⁺ macrophages, scored against expression-matched null genes. We fixed the checks in advance: an scGPT re-test, an axis rebuilt from all cells, and hits beating nulls. Hits were at chance (p = 1.0). On the 92 held-out clinical targets, Geneformer tracked clinical stage only weakly (ρ 0.27), scGPT not at all (ρ 0.01), and the two models disagreed (ρ ≤ 0.19). We see three reasons:
+- **The read-out does not match how IBD drugs act.** A single-cell deletion measures a cell's own state. Most drugs block cell trafficking (vedolizumab), neutralise secreted cytokines acting on other cells (anti-TNF, anti-IL-23), or act in cell types where the target is not expressed (35 of 92).
+- **One deleted gene barely changes the input.**
+- **The disease axis rewards removing inflammation markers, not drivers.**
+
+So the models annotate the list and support the example target, but do not reorder it.
 
 **Genes avoided.** We removed non-coding, Ig/TCR, ribosomal, mitochondrial, haemoglobin and sex-marker genes, plus IL17A/IL17RA, whose blockade worsened Crohn's. We demoted stress, cell-cycle, housekeeping and essential genes.
 
